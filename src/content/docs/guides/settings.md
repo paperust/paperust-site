@@ -1,0 +1,129 @@
+---
+title: Settings reference
+description: Every setting of Paperust with its values, its default and its key in settings.txt.
+---
+
+The settings screen opens from the home screen (**Up**, or tap **Settings**) and from the book
+menu (**Settings**). Its title is `Reading settings`. Settings are shared by all books.
+
+- **Up / Down** move the selection; **Power** or a tap switches the row to its next value,
+  wrapping around, or opens the screen behind the row.
+- The first row is `Back`. After any change it becomes `Apply and return` (from the home screen)
+  or `Apply and return to the book` (from a book). A value changed back to the original is not a
+  change.
+- **Back** acts like the first row. Holding Power puts the device to sleep and drops changes that
+  were not applied.
+- The screen is drawn in the language being chosen, so a change of language shows at once.
+
+The values below are those shown with the English interface. Settings are stored in
+`/.config/paperust/settings.txt` as `key=value` lines, values under their English names; unknown
+keys and values are ignored and keep the default.
+
+## Reading
+
+Rows in screen order.
+
+| Setting             | Values                                                   | Default   | Key and stored values |
+| ------------------- | -------------------------------------------------------- | --------- | --------------------- |
+| Font size           | Extra small, Small, Medium, Large                        | Small     | `font_size`           |
+| Alignment           | Justified, Left                                          | Justified | `alignment`           |
+| Line spacing        | Tight, Normal, Wide                                      | Normal    | `line_spacing`        |
+| First-line indent   | None, Small, Normal, Large                               | None      | `indent`              |
+| Hyphenation         | On, Off                                                  | On        | `hyphenation`         |
+| Page margins        | Narrow, Normal, Wide: side margins of 4, 8 and 16 pixels | Normal    | `margins`             |
+| Text smoothing      | Off, On: gray edges on the letters of a book page        | Off       | `text_smoothing`      |
+| Reading orientation | Portrait, Landscape CW, Inverted, Landscape CCW          | Portrait  | `orientation`         |
+
+Reading orientation turns only the book page; lists, menus and messages stay in portrait. The
+buttons are not remapped.
+
+Line spacing scales the line height of the font by 0.9, 1.0 or 1.15. Page margins change only the
+left and right margins; the top and bottom ones stay.
+
+## Interface and sleep
+
+| Setting          | Values                                         | Default    | Key and stored values                        |
+| ---------------- | ---------------------------------------------- | ---------- | -------------------------------------------- |
+| Language         | English, Русский                               | English    | `language`: `English`, `Russian`             |
+| Sleep screen     | Cover, Text                                    | Cover      | `sleep_screen`                               |
+| Clock            | 24-hour, 12-hour                               | 24-hour    | `clock`: `24h`, `12h`                        |
+| Date format      | YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, DD.MM.YYYY | YYYY/MM/DD | `date_format`                                |
+| Auto sleep       | 5 min, 10 min, 15 min, 30 min, Never           | 10 min     | `auto_sleep`                                 |
+| Clock on battery | Off, Power saving                              | Off        | `clock_on_battery`: `Normal`, `Power saving` |
+
+- **Sleep screen: Cover** shows the cover of the open book, or of the home screen's book, fitted
+  to the screen. Without a cover, and with **Text**, the screen says `Sleeping` and
+  `Hold Power to wake`.
+- **Clock**, **Date format** and **Clock on battery**: see [Clock and time sync](/guides/clock/).
+- **Auto sleep**: see [Auto-sleep](/guides/auto-sleep/).
+
+## Books and fonts
+
+| Setting      | Values                                                                               | Default  | Key and stored values                                                                                                  |
+| ------------ | ------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Font         | Built-in, then the font families on the card in alphabetical order                   | Built-in | `reader_font_xsmall`, `reader_font_small`, `reader_font_medium`, `reader_font_large`: family name; absent for Built-in |
+| Books folder | the folders at the root of the card in alphabetical order, then `/` (the whole card) | `/books` | `books_folder`: `/path`                                                                                                |
+
+- **Font** shows and changes the family of the current font size: each of the four sizes has its
+  own. A family is a folder `/.config/paperust/fonts/<name>/` holding `regular.epdfont` and,
+  optionally, `bold.epdfont`; italic is taken from regular. A family that fails to load (a broken
+  file, or larger than 4 MiB) is silently replaced by the built-in font.
+- **Books folder** is where the library starts and where Calibre puts books. If the folder is not
+  on the card, the library is the whole card. Hidden folders are not offered. The path is up to
+  255 bytes of plain, visible names. Changing it does not lay the book out again.
+
+## Clock, network and system
+
+| Row              | Values                                                                                           | Default | Key                                |
+| ---------------- | ------------------------------------------------------------------------------------------------ | ------- | ---------------------------------- |
+| Time zone        | UTC−12 … UTC+14, one hour east per press, wrapping                                               | UTC     | `utc_offset`: hours, `-12` to `14` |
+| Sync time        | opens [time sync](/guides/clock/#time-sync)                                                      | —       | —                                  |
+| Wi-Fi networks   | opens the [saved networks](/guides/wifi-file-transfer/#saved-networks); shows how many are saved | —       | stored in `wifi.txt`               |
+| Calibre password | opens the [Calibre password](/guides/calibre/#password) screen; shows `Set` or `None`            | None    | stored in `calibre.txt`            |
+| Firmware update  | opens the [firmware update](/guides/installing/#firmware-updates-from-the-sd-card) screen        | —       | —                                  |
+
+## Front light (X4 Pro only)
+
+| Setting      | Values                                                 | Default | Key and stored values       |
+| ------------ | ------------------------------------------------------ | ------- | --------------------------- |
+| Brightness   | 0 % to 100 %, +10 % per press, after 100 % back to 0 % | 0 %     | `light_brightness`: percent |
+| Warmth       | 0 % to 100 %, +10 % per press, after 100 % back to 0 % | 50 %    | `light_warmth`: percent     |
+| Light timer  | Off, 30 s, 1 min, 2 min, 5 min                         | Off     | `light_timer`               |
+| Smooth light | Off, On                                                | Off     | `smooth_light`: `Off`, `On` |
+
+These rows appear only on a board with a front light. See [Front light](/guides/front-light/).
+
+## Which changes lay the book out again
+
+Applying a change of font size, alignment, line spacing, first-line indent, hyphenation, page
+margins or font family lays the open book out again (the screen says `Applying settings`), and
+the book reopens at the same place: the same chapter and the same fraction of it. So does a
+change of orientation between portrait and landscape. Text smoothing, language, a turn by 180°
+and the books folder apply without a new layout.
+
+## Example `settings.txt`
+
+The defaults, as Paperust writes them:
+
+```ini
+font_size=Small
+alignment=Justified
+line_spacing=Normal
+indent=None
+hyphenation=On
+margins=Normal
+text_smoothing=Off
+orientation=Portrait
+language=English
+sleep_screen=Cover
+clock=24h
+date_format=YYYY/MM/DD
+auto_sleep=10 min
+clock_on_battery=Normal
+books_folder=/books
+utc_offset=0
+light_brightness=0
+light_warmth=50
+light_timer=Off
+smooth_light=Off
+```

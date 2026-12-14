@@ -1,0 +1,65 @@
+---
+title: Printing to the reader
+description: Use the reader as a driverless IPP printer; each page is shown on the screen and saved in /printouts.
+---
+
+Paperust can act as a driverless network printer. A computer or phone on the same network prints
+a page, and the page appears on the e-paper screen.
+
+:::note
+The printer passes its tests against a simulated IPP client, but is not yet checked with real
+clients (macOS, iOS, CUPS) or on a device.
+:::
+
+## Start the printer
+
+1. On the reader, open **Apps → Printer**.
+2. Choose **Recent**, **Join Network** or **Create Hotspot** (see
+   [Wi-Fi and file transfer](/guides/wifi-file-transfer/)). A password typed for a new network is
+   saved without asking.
+3. The screen shows the network and the address, the printer URI
+   `ipp://<ip>:631/ipp/print`, `Pages printed: N`, `Printouts: N (/printouts)` and
+   `Waiting for print...`.
+
+## Print
+
+The printer announces itself over mDNS (Bonjour) as `Paperust`, service `_ipp._tcp` with the
+`_universal` subtype, at `paperust.local:631`. Its model name is `Paperust E-Reader`. It accepts
+`image/urf` and `image/pwg-raster`, the raster formats of driverless printing, and reports
+monochrome, one-sided printing.
+
+If the printer is not discovered, add it by the URI shown on the screen. With CUPS on Linux, for
+example:
+
+```sh
+lpadmin -p Paperust -E -v ipp://<ip>:631/ipp/print -m everywhere
+```
+
+## What you get
+
+- The page is scaled to the screen, dithered (Floyd–Steinberg) and shown with a full refresh.
+- Only the first page of a job is printed, as in PapyriX; the rest are read and dropped.
+- Each page is saved as a 1-bit BMP the size of the screen in portrait,
+  `/printouts/print-NNNNNN.bmp`, numbered after the highest one in the folder. A page is saved
+  only after the job is accepted, through a temporary file.
+- Up and Down page through the last 64 printouts. Back or Power on a page returns to the printer
+  screen.
+- `The last job did not print` after a failed job, for example when the card is nearly full: a
+  page that would leave less than 16 MiB free is refused.
+
+## Limits
+
+- One client at a time.
+- A connection may last at most 120 s, and a request that stops sending for 2.5 s is dropped.
+- There is no name conflict resolution: two Paperust readers on one network announce the same
+  name.
+
+## Stop
+
+On the printer screen, **Back** or **Power** stops the printer and Wi-Fi. `Wi-Fi connection lost`
+means the network is gone; printing resumes when it returns. `Printer start failed` means the
+server could not start; press Power to try again.
+
+## Security
+
+The printer has no password and accepts jobs from anyone who can reach it. The hotspot is open.

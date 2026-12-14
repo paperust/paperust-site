@@ -1,0 +1,14 @@
+// Cloudflare Workers static assets: no Worker script, only the files of `astro build`.
+// Deploy with `just deploy` (`wrangler deploy`). The custom domain is TBD: add `routes` once
+// it is chosen.
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "paperust-site",
+	"compatibility_date": "2026-12-01",
+	"assets": {
+		"directory": "./dist",
+		// Starlight writes dist/404.html; unknown paths get it with status 404.
+		"not_found_handling": "404-page",
+		"html_handling": "auto-trailing-slash"
+	}
+}

@@ -1,0 +1,63 @@
+// @ts-check
+import { defineConfig } from "astro/config";
+import starlight from "@astrojs/starlight";
+
+const REPO = "https://github.com/paperust/paperust";
+
+// The site domain is not decided yet (TBD). Set `site` once it is known; Starlight then also
+// emits a sitemap and canonical URLs.
+const SITE = undefined; // TBD
+
+export default defineConfig({
+  site: SITE,
+  output: "static",
+  trailingSlash: "ignore",
+  integrations: [
+    starlight({
+      title: "Paperust",
+      description:
+        "Rust port of the PapyriX e-reader firmware for the Xteink X4 Pro (ESP32-S3) and X3/X4 (ESP32-C3).",
+      logo: { src: "./src/assets/logo.svg", alt: "" },
+      favicon: "/favicon.svg",
+      social: [{ icon: "github", label: "GitHub", href: REPO }],
+      lastUpdated: false,
+      pagination: true,
+      customCss: ["./src/styles/custom.css"],
+      sidebar: [
+        {
+          label: "Overview",
+          items: [
+            { label: "Home", link: "/" },
+            { slug: "features" },
+            { slug: "differences" },
+          ],
+        },
+        {
+          label: "Guides",
+          items: [
+            { slug: "guides/installing" },
+            { slug: "guides/migrating" },
+            { slug: "guides/wifi-file-transfer" },
+            { slug: "guides/calibre" },
+            { slug: "guides/localsend" },
+            { slug: "guides/printing" },
+            { slug: "guides/clock" },
+            { slug: "guides/front-light" },
+            { slug: "guides/auto-sleep" },
+            { slug: "guides/settings" },
+          ],
+        },
+        {
+          label: "Developers",
+          items: [
+            { slug: "developers/building" },
+            { slug: "developers/simulator" },
+            { slug: "developers/architecture" },
+            { slug: "developers/verification" },
+          ],
+        },
+        { slug: "license" },
+      ],
+    }),
+  ],
+});

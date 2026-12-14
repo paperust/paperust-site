@@ -1,0 +1,20 @@
+# build output
+dist/
+.astro/
+.wrangler/
+
+# dependencies
+node_modules/
+
+# nix
+result
+.direnv/
+
+# logs and local env
+npm-debug.log*
+.env
+.env.*
+.dev.vars*
+
+# macOS
+.DS_Store

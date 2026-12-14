@@ -1,0 +1,114 @@
+---
+title: Features
+description: What Paperust does, grouped as reading, library, network, power and clock, and system.
+---
+
+Paperust aims at the behaviour of PapyriX. Where it adds, removes or changes something on purpose,
+see [Differences from PapyriX](/differences/). Most of the features below work in the simulator
+and pass their tests, but are not yet checked on a device; the [status list](/#status) on the
+home page says which ones are.
+
+## Reading
+
+**Formats**
+
+- EPUB 2 and EPUB 3 with CSS, table of contents from NAV or NCX (chosen as PapyriX chooses).
+- FB2, also zipped as `.fb2.zip` or `.fbz`. The FB2 language picks the hyphenation patterns.
+- HTML (`.html`, `.htm`, `.xhtml`), Markdown (`.md`, `.markdown`) and plain text (`.txt`).
+- Zip archives: `.fb2.zip`, `.md.zip`, `.txt.zip`, `.html.zip` and `.fbz` open as a book when
+  they hold exactly one file of that format. Any other zip opens in the library as a folder.
+- Text encodings: UTF-8, Windows-1251, KOI8-R and Windows-1252, detected per file. HTML
+  respects `<meta charset>`.
+
+**Layout**
+
+- Four font sizes, justified or left-aligned text, three line spacings, four first-line
+  indents, three page margins.
+- Pages are cached on the SD card and laid out in the background, so a laid-out book opens at
+  once. Changing a layout setting lays the book out again and keeps the place (chapter and
+  fraction of the chapter).
+- Four reading orientations. Only the book page turns; lists and menus stay in portrait.
+- CSS: `tag`, `.class` and `tag.class` selectors; `text-align`, `font-style`, `font-weight`,
+  `direction`, margins, paddings, `display: none` and the `style` attribute.
+
+**Text**
+
+- Hyphenation from explicit hyphens and Liang patterns for English, French, German, Russian,
+  Spanish, Italian and Ukrainian. TXT and Markdown pick the language from the first 4 KiB of text.
+- 15 built-in font faces. Font families from the card in `.epdfont` format, chosen separately
+  for each font size.
+- Thai clusters and Arabic shaping with a simplified right-to-left layout.
+- Optional text smoothing: grayscale edges in two extra panel passes.
+
+**Images**
+
+- Images in EPUB and FB2 books: BMP, baseline and progressive JPEG, and PNG, dithered to the
+  panel's gray levels. GIF, SVG and `data:` images are skipped.
+- Book covers for the home screen and the sleep screen, from the book or from an image next to
+  it.
+
+**Navigation**
+
+- Short Up and Down turn pages; holding them jumps to the previous or next chapter.
+- Touch on the X4 Pro: left third back, right third forward, middle for the menu, swipes to turn
+  pages.
+- The book menu: continue reading, library, settings, "Go to" by percent (in steps of 5 %),
+  statistics, bookmarks (up to 50 per book) and the chapters.
+- Reading statistics per book: progress, time read, sessions and pages turned.
+
+## Library
+
+- **Home screen** with the battery level and the last book: its cover, title and author.
+  Buttons: Read, Library, Apps, Settings.
+- **Library** rooted at a books folder, `/books` by default. Without that folder the library is
+  the whole card. Folders nest freely, hidden files and unknown formats are not shown.
+- **Recent** books: up to 20, newest first, with the page where each was left. Books that are
+  gone from the card drop out of the list.
+- **Resume**: after sleep or a power loss the device opens the same book on the same page.
+- **Apps**: the 2048 game, File transfer, Calibre Sync, LocalSend and Printer.
+- **Languages**: English and Russian interface.
+- **On-screen keyboard** for network names and passwords.
+
+## Network
+
+All network features are not yet checked on a device.
+
+- **Wi-Fi**: up to eight saved networks tried in order, a scan to join a new one, or an open
+  hotspot named `Paperust`. See [Wi-Fi and file transfer](/guides/wifi-file-transfer/).
+- **Web server** at `http://<ip>/` with the web UI of PapyriX: browse, upload, download,
+  rename, delete, create folders, upload firmware. The screen shows a QR code for the address.
+- **Calibre wireless device**: receives and deletes books, with an optional password. See
+  [Calibre](/guides/calibre/).
+- **LocalSend** receiver over plain HTTP; files go to `/received`. See
+  [LocalSend](/guides/localsend/).
+- **Printer**: a driverless IPP printer with an mDNS announcement. Each page is shown on the
+  screen and kept in `/printouts`. See [Printing](/guides/printing/).
+- **Time sync** over NTP from the settings. See [Clock and time sync](/guides/clock/).
+
+## Power and clock
+
+- **Sleep screen**: the cover of the current book, or a text screen.
+- **Clock while on external power**: holding Power while charging shows the clock instead of
+  sleeping and moves it on every minute.
+- **Deep-sleep clock on battery** (setting "Clock on battery: Power saving"): the device sleeps
+  and wakes once a minute to draw the time.
+- **Auto-sleep** after 5, 10, 15 or 30 minutes without input, or never. See
+  [Auto-sleep](/guides/auto-sleep/).
+- **Front light** on the X4 Pro: brightness, warmth, a light timer and smooth fades. See
+  [Front light](/guides/front-light/).
+- **Battery** level from the CW2017 gauge on the X4 Pro, the BQ27220 on the X3 and the ADC on
+  the X4.
+
+## System
+
+- **Firmware update** from `/firmware.bin` in the settings, uploaded over the web UI or copied
+  to the card, or from `/force_update.bin` at startup. The image is checked before anything is
+  written, and a new image must confirm itself or the device returns to the previous one. See
+  [Installing](/guides/installing/).
+- **Migration** of PapyriX data with `paperust-migrate`: settings, recent books, reading
+  statistics and position, Wi-Fi networks and the 2048 game. See
+  [Migrating from PapyriX](/guides/migrating/).
+- **Coexistence**: Paperust keeps the PapyriX partition table and board tag, so it installs
+  into the spare slot and each firmware's updater accepts the other's images.
+- **PC simulator** that runs the same application as the firmware, headless with a script or in
+  a window. See [Simulator](/developers/simulator/).

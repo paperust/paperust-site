@@ -1,0 +1,18 @@
+/* A rust accent on Starlight's neutral grays, for both themes. */
+:root {
+	--sl-color-accent-low: #3a1a0c;
+	--sl-color-accent: #d0602a;
+	--sl-color-accent-high: #f6c9b0;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #f9dccb;
+	--sl-color-accent: #a8400f;
+	--sl-color-accent-high: #4a1d06;
+}
+
+/* Wide tables (settings reference, differences) scroll instead of squeezing. */
+.sl-markdown-content table {
+	display: block;
+	overflow-x: auto;
+}

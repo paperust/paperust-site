@@ -1,0 +1,183 @@
+---
+title: Differences from PapyriX
+description: Every deliberate difference between Paperust and PapyriX, as recorded in the project plan.
+---
+
+Paperust ports PapyriX literally first and copies its quirks where page layout depends on them.
+The differences below are deliberate. Each one is recorded with its reason in the implementation
+notes of the project plan (`docs/PLAN.md` in the repository, in Russian). PapyriX version
+1.38.2 is the reference.
+
+## Boards and scope
+
+- **Boards.** Only the X4 Pro (ESP32-S3) and the X3 / X4 (ESP32-C3, one image) are ported. The
+  X4 v2 Classic, the Seeed reTerminal Sticky and the Murphy M4 are not, together with their
+  drivers, their install packages and their per-board checks.
+- **Apps.** Only 2048. Lights Out, Sokoban and Go are deferred. There is no interactive Clock
+  app and no other clock face.
+- **Formats.** XTC is not ported yet. Knuth–Plass line breaking is not ported: PapyriX has it,
+  but no parser calls it.
+- **Sleep screens.** Of the five PapyriX modes only the cover is ported; the others are replaced
+  by a text screen.
+
+## Data on the card
+
+- **Own data folder.** Paperust keeps everything in `/.config/paperust/` and never writes to
+  `/.papyrix/`, so both firmwares can use one card. Data of older Paperust builds in
+  `/.paperust/` is moved there at startup.
+- **Own formats.** Settings, recent books, statistics, bookmarks and positions are versioned
+  text files, written to a temporary file and renamed into place. Byte compatibility with PapyriX
+  files is not a goal; [`paperust-migrate`](/guides/migrating/) converts the data.
+- **Recent books.** Up to 20 entries in `recent.txt`; PapyriX keeps 10 with the author in
+  `recent.bin`. As in PapyriX, books deleted over the web server leave the list; Paperust also
+  forgets the last opened book if it was deleted.
+- **Reading statistics.** A text file of up to 64 books, with an extra counter of pages turned.
+- **Bookmarks.** A text file per book. A bookmark remembers the chapter, the fraction of the
+  chapter and the first words of the page, so it is found again after the layout changes.
+- **Wi-Fi passwords.** `wifi.txt` with base64-encoded names and passwords. Base64 only hides
+  them from a casual look, like the XOR of PapyriX; it is not encryption. PapyriX networks are
+  taken over at the first start.
+- **Books folder.** The library starts at `/books` (a setting); without that folder it is the
+  whole card. Calibre writes books there, not to `/Calibre`.
+- **Fonts from the card.** Families live in `/.config/paperust/fonts/<name>/`. A font file is
+  read into memory whole, up to 4 MiB; there is no streaming glyph cache.
+
+## Book formats and layout
+
+- **FB2** is read as one stream with continuous page numbers, without splitting it into files
+  per section. A file that starts in plain Latin takes its encoding from the XML declaration;
+  PapyriX does not open such a book.
+- **Markdown** lines are read whole (PapyriX cuts lines longer than 508 bytes and glues words at
+  the cut), a line break separates words (PapyriX glues the last word of a line to the first word
+  of the next), and stopping a batch mid-line does not repeat its content.
+- **HTML**: a long paragraph is laid out in full lines (PapyriX cuts it at 750 words, at the
+  read-buffer boundary); nesting deeper than 100 is read as text (PapyriX stops reading the
+  chapter); a markup error ends the document with the text read so far.
+- **EPUB**: an `href` is also looked up with `%XX` decoded and `.` segments dropped; of several
+  `dc:title` the first one wins (PapyriX joins them).
+- **Zip integrity.** Each entry read to the end is checked against the CRC-32 of the central
+  directory; a mismatch is a read error, not garbage on the page. PapyriX does not check it.
+- **XML limits.** Every XML parser keeps at most 10 000 open elements or 64 KiB of their names.
+  FB2 and HTML chapters continue past the limit with a new reader, so old HTML with unclosed
+  `<p>` still reads to the end. PapyriX has no limit.
+- **Hyphenation language.** In PapyriX the language is a global, so a text file opened after an
+  EPUB inherits its language. Paperust passes it explicitly, and TXT and Markdown detect it from
+  their first 4 KiB: Cyrillic is Russian (Ukrainian if ї, і, є or ґ appear), Latin is English.
+- **Long words.** The break point of a word wider than the line is found with a binary search
+  before PapyriX's own check. The result is the same; it is faster.
+- **Page margins** setting (Narrow, Normal, Wide). PapyriX has no such setting.
+- **Home screen metadata.** Unknown entities such as `&mdash;` in an FB2 description are skipped
+  (expat rejects the whole description); an unreadable EPUB is named after its file (PapyriX
+  shows an empty card).
+
+## Images
+
+- **Images in FB2** are shown. PapyriX skips them.
+- **JPEG 4:4:0.** PapyriX takes the lower luma block of each MCU from the wrong offset, which
+  draws the bottom 8 rows of every MCU row black. Paperust fixes this.
+- **PNG** is decoded by a literal port of pngle 1.0.2 and its tinfl inflater, streaming, with
+  memory independent of the image height, on both boards. Interlaced PNG is refused as
+  unsupported: PapyriX draws uninitialized memory for it. There is no largest-free-block check
+  before a conversion.
+- **Covers** are always 1-bit. An EPUB inside another archive is unpacked to a temporary file to
+  find its cover.
+- **Failed images.** There is no retry flag: a chapter that hit a temporary card error is not
+  rebuilt.
+
+## Reading screens
+
+- **Sleep screen.** One frame: the cover is drawn without the "Sleeping" message that PapyriX
+  shows first, so the first sleep with a new book waits while the cover is made.
+- **Text smoothing.** The first black-and-white frame is not drawn again and a page without
+  images does not decode them. There is no "sunlight fading fix" setting; the panel is always
+  powered off after a refresh.
+- **Russian interface.** Both string tables are built in; PapyriX builds in English and loads
+  translations from the card.
+- **Name.** The device calls itself `Paperust` on the home screen, the hotspot, Calibre,
+  LocalSend, the printer and mDNS.
+
+## Clock and power
+
+- **Clock while on external power** is new. Holding Power while charging shows the clock instead
+  of the sleep screen. On the X4 Pro a full battery also counts as external power, because a
+  charger that finished charging gives no signal and the board has no VBUS pin: from 99 % the
+  clock starts and it holds while the charge stays at 95 % or more.
+- **Deep-sleep clock** ("Power saving" in PapyriX) is a setting of the sleep screen, not of a
+  Clock app. A short tap on Power keeps the clock asleep; PapyriX wakes on it.
+- **No scheduled NTP sync.** PapyriX syncs every 3, 6 or 24 hours while its Clock app is open;
+  Paperust syncs only when asked, from the settings, and has no NTP server list.
+- **Auto-sleep** does not lower the CPU frequency when idle.
+- **X3 battery.** Until the BQ27220 gauge gives a good reading, the charge is unknown; PapyriX
+  shows 100 % and 4100 mV. The BQ27220 design-capacity write is not ported.
+- **X4 battery smoothing** survives deep sleep but restarts after a software reset; in PapyriX
+  it restarts only after a power-on reset.
+
+## Network
+
+**Web server**
+
+- Paths that are not UTF-8 and paths with empty components (`//`) are rejected. In PapyriX a
+  trailing `//` slipped past the hidden-name check.
+- Requests must name the device IP in `Host` and come from its own pages (`Origin`).
+- One connection may take 30 s plus 1 s per 4 KiB, so a slow client cannot hold the reader.
+- Upload state is reset after each response.
+
+**Wi-Fi screens**
+
+- Moving a saved network up or down is in its actions, not on Left and Right (the X4 Pro has
+  three buttons).
+- No intermediate "Connected" screen with Done: the save question or the service screen follows
+  directly. No Retry after a failure: pick the network again.
+- Signal strength is shown as a percentage, not four bars. Power also cancels a scan or a
+  connection.
+- Network names that are not UTF-8 are dropped.
+
+**Calibre**
+
+- The password works. The C code sent it in plain text and logged it, so login with a password
+  failed; Paperust sends `hex(sha1(password + challenge))`, as Calibre expects. PapyriX declares
+  `/config/calibre.ini` but never reads it.
+- A stable device uuid is stored on the card. PapyriX made a new one per session, so Calibre saw
+  a new device every time.
+- Discovery gives up after 12 s with "Calibre not found"; PapyriX waits forever.
+- A timeout in the middle of a message, or 5 minutes without any message, ends the session.
+- Back stops the session in any state. After books are received, Power starts over.
+- An interrupted re-send keeps the previous copy of the book; in PapyriX it was truncated and
+  deleted.
+- `DELETE_BOOK` refuses paths with `..` and absolute paths. Calibre deletes only book files
+  inside the books folder.
+- There is no hotspot mode for Calibre: it is found on the network the device joined.
+- There is no "Connected" screen with the IP address before the Calibre screen, and
+  `DISPLAY_MESSAGE` messages are not shown (PapyriX only logged them).
+
+**LocalSend**
+
+- Received files are written to a temporary file and renamed into `/received` only when
+  complete.
+- Free space is checked: a file that would leave less than 16 MiB free is refused.
+- There is no `Files` button.
+- After the connection is lost, the screen waits for it to return instead of showing an error.
+
+**Printer**
+
+- Back on a shown page returns to the printer screen; in PapyriX it left the app.
+- Free space is checked before each page.
+- The 120 s connection limit is also enforced on the socket, not only between requests.
+- Its own minimal mDNS responder announces the printer. It answers only its own subnet, at most
+  512 bytes per reply, and limits the parsing of hostile packets.
+- There is no `Files` button. Entering the app does not try saved networks silently; it shows
+  the same list of modes as the other network apps.
+
+**Time sync**
+
+- Its own SNTP client instead of the ESP-IDF one, with checks against forged replies: the origin
+  timestamp must match, the stratum must be 1 to 15, and the year 2025 to 2099.
+
+## Firmware update
+
+- **Boot confirmation and rollback.** The running image is marked valid after its first screen.
+  A new image that never gets there is rolled back by the bootloader. PapyriX does not confirm.
+- **Slot switch** uses ESP-IDF's `esp_ota_set_boot_partition`, not the PapyriX `otadata` writer.
+- **No cancel** during the write.
+- **Board tag.** The image keeps the PapyriX tag `PAPYRIX-BOARD-V1:<board>;`. It names the board,
+  not the firmware, so each updater accepts the other's images.

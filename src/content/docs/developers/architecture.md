@@ -1,0 +1,125 @@
+---
+title: Architecture
+description: The crates of Paperust, the module repositories, and how the same application runs on the device and in the simulator.
+---
+
+## Principles
+
+- **Rust `std` on ESP-IDF.** The firmware uses `esp-idf-svc` and `esp-idf-hal` (ESP-IDF 5.5), so
+  the same `std::fs`, `std::net` and `std::thread` code runs on the PC and on the device. ESP-IDF
+  provides Wi-Fi, FAT on SDMMC and SPI SD cards, NVS, OTA, deep sleep and PSRAM. A `no_std` stack
+  (`esp-hal` with Embassy) was rejected: FAT with long names, an HTTP server and OTA would have to
+  be built from scratch, and the PC and device code would diverge.
+- **One application, two thin binaries.** All logic lives in platform-independent crates. The
+  PC simulator and the firmware are thin binaries over the same traits.
+- **No platform calls in library code.** Time, files and restarts come in as parameters or
+  traits. Global singletons of PapyriX (theme, translations, SD manager, renderer) become an
+  explicit context.
+- **Drivers over `embedded-hal` 1.0.** Panel drivers use `SpiDevice`, `OutputPin`, `InputPin` and
+  `DelayNs`, so their command sequences are checked on the PC against a recording mock.
+- **Boards as Cargo features**, not preprocessor targets: `x4pro`, and `xteink-c3` for one image
+  that serves the X3 and the X4.
+- **No `unsafe`** in the library crates (`unsafe_code = "forbid"`). In the firmware it appears
+  only in calls into ESP-IDF, each with a `SAFETY` comment.
+- **Fixed limits.** Every buffer that depends on input has a documented limit; there is no
+  `unwrap` or unchecked index on file data.
+
+## Repositories
+
+The application, the firmware and the tools are in
+[github.com/paperust/paperust](https://github.com/paperust/paperust). Reusable parts live in their
+own repositories:
+
+| Repository                                                   | Contents                                                                                          |
+| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
+| [paperust-epd](https://github.com/paperust/paperust-epd)     | panel bus, panel probe, drivers: UC8279 and UC8179 (X4 Pro), UC8279 and UC8253 (X3), SSD1677 (X4) |
+| [paperust-image](https://github.com/paperust/paperust-image) | BMP, baseline and progressive JPEG, PNG; dithering and scaling, row by row                        |
+| [paperust-book](https://github.com/paperust/paperust-book)   | text (UTF-8, NFC, Thai, Arabic), fonts, hyphenation, layout and book formats                      |
+| [paperust-net](https://github.com/paperust/paperust-net)     | web server, Calibre, LocalSend, IPP, mDNS, SNTP                                                   |
+
+They are regular Cargo dependencies; see [Building](/developers/building/#module-repositories)
+for working on a module and the application together.
+
+## The main repository
+
+```text
+crates/paperust-platform   contracts shared by simulator and firmware: boards, display, input,
+                           touch, battery, RTC, front light, firmware image check
+crates/paperust-gfx        renderer: orientation, text, grayscale planes
+crates/paperust-ui         UI elements, themes, keyboard, home and clock views
+crates/paperust-app        the application: screens, reader, library, settings, apps, migration
+bins/paperust-sim          PC simulator
+bins/paperust-migrate      PapyriX data migration
+firmware/paperust-fw       ESP-IDF firmware (separate Cargo workspace, built in Docker)
+fuzz/                      cargo-fuzz targets
+tools/oracle               builds and runs the C++ reference tools
+tools/heap                 heap measurements under valgrind
+tools/otadata.py           builds and decodes the OTA boot-slot selector
+testdata/                  test books (including hostile ones), images and golden outputs
+docs/                      plan, task list, navigation, firmware update notes (in Russian)
+```
+
+## The application
+
+`paperust-app::Shell` is a state machine of screens: home, library, book, book menu, settings, the
+apps and the network screens. The platform calls it with input events and the current time and
+performs the action it returns: a refresh of a given kind (full, half, fast or gray), sleep, or
+nothing. The shell never touches the hardware directly.
+
+- **Input.** Buttons are polled by a thread every 10 ms and queued, so presses are not lost while
+  the main loop draws or lays out pages. `ButtonTracker` turns them into press, long press,
+  repeat and release; GT911 touch frames become taps and swipes. The same code runs in the
+  simulator.
+- **UI.** Immediate mode, as in PapyriX: free functions draw plain view structures, and hit tests
+  use the same geometry as drawing.
+- **Long work** (opening a book, applying settings, laying out a book to its end) runs in steps
+  through `Shell::settle`, which returns a progress frame now and then, until it returns nothing.
+- **Network.** The shell asks for the radio through `NetRequest` (connect, scan, start a hotspot,
+  stop) and hears back through `NetEvent`. The platform owns the radio. Calibre, LocalSend, the
+  printer and SNTP run in worker threads with a stop flag and a bounded event queue, the same on
+  the device and in the simulator.
+
+## The reading pipeline
+
+1. **Format parser** (`ContentParser`): a streaming parser per format, resumable in batches. It
+   must give the same pages whatever the batch size; tests check sizes 1, 2, 5 and unlimited.
+2. **Layout**: greedy line filling with hyphenation, justification, first-line indent and
+   right-to-left text, in windows of 512 words, as in PapyriX.
+3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter
+   list in `sections.txt` and the place in `position.txt`. Only the current page is in memory.
+   Pages stay valid while the book file (size and modification time) and the layout fingerprint
+   are unchanged; the background layout continues while there is no input.
+4. **Renderer** (`paperust-gfx`): a 1-bit frame buffer in four orientations, text, images and
+   gray planes for smoothed text.
+5. **Panel driver** (`paperust-epd`).
+
+The cache folder of a book is named by a stable FNV-1a 64-bit hash of its path, computed by the
+firmware itself.
+
+## Memory
+
+- On the X4 Pro a custom global allocator sends blocks of 16 KB and more to PSRAM and smaller
+  ones to internal RAM while 64 KB of it stay free for ESP-IDF drivers; each kind of memory gives
+  way to the other when it runs out. Wi-Fi and lwIP buffers also go to PSRAM.
+- On the C3 boards (no PSRAM) the Wi-Fi driver is brought up only when a screen needs it and torn
+  down afterwards, so its memory returns while reading.
+- Images are decoded row by row: memory depends on the width, not the height. The PNG decoder
+  needs about 43 KiB.
+- Heap peaks measured with `just heap` (above the frame buffer): about 104 to 112 KiB for the
+  first opening and full layout of a 1 MB EPUB novel, about 140 KiB for an EPUB with PNG images.
+
+## Data on the card
+
+| What                                           | Where                                                                                                              |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| Settings                                       | `/.config/paperust/settings.txt`                                                                                   |
+| Last book, recent books, statistics            | `last-book.txt`, `recent.txt`, `reading-stats.txt`                                                                 |
+| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
+| Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
+| Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
+| App saves                                      | `apps/2048.txt`                                                                                                    |
+| Received files and printouts                   | `/received`, `/printouts`                                                                                          |
+
+Files are written to a temporary file and renamed into place. FAT cannot rename over an existing
+file, so replacements keep the old copy as `.bak` until the new one is in place, and leftovers of
+interrupted transfers are swept at start.

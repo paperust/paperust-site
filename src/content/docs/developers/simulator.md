@@ -1,0 +1,75 @@
+---
+title: The simulator
+description: paperust-sim runs the firmware's application on a PC, headless with a script of steps or in a window.
+---
+
+`paperust-sim` runs the same application as the firmware (`paperust-app::Shell`) against a
+directory that stands in for the SD card. It has two modes: headless, which applies a script of
+steps and writes every shown frame as a PGM image, and a window with keys and the mouse.
+
+## Run it
+
+```sh
+nix develop -c just sim x4pro --script down,power,idle,tap:400:400,power-hold
+nix develop -c just sim-window x4pro
+```
+
+`just sim BOARD ARGS` runs `cargo run -p paperust-sim -- --board BOARD ARGS`; `just sim-window`
+adds the `window` feature and `--window`.
+
+| Option                  | Meaning                                                                                      |
+| ----------------------- | -------------------------------------------------------------------------------------------- |
+| `--board x4pro\|x4\|x3` | board profile, including the 792×528 panel of the X3 (default `x4pro`)                       |
+| `--sd DIR`              | directory used as the SD card (default `out/sdcard`)                                         |
+| `--out DIR`             | where frames go (default `out/sim`)                                                          |
+| `--script STEPS`        | comma-separated steps, see below                                                             |
+| `--plugged UTC`         | external power connected, the time of day in UTC seconds at the start: sleep shows the clock |
+| `--ntp SERVER`          | an NTP server a time sync really asks; repeatable. Without one the sync fails                |
+| `--web PORT`            | after the script, serve the card over HTTP on `127.0.0.1:PORT` until stopped                 |
+| `--window`              | interactive window (needs the `window` feature)                                              |
+
+## Script steps
+
+| Step                                                  | Meaning                                                   |
+| ----------------------------------------------------- | --------------------------------------------------------- |
+| `up`, `down`, `power`                                 | short presses                                             |
+| `up-hold`, `down-hold`, `power-hold`                  | long presses (0.4 s or more)                              |
+| `up-repeat:N`, `down-repeat:N`                        | held for N repeats                                        |
+| `tap:X:Y`                                             | a tap at a point of the screen                            |
+| `swipe-left`, `swipe-right`, `swipe-up`, `swipe-down` | a swipe across the middle of the screen                   |
+| `idle`                                                | run background work, such as layout, to the end           |
+| `restart`                                             | restart the device, as a wake from deep sleep does        |
+| `wait:S`                                              | S seconds pass, with auto-sleep; `wait:600` is 10 minutes |
+| `unplug`                                              | external power goes away                                  |
+
+Every step other than `wait` takes one simulated second, so reading time adds up in a script.
+There is no step for the Back key under the screen.
+
+Headless frames are written as `out/sim/<board>-NN.pgm`, one line per frame on standard output
+with its status. Frames shown on the way, such as the progress of a long layout, are saved too.
+Gray levels of smoothed text appear as 85 and 170.
+
+## Coordinates and orientation
+
+- `tap:X:Y` and the mouse in the window use portrait screen coordinates, 480×800 on the X4 Pro,
+  as the panel is held upright. The window also shows the panel upright.
+- PGM frames are saved in the reading orientation: a landscape page is 800×480.
+- `swipe-*` directions are as the reader sees the shown screen.
+
+## Window keys
+
+Arrows are Up and Down, `P` is Power (hold it to sleep or wake), `Esc` quits. In a book, hold an
+arrow to jump a chapter. The mouse is the finger on the touch screen.
+
+## Network in the simulator
+
+- Wi-Fi requests are answered at once with `127.0.0.1`. A scan finds three networks: an open
+  `Paperust Cafe`, a secured `Home` and a weak `Neighbour`.
+- `--web PORT` serves the card with the same web server as the device. Requests from pages of
+  another origin, or for another host name than `127.0.0.1` or `localhost`, get 403.
+  `tools/web/WebServerSmoke.py` runs against it.
+- Calibre is answered with `Calibre not found`; there are no LocalSend senders or print clients.
+  Those exchanges are tested against fake peers on `127.0.0.1` in the `paperust-net` tests.
+- `--ntp SERVER` makes a real SNTP request with the device's own client; its time becomes the
+  simulator's clock.
+- A firmware update only checks the image against the simulator board's tag; nothing is written.

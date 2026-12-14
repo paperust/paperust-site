@@ -1,0 +1,163 @@
+---
+title: Installing
+description: Flash Paperust into the spare app1 slot, go back to PapyriX, rollback, and firmware updates from the SD card and the web UI.
+---
+
+Paperust keeps the partition table and the board tag of PapyriX. The flash has two application
+slots: `app0` at `0x10000` and `app1` at `0x650000`, each `0x640000` bytes. During development
+Paperust goes into the spare slot `app1` while PapyriX stays in `app0`, and a small boot-slot
+selector (`otadata` at `0xe000`) decides which one starts.
+
+:::caution
+Paperust is in early development and most features are not yet checked on a device. Keep
+PapyriX in the other slot, and read [Going back to PapyriX](#going-back-to-papyrix) before any
+firmware update.
+:::
+
+There are no release images yet: you build the image yourself.
+
+## What you need
+
+- [Nix](https://nixos.org) with flakes and Docker. Nothing is installed system-wide; see
+  [Building](/developers/building/).
+- A clone of `github.com/paperust/paperust`.
+- A USB cable that carries data, and a device whose USB flashing is not locked. Some Xteink units
+  lock USB flashing; on those, only the SD card route works.
+- Close any serial monitor that holds the port.
+
+## Flash to the spare slot (X4 Pro)
+
+```sh
+nix develop -c just fw x4pro          # build: out/fw/paperust-x4pro.bin
+nix develop -c just flash-app1 x4pro  # write it to app1 (0x650000) and select app1
+nix develop -c just monitor           # USB log
+```
+
+`just fw` builds in Docker (`espressif/idf-rust`, pinned by digest). The first build takes
+several minutes; later builds reuse caches kept in named Docker volumes.
+
+`just flash-app1` runs `esptool` from the Nix shell. It writes the image to `0x650000`, then
+writes an `otadata` that selects `app1` to `0xe000`. PapyriX in `app0` is not touched.
+
+If the port is not found, set it explicitly:
+
+```sh
+PAPERUST_PORT=/dev/cu.usbmodem101 nix develop -c just flash-app1 x4pro
+```
+
+To see which slot boots next:
+
+```sh
+nix develop -c just slot
+```
+
+### X3 and X4 (ESP32-C3)
+
+The `flash-app1` recipe is written for the ESP32-S3. The image for the X3 and X4 is built with
+`just fw xteink-c3` and written with `esptool` for the C3 chip:
+
+```sh
+nix develop -c just fw xteink-c3      # out/fw/paperust-xteink-c3.bin
+nix develop -c esptool --chip esp32c3 write-flash -z 0x650000 out/fw/paperust-xteink-c3.bin
+nix develop -c sh -c 'tools/otadata.py app1 > out/fw/otadata-app1.bin'
+nix develop -c esptool --chip esp32c3 write-flash 0xe000 out/fw/otadata-app1.bin
+```
+
+:::danger
+The `xteink-c3` image has never run on an X3 or X4. Use it only if you can recover the board
+over USB.
+:::
+
+### Through the PapyriX updater
+
+Because the board tag in the image is the PapyriX one (`PAPYRIX-BOARD-V1:x4pro;` on the X4 Pro),
+the PapyriX updater accepts a Paperust image from the SD card or its web UI, and Paperust's
+updater accepts a PapyriX image. Paperust's updater writes the slot that is not running. This
+route is not yet checked on a device.
+
+## Going back to PapyriX
+
+While PapyriX is still in `app0`, going back is one command:
+
+```sh
+nix develop -c just boot-app0
+```
+
+It writes an `otadata` that selects `app0`. Run `just flash-app1` again to return to Paperust.
+
+:::caution[A firmware update always writes the other slot]
+An update started from Paperust running in `app1` (from the settings or `/force_update.bin`)
+overwrites PapyriX in `app0`. A failed write that got past the first sector also leaves `app0`
+erased. After that, `just boot-app0` is no longer a way back. Check `just slot` before and after
+an update.
+:::
+
+If `app0` no longer holds PapyriX, install a PapyriX release image again. Release files are
+`papyrix-x4pro.bin` for the X4 Pro and `papyrix-xteink-c3.bin` for the X3 and X4, on the
+[PapyriX releases](https://github.com/bigbag/papyrix-reader/releases). Either:
+
+- copy it to the card as `/firmware.bin` and run **Settings → Firmware update** in Paperust, or
+- write it to `app0` over USB and select `app0`:
+
+  ```sh
+  nix develop -c esptool --chip esp32s3 --baud 460800 write-flash -z 0x10000 papyrix-x4pro.bin
+  nix develop -c just boot-app0
+  ```
+
+Check the SHA-256 of a downloaded release against its `manifest.json` before you write it.
+
+## Firmware updates from the SD card
+
+Paperust updates itself from a file in the root of the card, like PapyriX. There are two ways.
+
+**From the settings.** Put the image on the card as `/firmware.bin`, then open
+**Settings → Firmware update**. The screen warns not to power off or remove the card and says
+whether `/firmware.bin` was found.
+
+1. Press **Power** to start. Up or Down goes back.
+2. The progress bar moves while the image is written. The screen cannot be left during the write,
+   and the write cannot be cancelled.
+3. On success the screen shows `Update complete! Restarting...` and the device restarts after 2 s
+   into the other slot.
+4. On failure it shows `Update failed`, or `Wrong firmware` if the image is for another chip or
+   board. Any button returns. The boot slot does not change.
+
+`/firmware.bin` stays on the card after the update, as in PapyriX. Delete it from a computer or
+the web UI.
+
+**At startup.** If `/force_update.bin` is on the card, Paperust checks it before the book opens,
+shows `Firmware update in progress` / `Do not power off`, writes it without a progress bar and
+deletes the file whatever the outcome. On success it restarts after 2 s; on failure it starts as
+usual. If the file cannot be deleted (a write-protected card, for example), the device does not
+restart, so the update does not repeat at every start: it shows a message for 5 s that the file
+must be deleted on a computer, and then starts as it was.
+
+### Image checks
+
+Before anything is erased, the whole image is read and checked: file size (at least 64 KB, at
+most the slot size `0x640000`), the magic byte, the chip ID (ESP32-S3 or ESP32-C3), the segments,
+the checksum, the SHA-256 and the board tag. Then the image is read a second time and written,
+and the same checks run on exactly the bytes being written. A broken file therefore never erases
+the other slot. An image without a board tag passes, as in PapyriX (older PapyriX images have no
+tag).
+
+## Firmware updates from the web
+
+Start the web server ([Wi-Fi and file transfer](/guides/wifi-file-transfer/)), open
+`http://<ip>/` and use the **Firmware** tab to upload a `.bin` file. It is stored as
+`/firmware.bin`. Then run **Settings → Firmware update** on the device.
+
+## Rollback
+
+Rollback is enabled in the bootloader of PapyriX on these devices and in the Paperust
+application config. A Paperust image installed by either updater starts in a "pending" state
+and must confirm itself:
+
+- Paperust confirms the running image after its first screen is shown, or just before deep
+  sleep if that comes first.
+- If the new image never gets there (it crashes, or the power is cut before the first screen),
+  the bootloader returns to the previous slot on the next start.
+- While an image is unconfirmed, ESP-IDF refuses to start another update, so a
+  `/force_update.bin` waits for the next start.
+
+Rollback, the update screens and both update paths are not yet checked on a device.
