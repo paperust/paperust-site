@@ -10,7 +10,7 @@ public/screens/. Only the Python standard library is used.
 
 The sample book is generated here: three chapters of lorem ipsum as an EPUB with a drawn
 cover. The other books come from the test data of
-paperust-book (testdata/books) when that checkout is present.
+paperust-formats (testdata/books) when that checkout is present.
 """
 
 import json
@@ -29,7 +29,7 @@ FIRMWARE = os.path.abspath(
     sys.argv[1] if len(sys.argv) > 1 else os.path.join(SITE, "..", "paperust")
 )
 TEST_BOOKS = os.path.join(
-    os.path.dirname(FIRMWARE), "paperust-book", "testdata", "books"
+    os.path.dirname(FIRMWARE), "paperust-formats", "testdata", "books"
 )
 OUT = os.path.join(SITE, "public", "screens")
 

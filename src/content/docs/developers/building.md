@@ -76,12 +76,17 @@ The libraries live in their own repositories under [github.com/paperust](https:/
 (see [Architecture](/developers/architecture/#repositories)) and are git dependencies of the
 firmware. To work on several of them together, check them out side by side and install the
 shared Cargo configuration in their parent directory; it redirects every git dependency to the
-local checkout with `[patch]`:
+local checkout with `[patch]` and sets the directories of the test data that tests read from
+other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_FONTS_DIR`, `PAPERUST_IMAGE_DIR`):
 
 ```text
 <root>/.cargo/config.toml   installed by `just siblings` from tools/siblings/config.toml
 <root>/paperust/            the firmware, the simulator and the migration tool
-<root>/paperust-epd/  <root>/paperust-image/  <root>/paperust-net/  <root>/paperust-book/
+<root>/paperust-epd/        <root>/paperust-image/      <root>/paperust-net/
+<root>/paperust-text/       <root>/paperust-fonts/      <root>/paperust-hyphen/
+<root>/paperust-layout/     <root>/paperust-formats/
+<root>/paperust-platform/   <root>/paperust-gfx/        <root>/paperust-ui/
+<root>/paperust-app/
 <root>/papyrix-reader/      optional: the C++ sources for the oracles
 ```
 
@@ -90,4 +95,7 @@ cd paperust && nix develop -c just siblings
 ```
 
 Cargo loads every patch in every workspace, so all the patched checkouts must be present. Until
-the repositories are published, `Cargo.lock` must already hold the patched packages.
+the repositories are published, `Cargo.lock` must already hold the patched packages. Every
+library builds and tests on its own with `nix develop -c just check` in its checkout. The CI of
+each repository checks out the other library repositories and the firmware repository next to it
+and copies `tools/siblings/config.toml` the same way.

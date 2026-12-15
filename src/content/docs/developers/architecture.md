@@ -47,11 +47,11 @@ repository holds only what is specific to the device:
 | [paperust-net](https://github.com/paperust/paperust-net) | web server, Calibre, LocalSend, IPP, mDNS, SNTP |
 | [paperust-site](https://github.com/paperust/paperust-site) | this documentation site |
 
-The split is in progress: today `paperust-app`, `paperust-ui`, `paperust-gfx` and
-`paperust-platform` are still crates in the `paperust` repository (`crates/`), and `paperust-text`,
-`paperust-fonts`, `paperust-hyphen`, `paperust-layout` and `paperust-formats` are crates of one
-`paperust-book` repository, which goes away once they have their own. `paperust-epd`,
-`paperust-image` and `paperust-net` are already separate.
+Every library is one crate at the root of its repository, with its own test data, goldens, C++
+oracle, generators, fuzz targets and CI. The libraries depend on each other by git: `text` is used
+by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`; `platform`,
+`fonts`, `image` and `text` by `gfx`, `gfx` by `ui`, and all of them by `app`; `net` uses
+`formats` and `text`. `epd`, `image`, `text` and `platform` depend on no other repository.
 
 The libraries are regular Cargo dependencies; see
 [Building](/developers/building/#library-repositories) for working on several of them together.
@@ -62,13 +62,11 @@ The libraries are regular Cargo dependencies; see
 firmware/paperust-fw       ESP-IDF firmware (separate Cargo workspace, built in Docker)
 bins/paperust-sim          PC simulator
 bins/paperust-migrate      PapyriX data migration
-crates/                    paperust-platform, -gfx, -ui, -app until they move out
-fuzz/                      cargo-fuzz targets that go through the renderer (bmp, epdfont)
-tools/oracle               builds and runs the C++ reference tools
+tools/oracle               builds and runs the C++ reference tools of the whole reader
 tools/heap                 heap measurements under valgrind
 tools/otadata.py           builds and decodes the OTA boot-slot selector
-tools/siblings             the shared Cargo [patch] configuration for side-by-side checkouts
-testdata/golden            golden outputs of the renderer, UI scenes and migration
+tools/web                  HTTP limit and load checks of the web server on a reader
+tools/siblings             the shared Cargo [patch] and [env] configuration for side-by-side checkouts
 docs/                      plan, task list, navigation, firmware update notes, interface design
 ```
 

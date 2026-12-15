@@ -17,16 +17,22 @@ its own tests with `just oracle`:
 
 | Repository | Command | Goldens |
 | --- | --- | --- |
-| `paperust` | `just oracle build`, `screens`, `pages BOOK` | `reader-test` and `papyrix-screens`; UI scenes and page dumps for inspection |
-| `paperust` | `just oracle gfx` | text scenarios (`testdata/golden/gfx`) and UI element scenes (`testdata/golden/ui`) |
-| `paperust` | `just oracle migrate` | PapyriX data files for the migration tests (`testdata/golden/migrate`) |
-| `paperust` | `just oracle bq27220`, `cpp-tests` | the BQ27220 capacity writes; the C++ unit tests |
+| `paperust` | `just oracle build`, `screens`, `pages BOOK`, `cpp-tests` | `reader-test` and `papyrix-screens`; UI scenes and page dumps for inspection; the C++ unit tests |
+| `paperust-app` | `just oracle` (`migrate`) | PapyriX data files for the migration tests (`testdata/golden/migrate`) |
+| `paperust-ui` | `just oracle` (`ui`) | UI element scenes (`testdata/golden/ui`) |
+| `paperust-gfx` | `just oracle` (`gfx`) | text scenarios (`testdata/golden/gfx`) |
+| `paperust-platform` | `just oracle` (`bq27220`) | the BQ27220 capacity writes |
+| `paperust-formats` | `just oracle` (`golden`) | page layout of the test books (`testdata/golden/pages`) |
+| `paperust-hyphen` | `just oracle` (`hyphen`) | hyphenation tries and break points (`testdata/golden/hyphen`) |
+| `paperust-fonts` | `just oracle` (`fonts`) | the built-in fonts (`assets/`) |
+| `paperust-text` | `just oracle` (`text`) | NFC and shaping (`testdata/golden/text`) |
 | `paperust-epd` | `just oracle` | panel bus traces (`testdata/golden/epd`) |
 | `paperust-image` | `just oracle` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
-| `paperust-book` | `just oracle [golden\|fonts\|hyphen\|text]` | page layout of the test books, built-in fonts, hyphenation, NFC and shaping |
 
-When the libraries of `paperust-book` move to their own repositories (see
-[Architecture](/developers/architecture/#repositories)), their goldens move with them.
+Each oracle lives in the repository whose tests read its goldens. Tests that need the data of
+another repository (the books and page goldens of `paperust-formats`, the fonts of
+`paperust-fonts`, the images of `paperust-image`) read it from the sibling checkout, through the
+directories that the shared Cargo configuration sets.
 
 The goldens are committed, and the Rust tests compare against them, so `just check` runs without
 Docker.
@@ -51,8 +57,8 @@ is checked separately against the real renderer.
 
 ## Hostile books
 
-`testdata/books/hostile` in `paperust-book` holds broken books made by `tools/gen_books.py`: truncated, empty and
-garbage files, honest and lying zip bombs, an EPUB chapter of 100 MiB of spaces, a spine of
+`testdata/books/hostile` in `paperust-formats` holds broken books made by `tools/gen_books.py`:
+truncated, empty and garbage files, honest and lying zip bombs, an EPUB chapter of 100 MiB of spaces, a spine of
 50 000 references to one document, nesting a million deep in HTML, FB2, EPUB and Markdown, a
 "billion laughs" document, a 4 MiB style sheet with 3000 rules, a zip with a false entry count,
 words of 200 letters, UTF-16 with and without a BOM.
@@ -63,15 +69,15 @@ a hang inside one call is caught too.
 
 ## Fuzzing
 
-Each repository fuzzes the parsers it owns with `just fuzz` (every target for 300 s in parallel)
+Each repository fuzzes the code it owns with `just fuzz` (every target for 300 s in parallel)
 or `just fuzz 60 TARGET…` (named targets for 60 s):
 
 | Repository | Targets |
 | --- | --- |
-| `paperust-book` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html_chapter`, `opf`, `toc`, `css`, `epub` |
+| `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html_chapter`, `opf`, `toc`, `css`, `epub` |
 | `paperust-image` | `jpeg`, `png` |
 | `paperust-net` | `http` |
-| `paperust` | `bmp`, `epdfont` (through the renderer) |
+| `paperust-gfx` | `bmp`, `epdfont` (through the renderer) |
 
 - `cargo fuzz` runs on the stable `rustc` of the dev shell through `RUSTC_BOOTSTRAP=1`, without a
   sanitizer: the crates have no `unsafe` code, so the fuzzer looks for panics, hangs and memory
