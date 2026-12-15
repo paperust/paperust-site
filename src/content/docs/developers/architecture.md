@@ -28,7 +28,8 @@ description: The repositories of Paperust, and how the same application runs on 
 ## Repositories
 
 Paperust lives under [github.com/paperust](https://github.com/paperust). The crates that are of use
-only inside Paperust (the application, the UI, the renderer and the platform contracts) are in
+only inside Paperust (the application, the UI, the renderer, the platform contracts, the built-in
+fonts and the web file manager) are in
 the `paperust` repository, under `crates/`. The general-purpose libraries that any Rust program
 could use have repositories of their own, so that each builds, tests and fuzzes on its own:
 

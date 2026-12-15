@@ -82,7 +82,7 @@ The general-purpose libraries live in their own repositories under [github.com/p
 firmware. To work on several of them together, check them out side by side and install the
 shared Cargo configuration in their parent directory; it redirects every git dependency to the
 local checkout with `[patch]` and sets the directories of the test data that tests read from
-other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_FONTS_DIR`, `PAPERUST_IMAGE_DIR`):
+other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_IMAGE_DIR`):
 
 ```text
 <root>/.cargo/config.toml   installed by `just siblings` from tools/siblings/config.toml

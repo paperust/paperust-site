@@ -36,8 +36,9 @@ The crates of the `paperust` repository (`crates/`) have frozen goldens and no o
 migration data files (`paperust-app`, `testdata/golden/migrate`), the UI element scenes
 (`paperust-ui`, `testdata/golden/ui`), the text scenarios (`paperust-gfx`, `testdata/golden/gfx`)
 and the BQ27220 capacity writes (`paperust-platform`, constants of the `xteink_c3_power` tests)
-were made once by C++ oracles, as were the built-in fonts (`paperust-builtin-fonts`, `assets/`), whose programs stay in the history of the former repositories,
-and are now the project's own snapshots (Paperust keeps no compatibility with PapyriX).
+were made once by C++ oracles, as were the built-in fonts (`paperust-builtin-fonts`,
+`assets/`), whose programs stay in the history of the former repositories, and are now the
+project's own snapshots (Paperust keeps no compatibility with PapyriX).
 `paperust-layout` has no oracle of its own: its page tests read the page goldens of
 `paperust-formats`.
 
@@ -89,7 +90,7 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
   growth.
 - Memory is capped at 256 MB (`-rss_limit_mb`) and each input at 10 s (`-timeout`).
 - Seeds come from the test books (including the hostile ones), images and fonts; the `http`
-  targets have no seed corpus and starts from an empty one; new inputs go to
+  targets have no seed corpus and start from an empty one; new inputs go to
   `fuzz/corpus/<target>`, findings to `fuzz/artifacts/<target>` and logs to `fuzz/logs`.
 
 A finding of the fuzzer: `quick-xml` keeps the names of all open elements, so a document of a million
