@@ -48,6 +48,17 @@ export default defineConfig({
           ],
         },
         {
+          label: "Interface",
+          items: [
+            { slug: "interface" },
+            { slug: "interface/screen-map" },
+            { slug: "interface/research" },
+            { slug: "interface/touch" },
+            { slug: "interface/buttons" },
+            { slug: "interface/three-buttons" },
+          ],
+        },
+        {
           label: "Developers",
           items: [
             { slug: "developers/building" },
