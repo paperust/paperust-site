@@ -56,6 +56,11 @@ nix develop -c just fw x4pro         # X4 Pro -> out/fw/paperust-x4pro.bin
 nix develop -c just fw xteink-c3     # X3 + X4 -> out/fw/paperust-xteink-c3.bin
 ```
 
+`PAPERUST_FW_FEATURES` adds firmware features to either build. `rollback-test` makes an image
+that panics 10 seconds after its first screen while it is still unconfirmed, to check on a
+device that the next start goes back to the previous slot (leave it awake for those 10 seconds:
+a sleep or an update before then confirms it); never install it for reading.
+
 The firmware is a separate Cargo workspace (`firmware/paperust-fw`) on Rust `std` over ESP-IDF
 5.5 (`esp-idf-svc`). The Docker image `espressif/idf-rust` carries the Xtensa toolchain for the
 ESP32-S3 and the RISC-V one for the ESP32-C3, and runs natively on arm64. `cargo` target

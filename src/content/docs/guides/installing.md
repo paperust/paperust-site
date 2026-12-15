@@ -153,10 +153,12 @@ Rollback is enabled in the bootloader of PapyriX on these devices and in the Pap
 application config. A Paperust image installed by either updater starts in a "pending" state
 and must confirm itself:
 
-- Paperust confirms the running image after its first screen is shown, or just before deep
-  sleep if that comes first.
-- If the new image never gets there (it crashes, or the power is cut before the first screen),
-  the bootloader returns to the previous slot on the next start.
+- Paperust confirms the running image 30 seconds after its first screen is shown. If it goes
+  to sleep or starts another update before that, it confirms just before, once its first screen
+  is shown.
+- If the new image crashes or restarts before it is confirmed (before its first screen, or
+  within those 30 seconds), or the power is cut then, the bootloader returns to the previous
+  slot on the next start.
 - While an image is unconfirmed, ESP-IDF refuses to start another update, so a
   `/force_update.bin` waits for the next start.
 

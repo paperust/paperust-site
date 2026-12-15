@@ -179,8 +179,10 @@ here; see [Related projects](/related/).
 
 ## Firmware update
 
-- **Boot confirmation and rollback.** The running image is marked valid after its first screen.
-  A new image that never gets there is rolled back by the bootloader. PapyriX does not confirm.
+- **Boot confirmation and rollback.** The running image is marked valid 30 seconds after its
+  first screen (or before a sleep or an update that comes earlier, once the first screen is
+  shown). A new image that crashes or restarts before that is rolled back by the bootloader.
+  PapyriX does not confirm.
 - **Slot switch** uses ESP-IDF's `esp_ota_set_boot_partition`, not the PapyriX `otadata` writer.
 - **No cancel** during the write.
 - **Board tag.** The image keeps the PapyriX tag `PAPYRIX-BOARD-V1:<board>;`. It names the board,
