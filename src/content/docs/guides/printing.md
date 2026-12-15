@@ -38,7 +38,8 @@ lpadmin -p Paperust -E -v ipp://<ip>:631/ipp/print -m everywhere
 ## What you get
 
 - The page is scaled to the screen, dithered (Floyd–Steinberg) and shown with a full refresh.
-- Only the first page of a job is printed, as in PapyriX; the rest are read and dropped.
+- Every page of a job is printed, up to 100; pages beyond that are read and dropped. If a page
+  cannot be saved, the job prints nothing.
 - Each page is saved as a 1-bit BMP the size of the screen in portrait,
   `/printouts/print-NNNNNN.bmp`, numbered after the highest one in the folder. A page is saved
   only after the job is accepted, through a temporary file.

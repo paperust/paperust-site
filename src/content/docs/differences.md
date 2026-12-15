@@ -5,8 +5,8 @@ description: Where Paperust behaves differently from PapyriX, the firmware whose
 
 Paperust shares the SD card, the partition layout and the board tag with
 [PapyriX](https://github.com/bigbag/papyrix-reader), and its page layout is checked against snapshots
-made from PapyriX code, so this page compares it with PapyriX (version 1.38.2) in detail. Where
-page numbers depend on it, Paperust keeps the PapyriX behaviour, quirks included. The differences
+first made from PapyriX code, so this page compares it with PapyriX (version 1.38.2) in detail.
+Paperust keeps no compatibility with PapyriX: where its behaviour was a quirk, it is fixed. The differences
 below are deliberate; each is recorded with its reason in the project plan (`docs/PLAN.md` in the
 firmware repository). [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) and
 [CrossInk](https://github.com/uxjulia/CrossInk) keep their own data formats and are not compared
@@ -168,6 +168,7 @@ here; see [Related projects](/related/).
 **Printer**
 
 - Back on a shown page returns to the printer screen; in PapyriX it left the app.
+- Every page of a job is printed (up to 100); PapyriX printed only the first.
 - Free space is checked before each page.
 - The 120 s connection limit is also enforced on the socket, not only between requests.
 - Its own minimal mDNS responder announces the printer. It answers only its own subnet, at most

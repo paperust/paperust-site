@@ -30,25 +30,26 @@ Tests that need the data of another repository (the books and page snapshots of
 directories that the shared Cargo configuration sets. `paperust-layout` has no snapshots of its
 own: its page tests read those of `paperust-formats`.
 
-What the snapshots hold, and where they came from:
+What the snapshots hold, and where the first ones came from:
 
-| Area           | Made by                                                         | Comparison                                                                                 |
-| -------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Page layout    | `reader-test --dump`, built with the real image converters      | page breaks line by line, image positions, for every format and every batch size           |
-| Panel drivers  | the C++ drivers on test stubs, recording the bus                | bus traffic byte by byte, with a failure injected at every wait                            |
-| Panel probe    | the C++ classifier                                              | 4000 generated panel replies                                                               |
-| Images         | `ImageConverter`, picojpeg, the progressive JPEG decoder, pngle | output BMPs byte by byte, and the same refusals                                            |
-| Fonts and text | the C++ renderer                                                | reference frames and text metrics bit by bit                                               |
-| UI             | the C++ UI elements and views                                   | scenes pixel by pixel (the five keyboard scenes are generated but not yet compared)        |
-| Hyphenation    | the C++ library                                                 | 7416 cases: 309 words in 12 language settings, with and without fallback breaks            |
-| NFC, shaping   | the C++ helpers                                                 | 335 NFC cases; 65 Arabic and 65 Thai lines, including broken bytes                            |
-| Migration      | the C++ serialization code                                      | files of a `/.papyrix` folder read back                                                    |
-| Network cores  | the C++ unit tests                                              | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
+| Area           | Made by                                                                        | Comparison                                                                          |
+| -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Page layout    | `reader-test --dump`; now the Rust layout itself                               | page breaks line by line, image positions, for every format and every batch size    |
+| Panel drivers  | the C++ drivers on test stubs, recording the bus                               | bus traffic byte by byte, with a failure injected at every wait                     |
+| Panel probe    | the C++ classifier                                                             | 4000 generated panel replies                                                        |
+| Images         | `ImageConverter`, picojpeg, the progressive JPEG decoder, pngle; PNGs now Rust | output BMPs byte by byte, and the same refusals                                     |
+| Fonts and text | the C++ renderer                                                               | reference frames and text metrics bit by bit                                        |
+| UI             | the C++ UI elements and views                                                  | scenes pixel by pixel (the five keyboard scenes are generated but not yet compared) |
+| Hyphenation    | the C++ library                                                                | 7416 cases: 309 words in 12 language settings, with and without fallback breaks     |
+| NFC, shaping   | the C++ helpers                                                                | 335 NFC cases; 65 Arabic and 65 Thai lines, including broken bytes                  |
+| Migration      | the C++ serialization code                                                     | files of a `/.papyrix` folder read back                                             |
+| Network cores  | the C++ unit tests                                                             | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
 
-The page snapshots come from the reference `reader-test`, which measures words by the sum of
-glyph advances, while the firmware measures the drawn glyph box: the layout takes the method as a
-parameter, the tests compare in the snapshot's mode, and the box mode is checked separately
-against the real renderer.
+Where Paperust changes behaviour on purpose, the snapshots are regenerated from Rust with
+`just bless` (the tests write their output over the snapshots when `PAPERUST_BLESS` is set) and
+the change is reviewed in the diff. So far: the layout measures words as the device draws them
+and hyphenates plain text with the hyphenation setting, so the page snapshots are the Rust
+layout's own; PNG colours turn gray by the full BT.601 formula instead of truncating each channel.
 
 ## Hostile books
 
