@@ -4,9 +4,9 @@ import starlight from "@astrojs/starlight";
 
 const REPO = "https://github.com/paperust/paperust";
 
-// The site domain is not decided yet (TBD). Set `site` once it is known; Starlight then also
-// emits a sitemap and canonical URLs.
-const SITE = undefined; // TBD
+// No custom domain yet: the site runs on workers.dev. Pass its address as SITE_URL (for example
+// https://paperust-site.<subdomain>.workers.dev) to get a sitemap and canonical URLs.
+const SITE = process.env.SITE_URL || undefined;
 
 export default defineConfig({
   site: SITE,
