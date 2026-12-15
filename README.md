@@ -1,26 +1,53 @@
-# Paperust website
+# paperust-site
+
+The documentation site, built with Astro and Starlight.
 
 Documentation, features, roadmap and setup guides of [Paperust](https://github.com/paperust/paperust),
-open-source e-reader firmware in Rust for Xteink devices. Built with Astro and Starlight as a
-static site, served by Cloudflare Workers static assets at
-https://paperust-site.paperust.workers.dev until a domain is chosen (TBD in `astro.config.mjs`).
+an independent, open-source e-reader firmware in Rust for [Xteink](https://www.xteink.com) e-paper
+readers. The site is static: Astro with the Starlight theme builds it into `dist/`, and Cloudflare
+Workers static assets serve it at https://paperust-site.paperust.workers.dev until a domain is
+chosen.
 
-Tools come from Nix only: Bun and `just` from `flake.nix`, Astro, Starlight and wrangler from
-`package.json`.
+## Running and building
+
+Tools come from Nix only: Bun and `just` from `flake.nix`; Astro, Starlight and wrangler from
+`package.json` (locked in `bun.lock`).
 
 ```sh
-nix develop -c just install   # bun install --frozen-lockfile
-nix develop -c just dev       # local dev server
-nix develop -c just check     # astro check + astro build -> dist/
-nix develop -c just dry-run   # wrangler deploy --dry-run, publishes nothing
-nix develop -c just deploy    # wrangler deploy (needs a Cloudflare login)
+nix develop -c just install      # bun install --frozen-lockfile
+nix develop -c just dev          # local dev server with live reload
+nix develop -c just build        # bun --bun astro build -> dist/
+nix develop -c just check        # bun --bun astro check, then the build
+nix develop -c just check-sync   # READMEs vs site, after a build (see below)
+nix develop -c just dry-run      # wrangler deploy --dry-run, publishes nothing
+nix develop -c just deploy       # wrangler deploy (needs a Cloudflare login)
 ```
 
-A push to `main` deploys the site from GitHub Actions (`.github/workflows/deploy.yaml`); pull
-requests only build it. The workflow reads the repository secrets `CLOUDFLARE_API_TOKEN` and
-`CLOUDFLARE_ACCOUNT_ID`.
+## Deployment
 
-Pages are Markdown/MDX in `src/content/docs/`; the sidebar order is in `astro.config.mjs`.
+A push to `main` builds and publishes the site from GitHub Actions
+([.github/workflows/deploy.yaml](.github/workflows/deploy.yaml)): `bun install --frozen-lockfile`,
+`astro check`, `astro build`, then `wrangler deploy`. Pull requests only check and build. The
+workflow reads the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and
+`CLOUDFLARE_ACCOUNT_ID`. [wrangler.jsonc](wrangler.jsonc) serves `dist/` without a Worker script,
+with the Starlight 404 page for unknown paths. Set `SITE_URL` at build time to get a sitemap and
+canonical URLs.
+
+## Structure
+
+```text
+astro.config.mjs          Starlight setup and the sidebar order
+src/content/docs/         the pages, Markdown and MDX; the path is the URL
+  index.mdx               home: what it is, key features, supported devices
+  features.md roadmap.md differences.md related.md license.md
+  guides/                 installing, migrating, Wi-Fi, Calibre, LocalSend, printing, clock, ...
+  interface/              screen map and interface design notes
+  developers/             building, simulator, architecture, verification
+src/assets/ src/styles/   logo and custom CSS
+public/screens/           simulator screenshots (tools/screens.py)
+tools/screens.py          remakes the screenshots
+tools/check-sync.py       checks that the READMEs and the site agree
+```
 
 ## Screenshots
 
@@ -37,22 +64,60 @@ cd ../paperust && nix develop -c python3 ../paperust-site/tools/screens.py
 
 ## Keeping docs in sync
 
-The site describes the code of several repositories. When one of them changes, update the pages
-it feeds:
+The site describes the code of every Paperust repository. When behaviour, features, commands,
+supported devices or the public API of a repository change, update its README and the site pages
+listed here in the same change set (see `AGENTS.md` in every repository).
 
-| Repository                                                                                  | Site pages                                                                                                                                                                                                                                                               |
-| ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `paperust` (firmware, simulator, `paperust-migrate`, `docs/PLAN.md`, `docs/TASKS.md`)       | [Roadmap](src/content/docs/roadmap.md), [Features](src/content/docs/features.md), [Compared with other firmwares](src/content/docs/differences.md), all of `guides/`, `developers/building.md`, `developers/simulator.md`, `developers/verification.md`, the screenshots |
-| `paperust` `docs/NAVIGATION.md`, `docs/ui/`                                                 | all of `interface/` (`docs/ui/research.md` and `interface/research.md` carry the same content)                                                                                                                                                                           |
-| `paperust-app` (`src/settings.rs`, `src/shell.rs`, `src/strings.rs`)                        | `guides/settings.md`, `interface/screen-map.md`, the screenshots, `developers/verification.md` (migration oracle)                                                                                                                                                        |
-| `paperust-platform`, `paperust-gfx`, `paperust-ui`                                          | `developers/architecture.md`, `developers/verification.md` (their oracles and fuzz targets)                                                                                                                                                                              |
-| `paperust-text`, `paperust-fonts`, `paperust-hyphen`, `paperust-layout`, `paperust-formats` | Features (Reading), Compared with other firmwares (book formats), `developers/verification.md`; the test books of `paperust-formats` feed the screenshots                                                                                                                |
-| `paperust-epd`                                                                              | the device table on the home page, `developers/verification.md`                                                                                                                                                                                                          |
-| `paperust-image`                                                                            | Features (Images), Compared with other firmwares (Images)                                                                                                                                                                                                                |
-| `paperust-net`                                                                              | `guides/wifi-file-transfer.md`, `guides/calibre.md`, `guides/localsend.md`, `guides/printing.md`, `guides/clock.md` (time sync)                                                                                                                                          |
-| any repository added, renamed or removed                                                    | `developers/architecture.md` (Repositories), `developers/building.md` (Library repositories), the README of `paperust`, `tools/siblings/config.toml` of `paperust` and the CI of every repository                                                                        |
+| Repository                                                                            | Site pages                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `paperust` (firmware, simulator, `paperust-migrate`, `docs/PLAN.md`, `docs/TASKS.md`) | [Home](src/content/docs/index.mdx) (supported devices), [Roadmap](src/content/docs/roadmap.md), [Features](src/content/docs/features.md), [Compared with other firmwares](src/content/docs/differences.md), all of `guides/`, [Building](src/content/docs/developers/building.md), [Simulator](src/content/docs/developers/simulator.md), [Verification](src/content/docs/developers/verification.md), the screenshots                                                         |
+| `paperust` `docs/NAVIGATION.md`, `docs/ui/`                                           | all of `interface/` (`docs/ui/research.md` and [interface/research.md](src/content/docs/interface/research.md) carry the same content)                                                                                                                                                                                                                                                                                                                                         |
+| `paperust-app`                                                                        | [Settings](src/content/docs/guides/settings.md), [Migrating](src/content/docs/guides/migrating.md), [Screen map](src/content/docs/interface/screen-map.md), [Architecture](src/content/docs/developers/architecture.md) (the application, data on the card), [Verification](src/content/docs/developers/verification.md) (migration oracle), the screenshots                                                                                                                   |
+| `paperust-ui`                                                                         | [Screen map](src/content/docs/interface/screen-map.md), [Architecture](src/content/docs/developers/architecture.md), [Verification](src/content/docs/developers/verification.md) (UI oracle)                                                                                                                                                                                                                                                                                   |
+| `paperust-gfx`                                                                        | [Architecture](src/content/docs/developers/architecture.md) (reading pipeline), [Verification](src/content/docs/developers/verification.md) (oracle, fuzz targets)                                                                                                                                                                                                                                                                                                             |
+| `paperust-platform`                                                                   | [Home](src/content/docs/index.mdx) (supported devices), [Installing](src/content/docs/guides/installing.md) (image checks), [Front light](src/content/docs/guides/front-light.md), [Clock](src/content/docs/guides/clock.md), [Architecture](src/content/docs/developers/architecture.md), [Verification](src/content/docs/developers/verification.md)                                                                                                                         |
+| `paperust-formats`                                                                    | [Features](src/content/docs/features.md) (Reading), [Compared with other firmwares](src/content/docs/differences.md) (book formats), [Verification](src/content/docs/developers/verification.md) (oracle, hostile books, fuzz targets); its test books feed the screenshots                                                                                                                                                                                                    |
+| `paperust-layout`                                                                     | [Features](src/content/docs/features.md) (Reading), [Compared with other firmwares](src/content/docs/differences.md) (layout), [Architecture](src/content/docs/developers/architecture.md) (reading pipeline)                                                                                                                                                                                                                                                                  |
+| `paperust-hyphen`                                                                     | [Features](src/content/docs/features.md) (Text), [Settings](src/content/docs/guides/settings.md), [Verification](src/content/docs/developers/verification.md) (hyphenation oracle)                                                                                                                                                                                                                                                                                             |
+| `paperust-fonts`                                                                      | [Features](src/content/docs/features.md) (Text), [Settings](src/content/docs/guides/settings.md) (fonts), [Verification](src/content/docs/developers/verification.md) (fonts oracle)                                                                                                                                                                                                                                                                                           |
+| `paperust-text`                                                                       | [Features](src/content/docs/features.md) (Text), [Verification](src/content/docs/developers/verification.md) (NFC and shaping oracle)                                                                                                                                                                                                                                                                                                                                          |
+| `paperust-epd`                                                                        | [Home](src/content/docs/index.mdx) (supported devices), [Architecture](src/content/docs/developers/architecture.md) (principles), [Verification](src/content/docs/developers/verification.md) (panel oracle)                                                                                                                                                                                                                                                                   |
+| `paperust-image`                                                                      | [Features](src/content/docs/features.md) (Images), [Compared with other firmwares](src/content/docs/differences.md) (Images), [Architecture](src/content/docs/developers/architecture.md) (memory), [Verification](src/content/docs/developers/verification.md), [License](src/content/docs/license.md) (third-party code)                                                                                                                                                     |
+| `paperust-net`                                                                        | [Features](src/content/docs/features.md) (Network), [Wi-Fi and file transfer](src/content/docs/guides/wifi-file-transfer.md), [Calibre](src/content/docs/guides/calibre.md), [LocalSend](src/content/docs/guides/localsend.md), [Printing](src/content/docs/guides/printing.md), [Clock](src/content/docs/guides/clock.md) (time sync), [Simulator](src/content/docs/developers/simulator.md) (network), [Verification](src/content/docs/developers/verification.md) (fuzzing) |
+| `paperust-site`                                                                       | this README                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| any repository added, renamed or removed                                              | [Architecture](src/content/docs/developers/architecture.md) (Repositories), [Building](src/content/docs/developers/building.md) (Library repositories), the README of `paperust`, `tools/siblings/config.toml` of `paperust` and the CI of every repository                                                                                                                                                                                                                    |
 
-The READMEs of the repositories and these pages must agree on the feature list, the supported
-devices, the build commands and the list of repositories. The roadmap follows `docs/PLAN.md`
-(section 8) and the table in `docs/TASKS.md`: mark an item done only when the task is done, and
-drop "(not yet verified on a device)" only after a check on hardware is recorded in the plan.
+The one-line description of each repository is written once and used three times: as the first
+line of its README, in the Repositories table of
+[developers/architecture.md](src/content/docs/developers/architecture.md) and in the repository
+map of the `paperust` README. The roadmap follows `docs/PLAN.md` (section 8) and the table in
+`docs/TASKS.md`: mark an item done only when the task is done, and drop "(not yet verified on a
+device)" only after a check on hardware is recorded in the plan.
+
+### The sync check
+
+`tools/check-sync.py` (Python 3, standard library only) checks, with every repository checked out
+next to this one and after a build:
+
+- every repository in the Repositories table of the architecture page is a sibling checkout, and
+  the first line of its README (after the title, without the final period) is the description on
+  the site;
+- the repository map of the `paperust` README has the same repositories and descriptions;
+- the sync table above names every repository and links only pages that exist;
+- every repository the Features page links to is in the Repositories table and checked out;
+- every absolute link to a page of the site in a README resolves to a page in `dist/`, and to a
+  heading id when it has a `#fragment`;
+- every repository has `AGENTS.md` and a `CLAUDE.md` that contains only `@AGENTS.md`.
+
+```sh
+nix develop -c just build && nix develop -c just check-sync   # or: python3 tools/check-sync.py [ROOT]
+```
+
+It prints one line per problem and exits with status 1 if there is any. It is not part of CI: the
+deploy workflow checks out only this repository, and the other repositories are private.
+
+## License
+
+Licensed under either of Apache License, Version 2.0 or MIT license at your option
+(`MIT OR Apache-2.0`, see `package.json`). The [License](src/content/docs/license.md) page covers
+Paperust and the code derived from PapyriX.
