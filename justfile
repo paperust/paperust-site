@@ -31,3 +31,8 @@ deploy: build
 
 _deps:
     @[ -d node_modules ] || bun install --frozen-lockfile
+
+# Check that the READMEs of the sibling checkouts and the site agree (tools/check-sync.py).
+# Needs every repository checked out next to this one; run after `just build`.
+check-sync:
+    python3 tools/check-sync.py
