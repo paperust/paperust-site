@@ -14,7 +14,8 @@ Checks:
    descriptions.
 3. The sync table of this README names every repository, and every page it links exists.
 4. Every repository the Features page links to is in the Repositories table and checked out.
-5. Every link to the site in a README resolves to a built page in dist/ (and to a heading id
+5. Every link to the site in a README (of a repository, or of a crate in crates/ of paperust)
+   resolves to a built page in dist/ (and to a heading id
    when it has a fragment).
 6. Every repository has AGENTS.md and a CLAUDE.md that imports it.
 
@@ -141,8 +142,13 @@ def main() -> int:
     if not (DIST / "index.html").is_file():
         errors.append("dist/ is not built: run `bun --bun astro build` first")
     else:
-        for name in repos:
-            readme = root / name / "README.md"
+        # The READMEs of the repositories, and of the crates in crates/ of paperust.
+        readmes = [(name, root / name / "README.md") for name in repos]
+        readmes += [
+            (f"paperust/{p.parent.relative_to(root / 'paperust').as_posix()}", p)
+            for p in sorted((root / "paperust" / "crates").glob("*/README.md"))
+        ]
+        for name, readme in readmes:
             if not readme.is_file():
                 continue
             for m in SITE_LINK.finditer(readme.read_text(encoding="utf-8")):

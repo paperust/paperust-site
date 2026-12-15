@@ -63,6 +63,10 @@ The libraries are regular Cargo dependencies; see
 ## The firmware repository
 
 ```text
+crates/paperust-app        the application: screens, reader, library, settings, apps, network screens
+crates/paperust-ui         UI elements, themes, the keyboard, the home and clock views, QR codes
+crates/paperust-gfx        the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
+crates/paperust-platform   boards, display, input, touch, battery, RTC, front light, firmware image check
 firmware/paperust-fw       ESP-IDF firmware (separate Cargo workspace, built in Docker)
 bins/paperust-sim          PC simulator
 bins/paperust-migrate      PapyriX data migration
