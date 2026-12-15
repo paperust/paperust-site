@@ -34,15 +34,15 @@ could use have repositories of their own, so that each builds, tests and fuzzes 
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer and platform crates, the ESP-IDF firmware, the PC simulator, the PapyriX data migration tool, the oracle, heap and web tools, and the design notes |
+| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the PapyriX data migration tool, the oracle, heap and web tools, and the design notes |
 | [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
-| [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, the page store, plain text with its encodings, and the `ContentParser` trait |
+| [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, plain text with its encodings, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
-| [paperust-fonts](https://github.com/paperust/paperust-fonts) | The `.epdfont` font format, font families and the built-in fonts |
+| [paperust-fonts](https://github.com/paperust/paperust-fonts) | The `.epdfont` font format and font families |
 | [paperust-text](https://github.com/paperust/paperust-text) | UTF-8 decoding of untrusted text, NFC composition, Thai and Arabic shaping, and language detection for hyphenation |
 | [paperust-epd](https://github.com/paperust/paperust-epd) | E-paper panel bus, panel probe and drivers: UC8279 and UC8179 (X4 Pro), UC8279 and UC8253 (X3), SSD1677 (X4) |
 | [paperust-image](https://github.com/paperust/paperust-image) | BMP, baseline and progressive JPEG and PNG decoding, with dithering and scaling row by row |
-| [paperust-net](https://github.com/paperust/paperust-net) | Network services: web server, Calibre wireless device, LocalSend receiver, IPP printer, mDNS and SNTP |
+| [paperust-net](https://github.com/paperust/paperust-net) | Network services: HTTP server core, Calibre wireless device, LocalSend receiver, IPP printer, mDNS and SNTP |
 | [paperust-site](https://github.com/paperust/paperust-site) | The documentation site, built with Astro and Starlight |
 
 The descriptions above are the first lines of the repositories' READMEs; `just check-sync` in
@@ -63,19 +63,21 @@ The libraries are regular Cargo dependencies; see
 ## The firmware repository
 
 ```text
-crates/paperust-app        the application: screens, reader, library, settings, apps, network screens
-crates/paperust-ui         UI elements, themes, the keyboard, the home and clock views, QR codes
-crates/paperust-gfx        the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
-crates/paperust-platform   boards, display, input, touch, battery, RTC, front light, firmware image check
-firmware/paperust-fw       ESP-IDF firmware (separate Cargo workspace, built in Docker)
-bins/paperust-sim          PC simulator
-bins/paperust-migrate      PapyriX data migration
-tools/oracle               builds and runs the C++ reference tools of the whole reader
-tools/heap                 heap measurements under valgrind
-tools/otadata.py           builds and decodes the OTA boot-slot selector
-tools/web                  HTTP limit and load checks of the web server on a reader
-tools/siblings             the shared Cargo [patch] and [env] configuration for side-by-side checkouts
-docs/                      plan, task list, navigation, firmware update notes, interface design
+crates/paperust-app            the application: screens, reader, library, settings, apps, network screens
+crates/paperust-ui             UI elements, themes, the keyboard, the home and clock views, QR codes
+crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
+crates/paperust-platform       boards, display, input, touch, battery, RTC, front light, firmware image check
+crates/paperust-builtin-fonts  the fonts built into the firmware
+crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
+firmware/paperust-fw           ESP-IDF firmware (separate Cargo workspace, built in Docker)
+bins/paperust-sim              PC simulator
+bins/paperust-migrate          PapyriX data migration
+tools/oracle                   builds and runs the C++ reference tools of the whole reader
+tools/heap                     heap measurements under valgrind
+tools/otadata.py               builds and decodes the OTA boot-slot selector
+tools/web                      HTTP limit and load checks of the web server on a reader
+tools/siblings                 the shared Cargo [patch] and [env] configuration for side-by-side checkouts
+docs/                          plan, task list, navigation, firmware update notes, interface design
 ```
 
 ## The application

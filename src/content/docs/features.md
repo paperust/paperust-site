@@ -10,7 +10,7 @@ differently from PapyriX, whose SD card it shares, see
 
 ## Reading
 
-Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperust-layout](https://github.com/paperust/paperust-layout), [paperust-hyphen](https://github.com/paperust/paperust-hyphen), [paperust-fonts](https://github.com/paperust/paperust-fonts), [paperust-text](https://github.com/paperust/paperust-text), [paperust-image](https://github.com/paperust/paperust-image), [paperust-gfx](https://github.com/paperust/paperust/tree/main/crates/paperust-gfx), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
+Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperust-layout](https://github.com/paperust/paperust-layout), [paperust-hyphen](https://github.com/paperust/paperust-hyphen), [paperust-fonts](https://github.com/paperust/paperust-fonts), [paperust-builtin-fonts](https://github.com/paperust/paperust/tree/main/crates/paperust-builtin-fonts), [paperust-text](https://github.com/paperust/paperust-text), [paperust-image](https://github.com/paperust/paperust-image), [paperust-gfx](https://github.com/paperust/paperust/tree/main/crates/paperust-gfx), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
 
 **Formats**
 
@@ -79,7 +79,7 @@ Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paper
 
 ## Network
 
-Code: [paperust-net](https://github.com/paperust/paperust-net), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
+Code: [paperust-net](https://github.com/paperust/paperust-net), [paperust-web](https://github.com/paperust/paperust/tree/main/crates/paperust-web), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
 
 All network features are not yet checked on a device.
 

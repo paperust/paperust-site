@@ -20,14 +20,13 @@ its own tests with `just oracle`:
 | `paperust` | `just oracle build`, `screens`, `pages BOOK`, `cpp-tests` | `reader-test` and `papyrix-screens`; UI scenes and page dumps for inspection; the C++ unit tests |
 | `paperust-formats` | `just oracle` (`golden`) | page layout of the test books (`testdata/golden/pages`) |
 | `paperust-hyphen` | `just oracle` (`hyphen`) | hyphenation tries and break points (`testdata/golden/hyphen`) |
-| `paperust-fonts` | `just oracle` (`fonts`) | the built-in fonts (`assets/`) |
 | `paperust-text` | `just oracle` (`text`) | NFC and shaping (`testdata/golden/text`) |
 | `paperust-epd` | `just oracle` | panel bus traces (`testdata/golden/epd`) |
 | `paperust-image` | `just oracle` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
 
 Each oracle lives in the repository whose tests read its goldens. Tests that need the data of
-another repository (the books and page goldens of `paperust-formats`, the fonts of
-`paperust-fonts`, the images of `paperust-image`) read it from the sibling checkout, through the
+another repository (the books and page goldens of `paperust-formats`, the images of
+`paperust-image`) read it from the sibling checkout, through the
 directories that the shared Cargo configuration sets.
 
 The goldens are committed and the Rust tests compare against them, so `just check` runs without
@@ -37,7 +36,7 @@ The crates of the `paperust` repository (`crates/`) have frozen goldens and no o
 migration data files (`paperust-app`, `testdata/golden/migrate`), the UI element scenes
 (`paperust-ui`, `testdata/golden/ui`), the text scenarios (`paperust-gfx`, `testdata/golden/gfx`)
 and the BQ27220 capacity writes (`paperust-platform`, constants of the `xteink_c3_power` tests)
-were made once by C++ oracles, whose programs stay in the history of the former repositories,
+were made once by C++ oracles, as were the built-in fonts (`paperust-builtin-fonts`, `assets/`), whose programs stay in the history of the former repositories,
 and are now the project's own snapshots (Paperust keeps no compatibility with PapyriX).
 `paperust-layout` has no oracle of its own: its page tests read the page goldens of
 `paperust-formats`.
@@ -81,15 +80,16 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 | --- | --- |
 | `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html_chapter`, `opf`, `toc`, `css`, `epub` |
 | `paperust-image` | `jpeg`, `png` |
-| `paperust-net` | `http` |
+| `paperust-net` | `http` (the HTTP core) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (through the renderer) |
+| `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
 
 - `cargo fuzz` runs on the stable `rustc` of the dev shell through `RUSTC_BOOTSTRAP=1`, without a
   sanitizer: the crates have no `unsafe` code, so the fuzzer looks for panics, hangs and memory
   growth.
 - Memory is capped at 256 MB (`-rss_limit_mb`) and each input at 10 s (`-timeout`).
-- Seeds come from the test books (including the hostile ones), images and fonts; `paperust-net`
-  has no seed corpus and starts from an empty one; new inputs go to
+- Seeds come from the test books (including the hostile ones), images and fonts; the `http`
+  targets have no seed corpus and starts from an empty one; new inputs go to
   `fuzz/corpus/<target>`, findings to `fuzz/artifacts/<target>` and logs to `fuzz/logs`.
 
 A finding of the fuzzer: `quick-xml` keeps the names of all open elements, so a document of a million

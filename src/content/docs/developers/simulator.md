@@ -66,8 +66,9 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
 
 - Wi-Fi requests are answered at once with `127.0.0.1`. A scan finds three networks: an open
   `Paperust Cafe`, a secured `Home` and a weak `Neighbour`.
-- `--web PORT` serves the card with the same web server as the device. Requests from pages of
-  another origin, or for another host name than `127.0.0.1` or `localhost`, get 403. As on the
+- `--web PORT` serves the card with the same web file manager as the device (`paperust-web`).
+  Requests from pages of another origin, or for another host name than `127.0.0.1` or
+  `localhost`, get 403. As on the
   device, every request but the page needs the access code it prints at the start (or the one
   of `--web-code`). `tools/web/WebServerSmoke.py --host 127.0.0.1 --port PORT --code CODE` runs
   against it.
