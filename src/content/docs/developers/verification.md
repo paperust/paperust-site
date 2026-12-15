@@ -21,7 +21,7 @@ its own tests with `just oracle`:
 | `paperust-app` | `just oracle` (`migrate`) | PapyriX data files for the migration tests (`testdata/golden/migrate`) |
 | `paperust-ui` | `just oracle` (`ui`) | UI element scenes (`testdata/golden/ui`) |
 | `paperust-gfx` | `just oracle` (`gfx`) | text scenarios (`testdata/golden/gfx`) |
-| `paperust-platform` | `just oracle` (`bq27220`) | the BQ27220 capacity writes |
+| `paperust-platform` | `just oracle` (`bq27220`) | the BQ27220 capacity writes (`out/oracle/bq27220.txt`, not committed: its lines are copied into the constants of the `xteink_c3_power` tests) |
 | `paperust-formats` | `just oracle` (`golden`) | page layout of the test books (`testdata/golden/pages`) |
 | `paperust-hyphen` | `just oracle` (`hyphen`) | hyphenation tries and break points (`testdata/golden/hyphen`) |
 | `paperust-fonts` | `just oracle` (`fonts`) | the built-in fonts (`assets/`) |
@@ -34,8 +34,10 @@ another repository (the books and page goldens of `paperust-formats`, the fonts 
 `paperust-fonts`, the images of `paperust-image`) read it from the sibling checkout, through the
 directories that the shared Cargo configuration sets.
 
-The goldens are committed, and the Rust tests compare against them, so `just check` runs without
-Docker.
+The goldens are committed (except the BQ27220 output of `paperust-platform`, whose values live in
+the test code), and the Rust tests compare against them, so `just check` runs without Docker.
+`paperust-layout` has no oracle of its own: its page tests read the page goldens of
+`paperust-formats`.
 
 | Area           | Oracle                                                          | Comparison                                                                                 |
 | -------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
@@ -44,9 +46,9 @@ Docker.
 | Panel probe    | the C++ classifier                                              | 4000 generated panel replies                                                               |
 | Images         | `ImageConverter`, picojpeg, the progressive JPEG decoder, pngle | output BMPs byte by byte, and the same refusals                                            |
 | Fonts and text | the C++ renderer                                                | reference frames and text metrics bit by bit                                               |
-| UI             | the C++ UI elements and views                                   | scenes pixel by pixel                                                                      |
-| Hyphenation    | the C++ library                                                 | 6480 cases: 270 words in 12 language settings                                              |
-| NFC, shaping   | the C++ helpers                                                 | 296 NFC cases; 65 Arabic and Thai lines, including broken bytes                            |
+| UI             | the C++ UI elements and views                                   | scenes pixel by pixel (the five keyboard scenes are generated but not yet compared)        |
+| Hyphenation    | the C++ library                                                 | 7416 cases: 309 words in 12 language settings, with and without fallback breaks            |
+| NFC, shaping   | the C++ helpers                                                 | 335 NFC cases; 65 Arabic and 65 Thai lines, including broken bytes                            |
 | Migration      | the C++ serialization code                                      | files of a `/.papyrix` folder read back                                                    |
 | Network cores  | the C++ unit tests                                              | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
 
@@ -83,7 +85,8 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
   sanitizer: the crates have no `unsafe` code, so the fuzzer looks for panics, hangs and memory
   growth.
 - Memory is capped at 256 MB (`-rss_limit_mb`) and each input at 10 s (`-timeout`).
-- Seeds come from the test books (including the hostile ones), images and fonts; new inputs go to
+- Seeds come from the test books (including the hostile ones), images and fonts; `paperust-net`
+  has no seed corpus and starts from an empty one; new inputs go to
   `fuzz/corpus/<target>`, findings to `fuzz/artifacts/<target>` and logs to `fuzz/logs`.
 
 A finding of the fuzzer: `quick-xml` keeps the names of all open elements, so a document of a million

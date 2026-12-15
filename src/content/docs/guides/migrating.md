@@ -3,9 +3,10 @@ title: Migrating from PapyriX
 description: Carry PapyriX settings, recent books, reading statistics, Wi-Fi networks and the 2048 game over to Paperust with paperust-migrate.
 ---
 
-Paperust does not read the PapyriX data folder `/.papyrix/` while it runs; it keeps its own data
-in `/.config/paperust/`. Both firmwares can therefore use one card without spoiling each other's
-data. Without migration Paperust simply starts from a clean slate.
+Paperust keeps its own data in `/.config/paperust/` and never writes to the PapyriX data folder
+`/.papyrix/`. Both firmwares can therefore use one card without spoiling each other's data. The
+only PapyriX file it reads while it runs is the Wi-Fi list (see [below](#wi-fi-networks)); without
+migration Paperust otherwise starts from a clean slate.
 
 `paperust-migrate` is a PC tool in the Paperust repository that converts the PapyriX data on a
 card. It only reads `/.papyrix/`, and it never overwrites a Paperust file that already exists, so
@@ -41,8 +42,11 @@ write`. It exits with status 1 if something could not be read or written, and wi
 | `apps/clock.txt`                  | `settings.txt`              | clock format, date format, time zone, clock on battery              |
 | `wifi.bin`                        | `wifi.txt`                  | saved networks and passwords                                        |
 
-Wi-Fi networks are also taken over automatically: at its first start, if `wifi.txt` does not exist
-yet, Paperust reads `/.papyrix/wifi.bin`. The PapyriX file stays in place for PapyriX.
+### Wi-Fi networks
+
+Wi-Fi networks are also taken over automatically: at every start, while neither `wifi.txt` nor its
+backup exists, Paperust reads `/.papyrix/wifi.bin` (or `wifi.bin.bak`). The PapyriX file stays in
+place for PapyriX.
 
 ### Settings
 

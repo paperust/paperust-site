@@ -27,12 +27,12 @@ to it.
 
 ## What it is
 
-Paperust is an independent, open-source firmware for Xteink e-paper readers, written in Rust. It
-was written with an eye on the existing firmwares for these devices, above all
-[PapyriX](https://github.com/bigbag/papyrix-reader), and also
-[CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) and
-[CrossInk](https://github.com/uxjulia/CrossInk). The same application code runs on the device and
-in a PC simulator. It is a community project, not affiliated with Xteink or with the authors of
+Paperust is an independent, open-source firmware for [Xteink](https://www.xteink.com) e-paper
+readers, written in Rust. It was written with an eye on the existing firmwares for these devices:
+[CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader),
+[CrossInk](https://github.com/uxjulia/CrossInk) and
+[PapyriX](https://github.com/bigbag/papyrix-reader). The same application code runs on the device
+and in a PC simulator. It is a community project, not affiliated with Xteink or with the authors of
 those firmwares.
 
 <div class="screens">
@@ -57,7 +57,7 @@ Screens from the [simulator](/developers/simulator/) on the X4 Pro.
 		PapyriX code built on a PC.
 	</Card>
 	<Card title="Shares the card with PapyriX" icon="document">
-		Paperust keeps its data in `/.config/paperust/` and does not touch `/.papyrix/`, so both
+		Paperust keeps its data in `/.config/paperust/` and never writes to `/.papyrix/`, so both
 		firmwares can use one SD card.
 	</Card>
 </CardGrid>

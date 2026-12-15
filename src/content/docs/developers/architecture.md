@@ -15,8 +15,9 @@ description: The repositories of Paperust, and how the same application runs on 
 - **No platform calls in library code.** Time, files and restarts come in as parameters or
   traits; there are no global singletons for the theme, translations, the SD card or the
   renderer, only an explicit context.
-- **Drivers over `embedded-hal` 1.0.** Panel drivers use `SpiDevice`, `OutputPin`, `InputPin` and
-  `DelayNs`, so their command sequences are checked on the PC against a recording mock.
+- **Drivers over `embedded-hal` 1.0.** The panel bus takes an exclusive `SpiBus` with a chip-select
+  `OutputPin`, and the drivers use `OutputPin`, `InputPin` and `DelayNs`, so their command
+  sequences are checked on the PC against a recording mock.
 - **Boards as Cargo features**, not preprocessor targets: `x4pro`, and `xteink-c3` for one image
   that serves the X3 and the X4.
 - **No `unsafe`** in the library crates (`unsafe_code = "forbid"`). In the firmware it appears
@@ -32,26 +33,32 @@ repository holds only what is specific to the device:
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | the ESP-IDF firmware (`firmware/paperust-fw`), the PC simulator (`bins/paperust-sim`), the PapyriX data migration tool (`bins/paperust-migrate`), the C++ oracle and heap tools, the plan and design notes (`docs/`) |
-| [paperust-app](https://github.com/paperust/paperust-app) | the application: screens, reader, library, settings, apps, network screens, migration logic |
-| [paperust-ui](https://github.com/paperust/paperust-ui) | UI elements, themes, keyboard, home and clock views |
-| [paperust-gfx](https://github.com/paperust/paperust-gfx) | renderer: orientations, text, images, grayscale planes |
-| [paperust-platform](https://github.com/paperust/paperust-platform) | contracts shared by the simulator and the firmware: boards, display, input, touch, battery, RTC, front light, firmware image check |
-| [paperust-formats](https://github.com/paperust/paperust-formats) | EPUB 2/3 with CSS, FB2, HTML, Markdown, TXT, ZIP, covers |
-| [paperust-layout](https://github.com/paperust/paperust-layout) | line breaking, justification, pagination, encodings, the `ContentParser` trait |
-| [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | hyphenation at explicit hyphens and by Liang patterns for seven languages |
-| [paperust-fonts](https://github.com/paperust/paperust-fonts) | the `.epdfont` format, font families, the built-in fonts |
-| [paperust-text](https://github.com/paperust/paperust-text) | UTF-8 decoding of untrusted text, NFC, Thai and Arabic shaping |
-| [paperust-epd](https://github.com/paperust/paperust-epd) | panel bus, panel probe, drivers: UC8279 and UC8179 (X4 Pro), UC8279 and UC8253 (X3), SSD1677 (X4) |
-| [paperust-image](https://github.com/paperust/paperust-image) | BMP, baseline and progressive JPEG, PNG; dithering and scaling, row by row |
-| [paperust-net](https://github.com/paperust/paperust-net) | web server, Calibre, LocalSend, IPP, mDNS, SNTP |
-| [paperust-site](https://github.com/paperust/paperust-site) | this documentation site |
+| [paperust](https://github.com/paperust/paperust) | The ESP-IDF firmware, the PC simulator, the PapyriX data migration tool, the oracle and heap tools, and the design notes |
+| [paperust-app](https://github.com/paperust/paperust-app) | The application: screens, reader, library, settings, apps, network screens and migration logic |
+| [paperust-ui](https://github.com/paperust/paperust-ui) | UI elements, themes, the on-screen keyboard, the home and clock views, the 2048 board and QR codes |
+| [paperust-gfx](https://github.com/paperust/paperust-gfx) | The renderer: lines, text, images and grayscale planes on the 1-bit frame buffer, in four orientations |
+| [paperust-platform](https://github.com/paperust/paperust-platform) | Contracts shared by the simulator and the firmware: boards, display, input, touch, battery, RTC, front light and the firmware image check |
+| [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
+| [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, the page store, plain text with its encodings, and the `ContentParser` trait |
+| [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
+| [paperust-fonts](https://github.com/paperust/paperust-fonts) | The `.epdfont` font format, font families and the built-in fonts |
+| [paperust-text](https://github.com/paperust/paperust-text) | UTF-8 decoding of untrusted text, NFC composition, Thai and Arabic shaping, and language detection for hyphenation |
+| [paperust-epd](https://github.com/paperust/paperust-epd) | E-paper panel bus, panel probe and drivers: UC8279 and UC8179 (X4 Pro), UC8279 and UC8253 (X3), SSD1677 (X4) |
+| [paperust-image](https://github.com/paperust/paperust-image) | BMP, baseline and progressive JPEG and PNG decoding, with dithering and scaling row by row |
+| [paperust-net](https://github.com/paperust/paperust-net) | Network services: web server, Calibre wireless device, LocalSend receiver, IPP printer, mDNS and SNTP |
+| [paperust-site](https://github.com/paperust/paperust-site) | The documentation site, built with Astro and Starlight |
 
-Every library is one crate at the root of its repository, with its own test data, goldens, C++
-oracle, generators, fuzz targets and CI. The libraries depend on each other by git: `text` is used
-by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`; `platform`,
-`fonts`, `image` and `text` by `gfx`, `gfx` by `ui`, and all of them by `app`; `net` uses
-`formats` and `text`. `epd`, `image`, `text` and `platform` depend on no other repository.
+The descriptions above are the first lines of the repositories' READMEs; `just check-sync` in
+this site's repository checks that they agree.
+
+Every library is one crate at the root of its repository, with its own tests and CI; most also
+carry test data, committed goldens from a C++ oracle, generators and fuzz targets
+(see [Verification](/developers/verification/)). The libraries depend on each other by git:
+`text` is used by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`;
+`platform`, `fonts`, `image` and `text` by `gfx`; `gfx`, `platform`, `fonts` and `image` by `ui`;
+`ui`, `gfx`, `formats`, `layout`, `fonts`, `image` and `platform` by `app`; `net` uses `formats`
+and `text` (and `image` in its tests). `epd`, `image`, `text` and `platform` depend on no other
+repository. The firmware uses `app`, `epd`, `fonts`, `gfx`, `net` and `platform`.
 
 The libraries are regular Cargo dependencies; see
 [Building](/developers/building/#library-repositories) for working on several of them together.
