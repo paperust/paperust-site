@@ -79,6 +79,8 @@ here; see [Related projects](/related/).
 - **Images in FB2** are shown. PapyriX skips them.
 - **JPEG 4:4:0.** PapyriX takes the lower luma block of each MCU from the wrong offset, which
   draws the bottom 8 rows of every MCU row black. Paperust fixes this.
+- **PNG colours** turn gray by the full BT.601 sum, `(77 R + 150 G + 29 B) >> 8`: white is 255
+  and grays stay exact. PapyriX truncated each channel on its own, up to 2 levels darker.
 - **PNG** is decoded by a Rust version of pngle 1.0.2 and its tinfl inflater, streaming, with
   memory independent of the image height, on both boards. Interlaced PNG is refused as
   unsupported: PapyriX draws uninitialized memory for it. There is no largest-free-block check
@@ -168,7 +170,7 @@ here; see [Related projects](/related/).
 **Printer**
 
 - Back on a shown page returns to the printer screen; in PapyriX it left the app.
-- Every page of a job is printed (up to 100); PapyriX printed only the first.
+- Every page of a job is printed (up to 64); PapyriX printed only the first.
 - Free space is checked before each page.
 - The 120 s connection limit is also enforced on the socket, not only between requests.
 - Its own minimal mDNS responder announces the printer. It answers only its own subnet, at most

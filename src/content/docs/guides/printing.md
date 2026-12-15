@@ -1,6 +1,6 @@
 ---
 title: Printing to the reader
-description: Use the reader as a driverless IPP printer; each page is shown on the screen and saved in /printouts.
+description: Use the reader as a driverless IPP printer; printed pages are shown on the screen and saved in /printouts.
 ---
 
 Paperust can act as a driverless network printer. A computer or phone on the same network prints
@@ -37,12 +37,16 @@ lpadmin -p Paperust -E -v ipp://<ip>:631/ipp/print -m everywhere
 
 ## What you get
 
-- The page is scaled to the screen, dithered (Floyd–Steinberg) and shown with a full refresh.
-- Every page of a job is printed, up to 100; pages beyond that are read and dropped. If a page
-  cannot be saved, the job prints nothing.
+- Each page is scaled to the screen and dithered (Floyd–Steinberg). When the job is done, its
+  first page is shown with a full refresh, and `Pages printed` counts all of its pages.
+- Every page of a job is printed, up to 64 (as many as the screen pages through); pages beyond
+  that are read and dropped.
 - Each page is saved as a 1-bit BMP the size of the screen in portrait,
-  `/printouts/print-NNNNNN.bmp`, numbered after the highest one in the folder. A page is saved
-  only after the job is accepted, through a temporary file.
+  `/printouts/print-NNNNNN.bmp`. While the job is read, each finished page waits in a temporary
+  file; when the job is accepted, the pages take the next free numbers in order.
+- If a page cannot be written to its temporary file (the card is nearly full), the job prints
+  nothing. If a page cannot take its name, the pages before it stay saved and the rest are
+  dropped.
 - Up and Down page through the last 64 printouts. Back or Power on a page returns to the printer
   screen.
 - `The last job did not print` after a failed job, for example when the card is nearly full: a

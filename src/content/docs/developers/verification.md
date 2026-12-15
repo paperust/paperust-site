@@ -46,7 +46,7 @@ What the snapshots hold, and where the first ones came from:
 | Network cores  | the C++ unit tests                                                             | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
 
 Where Paperust changes behaviour on purpose, the snapshots are regenerated from Rust with
-`just bless` (the tests write their output over the snapshots when `PAPERUST_BLESS` is set) and
+`just bless` (the tests write their output over the snapshots when `PAPERUST_BLESS` is `1`) and
 the change is reviewed in the diff. So far: the layout measures words as the device draws them
 and hyphenates plain text with the hyphenation setting, so the page snapshots are the Rust
 layout's own; PNG colours turn gray by the full BT.601 formula instead of truncating each channel.
