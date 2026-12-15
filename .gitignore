@@ -11,7 +11,6 @@ result
 .direnv/
 
 # logs and local env
-npm-debug.log*
 .env
 .env.*
 .dev.vars*

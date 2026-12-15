@@ -10,9 +10,9 @@
     in {
       devShells = forAll (pkgs: {
         default = pkgs.mkShell {
-          # Node 26 is the current LTS line. Astro, Starlight and wrangler come from npm
-          # (devDependencies in package.json), installed into node_modules by `npm ci`.
-          packages = with pkgs; [ nodejs_26 just ];
+          # Bun runs Astro, Starlight and wrangler (devDependencies in package.json), installed
+          # into node_modules by `bun install` from bun.lock. No Node.
+          packages = with pkgs; [ bun just ];
           # wrangler: no usage metrics from local dry runs.
           WRANGLER_SEND_METRICS = "false";
           ASTRO_TELEMETRY_DISABLED = "1";

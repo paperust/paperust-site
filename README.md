@@ -5,11 +5,11 @@ port of the PapyriX e-reader firmware. Built with Astro and Starlight as a stati
 Cloudflare Workers static assets at https://paperust-site.paperust.workers.dev until a domain is
 chosen (TBD in `astro.config.mjs`).
 
-Tools come from Nix only: Node and `just` from `flake.nix`, Astro, Starlight and wrangler from
+Tools come from Nix only: Bun and `just` from `flake.nix`, Astro, Starlight and wrangler from
 `package.json`.
 
 ```sh
-nix develop -c just install   # npm ci
+nix develop -c just install   # bun install --frozen-lockfile
 nix develop -c just dev       # local dev server
 nix develop -c just check     # astro check + astro build -> dist/
 nix develop -c just dry-run   # wrangler deploy --dry-run, publishes nothing

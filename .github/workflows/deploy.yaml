@@ -7,8 +7,8 @@ on:
   workflow_dispatch:
 
 # A pull request only builds the site; a push to main also publishes it to Cloudflare Workers
-# static assets (wrangler.jsonc). The deploy reads two repository secrets:
-# CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
+# static assets (wrangler.jsonc). Bun runs Astro and wrangler. The deploy reads two repository
+# secrets: CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID.
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: false
@@ -17,17 +17,16 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npx astro check
-      - run: npx astro build
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun --bun astro check
+      - run: bun --bun astro build
       - name: Publish
         if: github.event_name != 'pull_request'
-        run: npx wrangler deploy
+        run: bun --bun wrangler deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
