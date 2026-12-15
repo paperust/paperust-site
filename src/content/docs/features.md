@@ -10,7 +10,7 @@ differently from PapyriX, whose SD card it shares, see
 
 ## Reading
 
-Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperust-layout](https://github.com/paperust/paperust-layout), [paperust-hyphen](https://github.com/paperust/paperust-hyphen), [paperust-fonts](https://github.com/paperust/paperust-fonts), [paperust-text](https://github.com/paperust/paperust-text), [paperust-image](https://github.com/paperust/paperust-image), [paperust-gfx](https://github.com/paperust/paperust-gfx), [paperust-app](https://github.com/paperust/paperust-app).
+Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperust-layout](https://github.com/paperust/paperust-layout), [paperust-hyphen](https://github.com/paperust/paperust-hyphen), [paperust-fonts](https://github.com/paperust/paperust-fonts), [paperust-text](https://github.com/paperust/paperust-text), [paperust-image](https://github.com/paperust/paperust-image), [paperust-gfx](https://github.com/paperust/paperust/tree/main/crates/paperust-gfx), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
 
 **Formats**
 
@@ -64,7 +64,7 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 
 ## Library
 
-Code: [paperust-app](https://github.com/paperust/paperust-app), [paperust-ui](https://github.com/paperust/paperust-ui).
+Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app), [paperust-ui](https://github.com/paperust/paperust/tree/main/crates/paperust-ui).
 
 - **Home screen** with the battery level and the last book: its cover, title and author.
   Buttons: Read, Library, Apps, Settings.
@@ -79,7 +79,7 @@ Code: [paperust-app](https://github.com/paperust/paperust-app), [paperust-ui](ht
 
 ## Network
 
-Code: [paperust-net](https://github.com/paperust/paperust-net), [paperust-app](https://github.com/paperust/paperust-app).
+Code: [paperust-net](https://github.com/paperust/paperust-net), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
 
 All network features are not yet checked on a device.
 
@@ -98,7 +98,7 @@ All network features are not yet checked on a device.
 
 ## Power and clock
 
-Code: [paperust-app](https://github.com/paperust/paperust-app), [paperust-platform](https://github.com/paperust/paperust-platform), [paperust-ui](https://github.com/paperust/paperust-ui), [paperust](https://github.com/paperust/paperust).
+Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app), [paperust-platform](https://github.com/paperust/paperust/tree/main/crates/paperust-platform), [paperust-ui](https://github.com/paperust/paperust/tree/main/crates/paperust-ui), [paperust](https://github.com/paperust/paperust).
 
 - **Sleep screen**: the cover of the current book, or a text screen.
 - **Clock while on external power**: holding Power while charging shows the clock instead of
@@ -117,7 +117,7 @@ Code: [paperust-app](https://github.com/paperust/paperust-app), [paperust-platfo
 
 ## System
 
-Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](https://github.com/paperust/paperust-platform), [paperust-app](https://github.com/paperust/paperust-app).
+Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](https://github.com/paperust/paperust/tree/main/crates/paperust-platform), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
 
 - **Firmware update** from `/firmware.bin` in the settings, uploaded over the web UI or copied
   to the card, or from `/force_update.bin` at startup. The image is checked before anything is

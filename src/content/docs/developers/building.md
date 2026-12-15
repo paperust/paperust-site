@@ -77,7 +77,7 @@ to flash it.
 
 ## Library repositories
 
-The libraries live in their own repositories under [github.com/paperust](https://github.com/paperust)
+The general-purpose libraries live in their own repositories under [github.com/paperust](https://github.com/paperust)
 (see [Architecture](/developers/architecture/#repositories)) and are git dependencies of the
 firmware. To work on several of them together, check them out side by side and install the
 shared Cargo configuration in their parent directory; it redirects every git dependency to the
@@ -86,12 +86,10 @@ other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_FONTS_DIR`, `PAPERUST_IMAG
 
 ```text
 <root>/.cargo/config.toml   installed by `just siblings` from tools/siblings/config.toml
-<root>/paperust/            the firmware, the simulator and the migration tool
+<root>/paperust/            the product crates, the firmware, the simulator and the migration tool
 <root>/paperust-epd/        <root>/paperust-image/      <root>/paperust-net/
 <root>/paperust-text/       <root>/paperust-fonts/      <root>/paperust-hyphen/
 <root>/paperust-layout/     <root>/paperust-formats/
-<root>/paperust-platform/   <root>/paperust-gfx/        <root>/paperust-ui/
-<root>/paperust-app/
 <root>/papyrix-reader/      optional: the C++ sources for the oracles
 ```
 

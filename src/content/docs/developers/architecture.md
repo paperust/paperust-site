@@ -27,17 +27,14 @@ description: The repositories of Paperust, and how the same application runs on 
 
 ## Repositories
 
-Paperust is split into small repositories under [github.com/paperust](https://github.com/paperust),
-one per layer, so that each library builds, tests and fuzzes on its own. The application
-repository holds only what is specific to the device:
+Paperust lives under [github.com/paperust](https://github.com/paperust). The crates that are of use
+only inside Paperust (the application, the UI, the renderer and the platform contracts) are in
+the `paperust` repository, under `crates/`. The general-purpose libraries that any Rust program
+could use have repositories of their own, so that each builds, tests and fuzzes on its own:
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | The ESP-IDF firmware, the PC simulator, the PapyriX data migration tool, the oracle and heap tools, and the design notes |
-| [paperust-app](https://github.com/paperust/paperust-app) | The application: screens, reader, library, settings, apps, network screens and migration logic |
-| [paperust-ui](https://github.com/paperust/paperust-ui) | UI elements, themes, the on-screen keyboard, the home and clock views, the 2048 board and QR codes |
-| [paperust-gfx](https://github.com/paperust/paperust-gfx) | The renderer: lines, text, images and grayscale planes on the 1-bit frame buffer, in four orientations |
-| [paperust-platform](https://github.com/paperust/paperust-platform) | Contracts shared by the simulator and the firmware: boards, display, input, touch, battery, RTC, front light and the firmware image check |
+| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer and platform crates, the ESP-IDF firmware, the PC simulator, the PapyriX data migration tool, the oracle, heap and web tools, and the design notes |
 | [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
 | [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, the page store, plain text with its encodings, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
