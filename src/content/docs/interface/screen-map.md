@@ -20,9 +20,9 @@ implemented on 2026-12-15. The source of truth is the state machine in
 | Front light  | yes                                                        | no                                          | no                                                   |
 
 The positions come from the "Device overview" diagrams in the Xteink guides (summary in
-[research and sources](/interface/research/#devices-by-the-xteink-documents)). Up and Down in the
+[references and design rules](/interface/research/#devices-by-the-xteink-documents)). Up and Down in the
 table are the buttons Xteink calls Previous Page and Next Page; that the firmware sees Previous
-Page as Up comes from the names in the original firmware and has not been checked on a device.
+Page as Up comes from the button names in the PapyriX firmware and has not been checked on a device.
 Left and Right in the bottom row are also Previous Page and Next Page.
 
 If the X4 Pro finds no touch controller, it loses both touch and the Back key: three buttons
@@ -49,6 +49,46 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Working        | "Opening book", "Applying settings", "Go to" with a progress bar                                                                               |
 | Error          | "Cannot read" with the reason                                                                                                                  |
 | Sleep          | cover or "Sleeping"; on external power, the clock                                                                                              |
+
+### How the screens look
+
+Frames of the [simulator](/developers/simulator/) on the X4 Pro, made by `tools/screens.py` in
+the site repository. The battery shows `--%` because the simulator has no gauge, and the network
+screens show the simulator's address `127.0.0.1`.
+
+![Home screen with the cover, title and author of the last book](/screens/home.png)
+![Library at the books folder with the Recent row, a folder and books](/screens/library.png)
+![Book page with the page number and the file name in the status line](/screens/reader.png)
+
+Home, Library and Book.
+
+![Book menu: Continue reading, Library, Settings, Go to, Statistics, the front light rows, Add bookmark and the chapters](/screens/book-menu.png)
+![Go to: 0 % to 100 % with the page of each step](/screens/go-to.png)
+![Reading statistics of a book](/screens/statistics.png)
+
+Book menu, Go to and Statistics.
+
+![Settings list with the current values](/screens/settings.png)
+![Apps: 2048, File transfer, Calibre Sync, LocalSend, Printer](/screens/apps.png)
+![The 2048 game with touch arrows](/screens/2048.png)
+
+Settings, Apps and 2048.
+
+![Network modes: Join Network, Create Hotspot](/screens/network-mode.png)
+![Scanned networks with signal strength; a star marks a secured network](/screens/network-list.png)
+![The on-screen keyboard entering a Wi-Fi password](/screens/keyboard.png)
+
+Network mode, network list and the password keyboard.
+
+![Web server screen with a QR code of the address](/screens/web-server.png)
+![Sleep screen with the cover of the current book](/screens/sleep-cover.png)
+![Clock shown instead of sleep on external power](/screens/clock.png)
+
+File transfer, the sleep screen and the clock on external power.
+
+![A book page on the X3, 528 × 792](/screens/x3-reader.png)
+
+The same book page on the X3: the wider and shorter screen gives longer lines.
 
 ## Transitions
 
@@ -170,7 +210,7 @@ These findings drive the [interface variants](/interface/):
 13. **Holds are listed nowhere**: no hints and no help screen.
 14. **The list row height** is the UI font's line height plus 6 px (`list.rs`, `ROW_PADDING`); it
     needs measuring on the scene and comparing with the touch targets in
-    [research and sources](/interface/research/#what-m3-and-the-army-guides-say).
+    [references and design rules](/interface/research/#design-rules-from-m3-and-the-army-guides).
 
 The check against the Xteink documents, Material Design 3 and the US Army guides is on
-[research and sources](/interface/research/).
+[references and design rules](/interface/research/).

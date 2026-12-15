@@ -1,6 +1,6 @@
 ---
 title: Architecture
-description: The crates of Paperust, the module repositories, and how the same application runs on the device and in the simulator.
+description: The repositories of Paperust, and how the same application runs on the device and in the simulator.
 ---
 
 ## Principles
@@ -13,8 +13,8 @@ description: The crates of Paperust, the module repositories, and how the same a
 - **One application, two thin binaries.** All logic lives in platform-independent crates. The
   PC simulator and the firmware are thin binaries over the same traits.
 - **No platform calls in library code.** Time, files and restarts come in as parameters or
-  traits. Global singletons of PapyriX (theme, translations, SD manager, renderer) become an
-  explicit context.
+  traits; there are no global singletons for the theme, translations, the SD card or the
+  renderer, only an explicit context.
 - **Drivers over `embedded-hal` 1.0.** Panel drivers use `SpiDevice`, `OutputPin`, `InputPin` and
   `DelayNs`, so their command sequences are checked on the PC against a recording mock.
 - **Boards as Cargo features**, not preprocessor targets: `x4pro`, and `xteink-c3` for one image
@@ -26,37 +26,50 @@ description: The crates of Paperust, the module repositories, and how the same a
 
 ## Repositories
 
-The application, the firmware and the tools are in
-[github.com/paperust/paperust](https://github.com/paperust/paperust). Reusable parts live in their
-own repositories:
+Paperust is split into small repositories under [github.com/paperust](https://github.com/paperust),
+one per layer, so that each library builds, tests and fuzzes on its own. The application
+repository holds only what is specific to the device:
 
-| Repository                                                   | Contents                                                                                          |
-| ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
-| [paperust-epd](https://github.com/paperust/paperust-epd)     | panel bus, panel probe, drivers: UC8279 and UC8179 (X4 Pro), UC8279 and UC8253 (X3), SSD1677 (X4) |
-| [paperust-image](https://github.com/paperust/paperust-image) | BMP, baseline and progressive JPEG, PNG; dithering and scaling, row by row                        |
-| [paperust-book](https://github.com/paperust/paperust-book)   | text (UTF-8, NFC, Thai, Arabic), fonts, hyphenation, layout and book formats                      |
-| [paperust-net](https://github.com/paperust/paperust-net)     | web server, Calibre, LocalSend, IPP, mDNS, SNTP                                                   |
+| Repository | Contents |
+| --- | --- |
+| [paperust](https://github.com/paperust/paperust) | the ESP-IDF firmware (`firmware/paperust-fw`), the PC simulator (`bins/paperust-sim`), the PapyriX data migration tool (`bins/paperust-migrate`), the C++ oracle and heap tools, the plan and design notes (`docs/`) |
+| [paperust-app](https://github.com/paperust/paperust-app) | the application: screens, reader, library, settings, apps, network screens, migration logic |
+| [paperust-ui](https://github.com/paperust/paperust-ui) | UI elements, themes, keyboard, home and clock views |
+| [paperust-gfx](https://github.com/paperust/paperust-gfx) | renderer: orientations, text, images, grayscale planes |
+| [paperust-platform](https://github.com/paperust/paperust-platform) | contracts shared by the simulator and the firmware: boards, display, input, touch, battery, RTC, front light, firmware image check |
+| [paperust-formats](https://github.com/paperust/paperust-formats) | EPUB 2/3 with CSS, FB2, HTML, Markdown, TXT, ZIP, covers |
+| [paperust-layout](https://github.com/paperust/paperust-layout) | line breaking, justification, pagination, encodings, the `ContentParser` trait |
+| [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | hyphenation at explicit hyphens and by Liang patterns for seven languages |
+| [paperust-fonts](https://github.com/paperust/paperust-fonts) | the `.epdfont` format, font families, the built-in fonts |
+| [paperust-text](https://github.com/paperust/paperust-text) | UTF-8 decoding of untrusted text, NFC, Thai and Arabic shaping |
+| [paperust-epd](https://github.com/paperust/paperust-epd) | panel bus, panel probe, drivers: UC8279 and UC8179 (X4 Pro), UC8279 and UC8253 (X3), SSD1677 (X4) |
+| [paperust-image](https://github.com/paperust/paperust-image) | BMP, baseline and progressive JPEG, PNG; dithering and scaling, row by row |
+| [paperust-net](https://github.com/paperust/paperust-net) | web server, Calibre, LocalSend, IPP, mDNS, SNTP |
+| [paperust-site](https://github.com/paperust/paperust-site) | this documentation site |
 
-They are regular Cargo dependencies; see [Building](/developers/building/#module-repositories)
-for working on a module and the application together.
+The split is in progress: today `paperust-app`, `paperust-ui`, `paperust-gfx` and
+`paperust-platform` are still crates in the `paperust` repository (`crates/`), and `paperust-text`,
+`paperust-fonts`, `paperust-hyphen`, `paperust-layout` and `paperust-formats` are crates of one
+`paperust-book` repository, which goes away once they have their own. `paperust-epd`,
+`paperust-image` and `paperust-net` are already separate.
 
-## The main repository
+The libraries are regular Cargo dependencies; see
+[Building](/developers/building/#library-repositories) for working on several of them together.
+
+## The firmware repository
 
 ```text
-crates/paperust-platform   contracts shared by simulator and firmware: boards, display, input,
-                           touch, battery, RTC, front light, firmware image check
-crates/paperust-gfx        renderer: orientation, text, grayscale planes
-crates/paperust-ui         UI elements, themes, keyboard, home and clock views
-crates/paperust-app        the application: screens, reader, library, settings, apps, migration
+firmware/paperust-fw       ESP-IDF firmware (separate Cargo workspace, built in Docker)
 bins/paperust-sim          PC simulator
 bins/paperust-migrate      PapyriX data migration
-firmware/paperust-fw       ESP-IDF firmware (separate Cargo workspace, built in Docker)
-fuzz/                      cargo-fuzz targets
+crates/                    paperust-platform, -gfx, -ui, -app until they move out
+fuzz/                      cargo-fuzz targets that go through the renderer (bmp, epdfont)
 tools/oracle               builds and runs the C++ reference tools
 tools/heap                 heap measurements under valgrind
 tools/otadata.py           builds and decodes the OTA boot-slot selector
-testdata/                  test books (including hostile ones), images and golden outputs
-docs/                      plan, task list, navigation, firmware update notes (in Russian)
+tools/siblings             the shared Cargo [patch] configuration for side-by-side checkouts
+testdata/golden            golden outputs of the renderer, UI scenes and migration
+docs/                      plan, task list, navigation, firmware update notes, interface design
 ```
 
 ## The application
@@ -70,7 +83,7 @@ nothing. The shell never touches the hardware directly.
   the main loop draws or lays out pages. `ButtonTracker` turns them into press, long press,
   repeat and release; GT911 touch frames become taps and swipes. The same code runs in the
   simulator.
-- **UI.** Immediate mode, as in PapyriX: free functions draw plain view structures, and hit tests
+- **UI.** Immediate mode: free functions draw plain view structures, and hit tests
   use the same geometry as drawing.
 - **Long work** (opening a book, applying settings, laying out a book to its end) runs in steps
   through `Shell::settle`, which returns a progress frame now and then, until it returns nothing.

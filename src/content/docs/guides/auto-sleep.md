@@ -41,7 +41,7 @@ Auto-sleep takes the same path as holding Power:
 
 Auto-sleep does not act while the clock is shown on external power.
 
-## Differences from PapyriX
+## Compared with PapyriX
 
 - The CPU frequency is not lowered when idle.
 - The front light has its own [light timer](/guides/front-light/#light-timer).

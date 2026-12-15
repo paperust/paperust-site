@@ -3,7 +3,7 @@
   "type": "module",
   "version": "0.0.0",
   "private": true,
-  "description": "Documentation site of Paperust, a Rust port of the PapyriX e-reader firmware",
+  "description": "Documentation site of Paperust, open-source e-reader firmware in Rust for Xteink devices",
   "license": "MIT OR Apache-2.0",
   "engines": {
     "bun": ">=1.4.2"

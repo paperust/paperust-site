@@ -45,6 +45,8 @@ of the sleep screen. The device stays awake and redraws the clock every minute w
 refresh. Holding Power again wakes it as after sleep. When the power goes away (no sign of it for
 10 s), the device goes to normal sleep.
 
+![The clock while charging: day, date and the time in large digits](/screens/clock.png)
+
 External power on the X4 Pro means the charger reports charging, or USB is connected to a
 computer. A charger that has finished charging gives no signal, and the board has no VBUS pin, so
 a full battery also counts: the clock starts at 99 % and holds while the charge stays at 95 % or

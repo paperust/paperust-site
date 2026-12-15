@@ -16,3 +16,25 @@
 	display: block;
 	overflow-x: auto;
 }
+
+/* Screenshots from the simulator (public/screens): small, framed like the panel, side by side
+   when several share a paragraph. */
+.sl-markdown-content img {
+	display: inline-block;
+	vertical-align: top;
+	width: auto;
+	max-width: min(100%, 240px);
+	height: auto;
+	margin: 0 0.75rem 0.75rem 0;
+	border: 1px solid var(--sl-color-gray-5);
+}
+
+.sl-markdown-content .screens {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.75rem;
+}
+
+.sl-markdown-content .screens img {
+	margin: 0;
+}

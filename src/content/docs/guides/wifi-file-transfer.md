@@ -52,6 +52,10 @@ of modes:
 - **Create Hotspot** starts an open access point named `Paperust` on channel 1, for up to four
   clients. Join it from your phone or computer.
 
+![The network modes: Join Network and Create Hotspot](/screens/network-mode.png)
+![The scanned networks with the signal in percent](/screens/network-list.png)
+![The on-screen keyboard asking for a password](/screens/keyboard.png)
+
 A connection that does not succeed within 15 s fails with `Connection failed`; Power or Back
 returns to the network list. Power or Back during a scan or a connection cancels it.
 
@@ -79,6 +83,11 @@ deleted.
 Press **Back** or **Power** to stop the server. Leaving the screen, or sleep, stops Wi-Fi. If the
 connection is lost the screen says `Server stopped`, and the server counts as running again when
 the connection returns. After sleep the device wakes in the Apps list.
+
+![The Web Server screen with a QR code of the address and the network name](/screens/web-server.png)
+
+A frame from the simulator, which shows its own address, `127.0.0.1`; on the device it is the
+address the reader got on the network.
 
 ## Security
 

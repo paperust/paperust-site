@@ -6,7 +6,7 @@ description: Proposed controls for the X4 Pro, where touch leads and three butto
 :::caution[Proposal]
 A design, not yet the firmware. Today's behaviour is on the [screen map](/interface/screen-map/);
 the shared structure, sizes and actions are in [Interface design](/interface/); the reasons are in
-[research and sources](/interface/research/).
+[references and design rules](/interface/research/).
 :::
 
 The X4 Pro: 4.3″, 480 × 800, 219 ppi (1 mm ≈ 8.6 px), touch (GT911); Up on the left edge, Power

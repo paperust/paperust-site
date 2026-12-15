@@ -74,5 +74,5 @@ already exists, this step is skipped entirely.
 
 - Page caches and converted images: Paperust rebuilds them on the first opening.
 - Exact positions and bookmarks, as above.
-- Saves of Lights Out, Sokoban and Go: these games are not ported.
+- Saves of Lights Out, Sokoban and Go: Paperust does not have these games yet.
 - The other direction. The plan mentions a `--reverse` mode; it does not exist yet.

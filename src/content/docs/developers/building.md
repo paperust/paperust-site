@@ -32,21 +32,22 @@ nix develop -c just check       # or run one command in it
 
 | Recipe                           | What it does                                                                                               |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
+| `just siblings`                  | install the shared Cargo `[patch]` configuration above the checkouts                                       |
 | `just check`                     | `cargo fmt --check`, `cargo clippy -D warnings` (also with the simulator window), `cargo test --workspace` |
 | `just test`                      | `cargo test --workspace`                                                                                   |
 | `just sim [board] [args]`        | the [simulator](/developers/simulator/), headless                                                          |
 | `just sim-window [board] [args]` | the simulator in a window                                                                                  |
 | `just fuzz [seconds] [targets]`  | [fuzzing](/developers/verification/#fuzzing)                                                               |
 | `just heap`                      | peak heap under valgrind in a container; the table goes to `out/heap/heap.txt`                             |
-| `just oracle <command>`          | the [C++ oracles](/developers/verification/#c-oracles) in a container                                      |
+| `just oracle <command>`          | the [oracles](/developers/verification/#oracles) in a container                                            |
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
 | `just flash-app1 [board]`        | write the image to `app1` and select it (ESP32-S3)                                                         |
 | `just boot-app0`                 | select `app0` again                                                                                        |
 | `just slot`                      | show which slot boots next                                                                                 |
 | `just monitor`                   | the USB log                                                                                                |
 
-`just check` is the exit criterion for every change. The goldens it compares against are
-committed under `testdata/golden`, so it does not need Docker.
+`just check` is the exit criterion for every change, in every repository. The goldens it compares
+against are committed under `testdata/golden`, so it does not need Docker.
 
 ## Firmware
 
@@ -65,14 +66,28 @@ first build takes several minutes.
 - **X3 / X4**: target `riscv32imc-esp-espidf`, feature `xteink-c3`, its own `sdkconfig.c3.defaults`
   (16 MB flash in DIO mode, no PSRAM). One image serves both boards and picks the board at start.
 
-Both images use the partition table of PapyriX, `espflash save-image` turns the ELF into an
+Both images use the same partition table as PapyriX, `espflash save-image` turns the ELF into an
 application image, and the recipe checks that it fits the slot. See [Installing](/guides/installing/)
 to flash it.
 
-## Module repositories
+## Library repositories
 
-Reusable parts live in their own repositories under
-[github.com/paperust](https://github.com/paperust) (see [Architecture](/developers/architecture/)).
-They are regular Cargo dependencies. To work on a module and the application together, check the
-module out next to the `paperust` repository and point the dependency at the local copy with a
-Cargo `[patch]` section.
+The libraries live in their own repositories under [github.com/paperust](https://github.com/paperust)
+(see [Architecture](/developers/architecture/#repositories)) and are git dependencies of the
+firmware. To work on several of them together, check them out side by side and install the
+shared Cargo configuration in their parent directory; it redirects every git dependency to the
+local checkout with `[patch]`:
+
+```text
+<root>/.cargo/config.toml   installed by `just siblings` from tools/siblings/config.toml
+<root>/paperust/            the firmware, the simulator and the migration tool
+<root>/paperust-epd/  <root>/paperust-image/  <root>/paperust-net/  <root>/paperust-book/
+<root>/papyrix-reader/      optional: the C++ sources for the oracles
+```
+
+```sh
+cd paperust && nix develop -c just siblings
+```
+
+Cargo loads every patch in every workspace, so all the patched checkouts must be present. Until
+the repositories are published, `Cargo.lock` must already hold the patched packages.

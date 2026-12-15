@@ -9,7 +9,7 @@ the code yet. How the screens work today is on the [screen map](/interface/scree
 :::
 
 Version 2 of the design (2026-12-15), revised against the Xteink documents, Material Design 3 and
-the US Army guides (see [research and sources](/interface/research/)).
+the US Army guides (see [references and design rules](/interface/research/)).
 
 Paperust runs on boards with very different controls: the X4 Pro has a touch screen, three
 buttons and a touch Back key; the X3 and X4 have seven buttons and no touch. The design keeps
@@ -19,7 +19,7 @@ buttons and a touch Back key; the X3 and X4 have seven buttons and no touch. The
 | Page                                         | About                                                                   |
 | -------------------------------------------- | ----------------------------------------------------------------------- |
 | [Screen map](/interface/screen-map/)         | every screen and control as implemented now, and its weak spots         |
-| [Research and sources](/interface/research/) | sources, contradictions between them and our documents, decisions taken |
+| [References and design rules](/interface/research/) | reference documents (Xteink, M3, US Army), contradictions between the Xteink documents, design rules taken from them |
 | [Touch screen](/interface/touch/)            | variant A: touch screen, three buttons and the touch Back key (X4 Pro)  |
 | [Seven buttons](/interface/buttons/)         | variant B: seven buttons, no touch (X4, X3)                             |
 | [Three buttons](/interface/three-buttons/)   | variant C: three buttons only (X4 Pro without touch, or with touch locked) |

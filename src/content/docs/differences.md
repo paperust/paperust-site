@@ -1,24 +1,28 @@
 ---
-title: Differences from PapyriX
-description: Every deliberate difference between Paperust and PapyriX, as recorded in the project plan.
+title: Compared with other firmwares
+description: Where Paperust behaves differently from PapyriX, the firmware whose SD card, partition layout and data it shares.
 ---
 
-Paperust ports PapyriX literally first and copies its quirks where page layout depends on them.
-The differences below are deliberate. Each one is recorded with its reason in the implementation
-notes of the project plan (`docs/PLAN.md` in the repository, in Russian). PapyriX version
-1.38.2 is the reference.
+Paperust shares the SD card, the partition layout and the board tag with
+[PapyriX](https://github.com/bigbag/papyrix-reader), and its page layout is checked against the
+output of PapyriX code, so this page compares it with PapyriX (version 1.38.2) in detail. Where
+page numbers depend on it, Paperust keeps the PapyriX behaviour, quirks included. The differences
+below are deliberate; each is recorded with its reason in the project plan (`docs/PLAN.md` in the
+firmware repository). [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) and
+[CrossInk](https://github.com/uxjulia/CrossInk) keep their own data formats and are not compared
+here; see [Related projects](/related/).
 
 ## Boards and scope
 
-- **Boards.** Only the X4 Pro (ESP32-S3) and the X3 / X4 (ESP32-C3, one image) are ported. The
+- **Boards.** Only the X4 Pro (ESP32-S3) and the X3 / X4 (ESP32-C3, one image) are supported. The
   X4 v2 Classic, the Seeed reTerminal Sticky and the Murphy M4 are not, together with their
   drivers, their install packages and their per-board checks.
 - **Apps.** Only 2048. Lights Out, Sokoban and Go are deferred. There is no interactive Clock
   app and no other clock face.
-- **Formats.** XTC is not ported yet. Knuth–Plass line breaking is not ported: PapyriX has it,
-  but no parser calls it.
-- **Sleep screens.** Of the five PapyriX modes only the cover is ported; the others are replaced
-  by a text screen.
+- **Formats.** XTC is not supported yet. Knuth–Plass line breaking is not implemented: PapyriX
+  has it, but no parser calls it.
+- **Sleep screens.** Of the five PapyriX modes only the cover is implemented; the others are
+  replaced by a text screen.
 
 ## Data on the card
 
@@ -75,7 +79,7 @@ notes of the project plan (`docs/PLAN.md` in the repository, in Russian). Papyri
 - **Images in FB2** are shown. PapyriX skips them.
 - **JPEG 4:4:0.** PapyriX takes the lower luma block of each MCU from the wrong offset, which
   draws the bottom 8 rows of every MCU row black. Paperust fixes this.
-- **PNG** is decoded by a literal port of pngle 1.0.2 and its tinfl inflater, streaming, with
+- **PNG** is decoded by a Rust version of pngle 1.0.2 and its tinfl inflater, streaming, with
   memory independent of the image height, on both boards. Interlaced PNG is refused as
   unsupported: PapyriX draws uninitialized memory for it. There is no largest-free-block check
   before a conversion.
@@ -108,7 +112,7 @@ notes of the project plan (`docs/PLAN.md` in the repository, in Russian). Papyri
   Paperust syncs only when asked, from the settings, and has no NTP server list.
 - **Auto-sleep** does not lower the CPU frequency when idle.
 - **X3 battery.** Until the BQ27220 gauge gives a good reading, the charge is unknown; PapyriX
-  shows 100 % and 4100 mV. The BQ27220 design-capacity write is not ported.
+  shows 100 % and 4100 mV.
 - **X4 battery smoothing** survives deep sleep but restarts after a software reset; in PapyriX
   it restarts only after a power-on reset.
 

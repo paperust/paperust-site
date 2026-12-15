@@ -6,7 +6,7 @@ description: Proposed controls for the X4 and X3, where every one of the seven b
 :::caution[Proposal]
 A design, not yet the firmware. Today's behaviour is on the [screen map](/interface/screen-map/);
 the shared structure and actions are in [Interface design](/interface/); the reasons are in
-[research and sources](/interface/research/).
+[references and design rules](/interface/research/).
 :::
 
 The X4 and X3 (ESP32-C3) have no touch screen and no front light, and seven buttons. The

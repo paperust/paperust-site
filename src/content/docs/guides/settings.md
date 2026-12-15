@@ -15,6 +15,8 @@ menu (**Settings**). Its title is `Reading settings`. Settings are shared by all
   were not applied.
 - The screen is drawn in the language being chosen, so a change of language shows at once.
 
+![The settings screen with the default values](/screens/settings.png)
+
 The values below are those shown with the English interface. Settings are stored in
 `/.config/paperust/settings.txt` as `key=value` lines, values under their English names; unknown
 keys and values are ignored and keep the default.

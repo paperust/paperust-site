@@ -16,7 +16,7 @@ export default defineConfig({
     starlight({
       title: "Paperust",
       description:
-        "Rust port of the PapyriX e-reader firmware for the Xteink X4 Pro (ESP32-S3) and X3/X4 (ESP32-C3).",
+        "Paperust: open-source e-reader firmware in Rust for the Xteink X4 Pro (ESP32-S3) and X3/X4 (ESP32-C3).",
       logo: { src: "./src/assets/logo.svg", alt: "" },
       favicon: "/favicon.svg",
       social: [{ icon: "github", label: "GitHub", href: REPO }],
@@ -28,8 +28,10 @@ export default defineConfig({
           label: "Overview",
           items: [
             { label: "Home", link: "/" },
+            { slug: "roadmap" },
             { slug: "features" },
             { slug: "differences" },
+            { slug: "related" },
           ],
         },
         {

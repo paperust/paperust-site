@@ -3,10 +3,10 @@ title: Features
 description: What Paperust does, grouped as reading, library, network, power and clock, and system.
 ---
 
-Paperust aims at the behaviour of PapyriX. Where it adds, removes or changes something on purpose,
-see [Differences from PapyriX](/differences/). Most of the features below work in the simulator
-and pass their tests, but are not yet checked on a device; the [status list](/#status) on the
-home page says which ones are.
+Most of the features below work in the simulator and pass their tests, but are not yet verified
+on a device; the [Roadmap](/roadmap/) says which ones are. Where Paperust deliberately behaves
+differently from PapyriX, whose SD card it shares, see
+[Compared with other firmwares](/differences/).
 
 ## Reading
 
@@ -56,6 +56,10 @@ home page says which ones are.
   statistics, bookmarks (up to 50 per book) and the chapters.
 - Reading statistics per book: progress, time read, sessions and pages turned.
 
+![A book page with justified, hyphenated text](/screens/reader.png)
+![A picture on an EPUB page, dithered to the panel](/screens/reader-images.png)
+![The book menu with the table of contents](/screens/book-menu.png)
+
 ## Library
 
 - **Home screen** with the battery level and the last book: its cover, title and author.
@@ -98,6 +102,9 @@ All network features are not yet checked on a device.
   [Front light](/guides/front-light/).
 - **Battery** level from the CW2017 gauge on the X4 Pro, the BQ27220 on the X3 and the ADC on
   the X4.
+
+![The sleep screen with the cover of the current book](/screens/sleep-cover.png)
+![The clock while on external power](/screens/clock.png)
 
 ## System
 

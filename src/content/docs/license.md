@@ -1,6 +1,6 @@
 ---
 title: License
-description: Paperust is licensed under MIT OR Apache-2.0 and is derived from PapyriX (MIT, Pavel Liashkov).
+description: Paperust is licensed under MIT OR Apache-2.0 and contains code derived from PapyriX (MIT, Pavel Liashkov).
 ---
 
 Paperust is licensed under either of
@@ -10,10 +10,11 @@ Paperust is licensed under either of
 
 at your option (SPDX: `MIT OR Apache-2.0`).
 
-## Derived from PapyriX
+## Code derived from PapyriX
 
-Paperust is a port of [PapyriX](https://github.com/bigbag/papyrix-reader), Copyright (c) 2026
-Pavel Liashkov, licensed under the MIT License. The PapyriX copyright and permission notice must
+Parts of Paperust (algorithms, data formats, tables and reference behaviour) are derived from
+[PapyriX](https://github.com/bigbag/papyrix-reader), Copyright (c) 2026 Pavel Liashkov, licensed
+under the MIT License. The PapyriX copyright and permission notice must
 be kept with copies of Paperust:
 
 ```text
@@ -40,12 +41,13 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
 
-## Ported third-party code
+## Third-party code
 
-Some modules are ports of C libraries that PapyriX uses, among them picojpeg, pngle and the tinfl
-inflater of miniz. Group5 (GPL-3.0), which PapyriX carries, is not ported.
+Some modules are Rust versions of C libraries that PapyriX uses, among them picojpeg, pngle and
+the tinfl inflater of miniz. Group5 (GPL-3.0), which PapyriX carries, is not used.
 
 ## Trademarks
 
-Paperust is not affiliated with Xteink, with PapyriX, with Calibre or with LocalSend. Product names
+Paperust is not affiliated with Xteink, with PapyriX, CrossPoint or CrossInk, with Calibre or
+with LocalSend. Product names
 are used only to describe compatibility.

@@ -6,7 +6,7 @@ description: Proposed controls for the X4 Pro without touch, or with touch locke
 :::caution[Proposal]
 A design, not yet the firmware. Today's behaviour is on the [screen map](/interface/screen-map/);
 the shared rules are in [Interface design](/interface/); the reasons are in
-[research and sources](/interface/research/).
+[references and design rules](/interface/research/).
 :::
 
 Three buttons remain:

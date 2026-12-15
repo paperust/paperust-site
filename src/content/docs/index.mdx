@@ -1,15 +1,15 @@
 ---
 title: Paperust
-description: Firmware for Xteink e-paper readers, written in Rust. A port of PapyriX for the X4 Pro (ESP32-S3) and the X3/X4 (ESP32-C3).
+description: Open-source e-reader firmware for Xteink devices, written in Rust, for the X4 Pro (ESP32-S3) and the X3/X4 (ESP32-C3).
 template: splash
 hero:
-  tagline: Firmware for Xteink e-paper readers, written in Rust. A port of the PapyriX firmware by Pavel Liashkov, for the X4 Pro (ESP32-S3) and the X3 / X4 (ESP32-C3).
+  tagline: Open-source e-reader firmware for Xteink devices, written in Rust. For the X4 Pro (ESP32-S3) and the X3 / X4 (ESP32-C3).
   actions:
-    - text: Install next to PapyriX
+    - text: Install
       link: /guides/installing/
       icon: right-arrow
-    - text: Features
-      link: /features/
+    - text: Roadmap
+      link: /roadmap/
       variant: minimal
     - text: Source on GitHub
       link: https://github.com/paperust/paperust
@@ -20,16 +20,28 @@ hero:
 import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
 <Aside type="caution" title="Early development">
-Most features are written and tested on a PC, but **not yet checked on a device**. Do not use
-Paperust as your only firmware: install it in the spare slot and keep PapyriX next to it.
-See [what has been checked](#status) below.
+Most features are written and tested on a PC, and only some are verified on a device. Do not use
+Paperust as your only firmware: install it in the spare slot and keep your current firmware next
+to it.
 </Aside>
 
 ## What it is
 
-Paperust is a Rust port of [PapyriX](https://github.com/bigbag/papyrix-reader), the C++ firmware
-for Xteink e-paper readers. The same application code runs on the device and in a PC simulator.
-It is a community project and is not affiliated with Xteink or with PapyriX.
+Paperust is an independent, open-source firmware for Xteink e-paper readers, written in Rust. It
+was written with an eye on the existing firmwares for these devices, above all
+[PapyriX](https://github.com/bigbag/papyrix-reader), and also
+[CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) and
+[CrossInk](https://github.com/uxjulia/CrossInk). The same application code runs on the device and
+in a PC simulator. It is a community project, not affiliated with Xteink or with the authors of
+those firmwares.
+
+<div class="screens">
+	<img src="/screens/home.png" alt="The home screen with the cover, title and author of the current book" width="240" height="400" />
+	<img src="/screens/reader.png" alt="A book page: justified text with hyphenation, page number and file name" width="240" height="400" />
+	<img src="/screens/book-menu.png" alt="The book menu with the table of contents" width="240" height="400" />
+</div>
+
+Screens from the [simulator](/developers/simulator/) on the X4 Pro.
 
 <CardGrid>
 	<Card title="Memory-safe" icon="approve-check">
@@ -40,9 +52,9 @@ It is a community project and is not affiliated with Xteink or with PapyriX.
 		Books, images, fonts and network peers are treated as hostile. Every buffer that depends on
 		input has a fixed limit, and the parsers are fuzzed.
 	</Card>
-	<Card title="Verified against the original" icon="random">
-		Page breaks, panel bus traffic, images and UI scenes are compared with the output of the real
-		PapyriX code.
+	<Card title="Checked against reference output" icon="random">
+		Page breaks, panel bus traffic, images and UI scenes are compared with the output of
+		PapyriX code built on a PC.
 	</Card>
 	<Card title="Shares the card with PapyriX" icon="document">
 		Paperust keeps its data in `/.config/paperust/` and does not touch `/.papyrix/`, so both
@@ -66,44 +78,32 @@ It is a community project and is not affiliated with Xteink or with PapyriX.
 - **System:** firmware update from the SD card or the web UI with image checks and rollback,
   migration of PapyriX data, English and Russian interface.
 
-The full list is on the [Features](/features/) page. The places where Paperust deliberately
-behaves differently are listed in [Differences from PapyriX](/differences/).
+The full list is on the [Features](/features/) page; what is done, what is verified on a device
+and what is planned is on the [Roadmap](/roadmap/). How Paperust compares with the other
+firmwares is in [Compared with other firmwares](/differences/).
 
 ## Supported devices
 
-| Device | Chip | Panel | Firmware image | Status |
-| --- | --- | --- | --- | --- |
-| Xteink X4 Pro | ESP32-S3, 16 MB flash, 8 MB PSRAM | 800×480, UC8279 or UC8179 | `paperust-x4pro.bin` | partly checked on a device with a UC8279 panel |
-| Xteink X3 | ESP32-C3, no PSRAM | 792×528, UC8253 or UC8279 | `paperust-xteink-c3.bin` | builds, never run on a board |
-| Xteink X4 | ESP32-C3, no PSRAM | 800×480, SSD1677 | `paperust-xteink-c3.bin` | builds, never run on a board |
+| Device | Chip | Panel | Firmware image |
+| --- | --- | --- | --- |
+| [Xteink X4 Pro](https://www.xteink.com/products/xteink-x4-pro-pocket-ereader) | ESP32-S3, 16 MB flash, 8 MB PSRAM | 800×480, UC8279 or UC8179 | `paperust-x4pro.bin` |
+| [Xteink X3](https://www.xteink.com/products/xteink-x3) | ESP32-C3, no PSRAM | 792×528, UC8253 or UC8279 | `paperust-xteink-c3.bin` |
+| Xteink X4 | ESP32-C3, no PSRAM | 800×480, SSD1677 | `paperust-xteink-c3.bin` |
 
 The X3 and the X4 share one image, which picks the board at startup. The touch screen and the
-front light are on the X4 Pro only. PapyriX also supports the X4 v2 Classic, the Seeed
-reTerminal Sticky and the Murphy M4. Paperust does not port these boards.
+front light are on the X4 Pro only. Other boards, such as the X4 v2 Classic, the Seeed
+reTerminal Sticky and the Murphy M4, are not supported. Which parts run on which device so far
+is on the [Roadmap](/roadmap/).
 
-## Status
+## Related projects
 
-Checked on an X4 Pro (UC8279 panel) by the project owner:
+- [Xteink](https://www.xteink.com): the maker of the X4 Pro, X4 and X3 readers and of their stock
+  firmware.
+- [PapyriX](https://github.com/bigbag/papyrix-reader): C++ firmware for Xteink readers and other
+  ESP32 e-paper boards. Paperust uses its partition layout and board tag, can sit next to it on
+  the device and migrates its data.
+- [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader): open-source C++ firmware
+  for Xteink readers.
+- [CrossInk](https://github.com/uxjulia/CrossInk): a fork of CrossPoint.
 
-- the image boots from the spare slot `app1` with the bootloader of PapyriX; switching between
-  `app0` (PapyriX) and `app1` works both ways;
-- the panel probe and the UC8279 driver;
-- the Up, Down and Power buttons, and touch navigation (GT911);
-- the SD card (FAT) with long UTF-8 file names;
-- deep sleep and wake on Power;
-- the file browser, opening a book, turning pages and background layout. An 837 KB FB2 book was
-  laid out in full, and its page cache survived a reboot;
-- the same book and page after sleep or power loss, chapter jumps, the book menu with the table
-  of contents;
-- reading the battery (CW2017).
-
-Not checked on a device yet:
-
-- the second X4 Pro panel driver (UC8179) and exFAT cards;
-- images on pages, smoothed text, orientation, the sleep screen with the cover;
-- the clock on external power and the deep-sleep clock, the front light, auto-sleep;
-- Wi-Fi, the web server, Calibre, LocalSend, the printer and NTP;
-- firmware updates from the SD card, boot confirmation and rollback;
-- the whole `xteink-c3` image for the X3 and X4.
-
-Pages in this documentation that describe unchecked features say so.
+More on each is on the [Related projects](/related/) page.
