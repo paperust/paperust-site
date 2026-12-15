@@ -10,7 +10,6 @@ Nix dev shell or runs in Docker. You need [Nix](https://nixos.org) with flakes a
 | -------------------------------------------- | ------------------------------------------------------------------ |
 | Host build, tests, simulator, fuzzing        | Nix dev shell (`flake.nix`)                                        |
 | Firmware build for the ESP32-S3 and ESP32-C3 | Docker, `espressif/idf-rust`, pinned by digest in the `justfile`   |
-| C++ oracles from `papyrix-reader`            | Docker, `docker/oracle.Dockerfile` (their CMake files need GNU ld) |
 | Heap measurements                            | Docker, valgrind massif (`tools/heap`)                             |
 | Flashing and the USB log                     | host, `esptool` and `espflash` from the Nix shell                  |
 
@@ -20,8 +19,7 @@ host writes it.
 ## The dev shell
 
 The flake pins a stable Rust with `clippy`, `rustfmt`, `cargo-nextest` and `cargo-fuzz`, plus
-`just`, the tools for the C++ oracles (`cmake`, `make`, `expat`, Python with Pillow) and
-`esptool` and `espflash`. On Linux it adds the libraries of the simulator window.
+`just`, Python with Pillow for the tools, and `esptool` and `espflash`. On Linux it adds the libraries of the simulator window.
 
 ```sh
 nix develop                     # enter the shell
@@ -39,7 +37,6 @@ nix develop -c just check       # or run one command in it
 | `just sim-window [board] [args]` | the simulator in a window                                                                                  |
 | `just fuzz [seconds] [targets]`  | [fuzzing](/developers/verification/#fuzzing)                                                               |
 | `just heap`                      | peak heap under valgrind in a container; the table goes to `out/heap/heap.txt`                             |
-| `just oracle <command>`          | the [oracles](/developers/verification/#oracles) in a container                                            |
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
 | `just flash-app1 [board]`        | write the image to `app1` and select it (ESP32-S3)                                                         |
 | `just boot-app0`                 | select `app0` again                                                                                        |
@@ -90,7 +87,6 @@ other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_IMAGE_DIR`):
 <root>/paperust-epd/        <root>/paperust-image/      <root>/paperust-net/
 <root>/paperust-text/       <root>/paperust-fonts/      <root>/paperust-hyphen/
 <root>/paperust-layout/     <root>/paperust-formats/
-<root>/papyrix-reader/      optional: the C++ sources for the oracles
 ```
 
 ```sh

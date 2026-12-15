@@ -4,8 +4,8 @@ description: Where Paperust behaves differently from PapyriX, the firmware whose
 ---
 
 Paperust shares the SD card, the partition layout and the board tag with
-[PapyriX](https://github.com/bigbag/papyrix-reader), and its page layout is checked against the
-output of PapyriX code, so this page compares it with PapyriX (version 1.38.2) in detail. Where
+[PapyriX](https://github.com/bigbag/papyrix-reader), and its page layout is checked against snapshots
+made from PapyriX code, so this page compares it with PapyriX (version 1.38.2) in detail. Where
 page numbers depend on it, Paperust keeps the PapyriX behaviour, quirks included. The differences
 below are deliberate; each is recorded with its reason in the project plan (`docs/PLAN.md` in the
 firmware repository). [CrossPoint](https://github.com/crosspoint-reader/crosspoint-reader) and

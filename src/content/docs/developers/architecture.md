@@ -50,7 +50,7 @@ The descriptions above are the first lines of the repositories' READMEs; `just c
 this site's repository checks that they agree.
 
 Every library is one crate at the root of its repository, with its own tests and CI; most also
-carry test data, committed goldens from a C++ oracle, generators and fuzz targets
+carry test data, committed snapshots, generators and fuzz targets
 (see [Verification](/developers/verification/)). The libraries depend on each other by git:
 `text` is used by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`;
 `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`, `platform`, `fonts` and `image` by `ui`;
@@ -73,7 +73,6 @@ crates/paperust-web            the web file manager: the routes of the web serve
 firmware/paperust-fw           ESP-IDF firmware (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator
 bins/paperust-migrate          PapyriX data migration
-tools/oracle                   builds and runs the C++ reference tools of the whole reader
 tools/heap                     heap measurements under valgrind
 tools/otadata.py               builds and decodes the OTA boot-slot selector
 tools/web                      HTTP limit and load checks of the web server on a reader

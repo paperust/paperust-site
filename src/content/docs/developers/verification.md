@@ -1,48 +1,38 @@
 ---
 title: Verification and fuzzing
-description: How the output of Paperust is compared with PapyriX code built on a PC, the hostile corpus and fuzzing.
+description: How the output of Paperust is checked against committed snapshots, the hostile corpus and fuzzing.
 ---
 
 Page numbers, and the bookmarks tied to them, depend on pixel widths, and a panel driver that
-sends one wrong command can leave ghosting or hang the refresh. So wherever Paperust shares
-behaviour with PapyriX, its output is compared with the output of PapyriX code built on a PC (the
-"oracles"). Behaviour that differs on purpose is recorded with its reason (see
-[Compared with other firmwares](/differences/)); layout is never "improved" without that record.
+sends one wrong command can leave ghosting or hang the refresh. So the output of Paperust is
+compared with committed snapshots: page breaks line by line, panel bus traffic byte by byte,
+images and UI scenes pixel by pixel. A change that alters a snapshot updates it on purpose and
+says why.
 
-## Oracles
+## Snapshots
 
-The oracles build from a `papyrix-reader` checkout next to the repositories (or `PAPYRIX_CPP`) in
-a Linux container, because their CMake files need GNU ld. Each repository makes the goldens of
-its own tests with `just oracle`:
+The first snapshots were made by C++ programs built from the PapyriX sources on a PC (the
+"oracles"). Paperust keeps no compatibility with PapyriX, so the oracles are gone: their programs
+stay in the history of the repositories, and the snapshots are the project's own. Every
+repository keeps the snapshots its tests read:
 
-| Repository | Command | Goldens |
-| --- | --- | --- |
-| `paperust` | `just oracle build`, `screens`, `pages BOOK`, `cpp-tests` | `reader-test` and `papyrix-screens`; UI scenes and page dumps for inspection; the C++ unit tests |
-| `paperust-formats` | `just oracle` (`golden`) | page layout of the test books (`testdata/golden/pages`) |
-| `paperust-hyphen` | `just oracle` (`hyphen`) | hyphenation tries and break points (`testdata/golden/hyphen`) |
-| `paperust-text` | `just oracle` (`text`) | NFC and shaping (`testdata/golden/text`) |
-| `paperust-epd` | `just oracle` | panel bus traces (`testdata/golden/epd`) |
-| `paperust-image` | `just oracle` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
+| Repository | Snapshots |
+| --- | --- |
+| `paperust-formats` | page layout of the test books (`testdata/golden/pages`) |
+| `paperust-hyphen` | hyphenation tries (`assets/`) and break points (`testdata/golden/hyphen`) |
+| `paperust-text` | NFC and shaping (`testdata/golden/text`) |
+| `paperust-epd` | panel bus traces (`testdata/golden/epd`) |
+| `paperust-image` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
+| `paperust` | migration data files (`paperust-app`, `testdata/golden/migrate`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), BQ27220 capacity writes (`paperust-platform`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
 
-Each oracle lives in the repository whose tests read its goldens. Tests that need the data of
-another repository (the books and page goldens of `paperust-formats`, the images of
-`paperust-image`) read it from the sibling checkout, through the
-directories that the shared Cargo configuration sets.
+Tests that need the data of another repository (the books and page snapshots of
+`paperust-formats`, the images of `paperust-image`) read it from the sibling checkout, through the
+directories that the shared Cargo configuration sets. `paperust-layout` has no snapshots of its
+own: its page tests read those of `paperust-formats`.
 
-The goldens are committed and the Rust tests compare against them, so `just check` runs without
-Docker.
+What the snapshots hold, and where they came from:
 
-The crates of the `paperust` repository (`crates/`) have frozen goldens and no oracle: the
-migration data files (`paperust-app`, `testdata/golden/migrate`), the UI element scenes
-(`paperust-ui`, `testdata/golden/ui`), the text scenarios (`paperust-gfx`, `testdata/golden/gfx`)
-and the BQ27220 capacity writes (`paperust-platform`, constants of the `xteink_c3_power` tests)
-were made once by C++ oracles, as were the built-in fonts (`paperust-builtin-fonts`,
-`assets/`), whose programs stay in the history of the former repositories, and are now the
-project's own snapshots (Paperust keeps no compatibility with PapyriX).
-`paperust-layout` has no oracle of its own: its page tests read the page goldens of
-`paperust-formats`.
-
-| Area           | Oracle                                                          | Comparison                                                                                 |
+| Area           | Made by                                                         | Comparison                                                                                 |
 | -------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
 | Page layout    | `reader-test --dump`, built with the real image converters      | page breaks line by line, image positions, for every format and every batch size           |
 | Panel drivers  | the C++ drivers on test stubs, recording the bus                | bus traffic byte by byte, with a failure injected at every wait                            |
@@ -55,10 +45,10 @@ project's own snapshots (Paperust keeps no compatibility with PapyriX).
 | Migration      | the C++ serialization code                                      | files of a `/.papyrix` folder read back                                                    |
 | Network cores  | the C++ unit tests                                              | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
 
-Where the oracle and the device differ, the notes say so. For example, the reference `reader-test`
-measures words by the sum of glyph advances while the firmware measures the drawn glyph box: the
-layout takes the method as a parameter, the tests compare in the oracle's mode, and the box mode
-is checked separately against the real renderer.
+The page snapshots come from the reference `reader-test`, which measures words by the sum of
+glyph advances, while the firmware measures the drawn glyph box: the layout takes the method as a
+parameter, the tests compare in the snapshot's mode, and the box mode is checked separately
+against the real renderer.
 
 ## Hostile books
 
