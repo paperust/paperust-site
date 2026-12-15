@@ -49,8 +49,10 @@ of modes:
   A saved network connects with its saved password, an open one without, and a secured one asks
   for the password on the keyboard (`Enter Password`). If a typed password works, the device asks
   `Save password for this network?`.
-- **Create Hotspot** starts an open access point named `Paperust` on channel 1, for up to four
-  clients. Join it from your phone or computer.
+- **Create Hotspot** starts a WPA2 access point named `Paperust` on channel 1, for up to four
+  clients. Its password is made the first time from the hardware random generator and kept in
+  `/.config/paperust/hotspot.txt`, so a phone that joined once joins again; delete the file for
+  a new password. The screen shows it. Join the hotspot from your phone or computer.
 
 ![The network modes: Join Network and Create Hotspot](/screens/network-mode.png)
 ![The scanned networks with the signal in percent](/screens/network-list.png)
@@ -62,12 +64,15 @@ returns to the network list. Power or Back during a scan or a connection cancels
 ## The web server
 
 Once connected, the screen shows **Web Server**, the address `http://<ip>/` in large type, the
-network name and a QR code. In station mode the QR code holds the address. On the hotspot it
-holds `WIFI:S:Paperust;;`, so a phone joins the hotspot first; the network name is then shown
-first as well.
+network name, the **access code** and a QR code. In station mode the QR code holds the address
+with the code (`http://<ip>/?code=<code>`), so a scan opens the web UI without typing. On the
+hotspot it holds `WIFI:T:WPA;S:Paperust;P:<password>;;`, so a phone joins the hotspot first;
+the network name and its password are then shown first as well.
 
-Open the address in a browser on the same network. The web UI is the one of PapyriX, titled
-Paperust. It can:
+Open the address in a browser on the same network. The page asks for the access code shown on
+the reader (in any case) and keeps it in a cookie for the rest of the session. A new code is made
+each time the web server screen is opened. The web UI is the one of PapyriX, titled Paperust. It
+can:
 
 - browse the card, create folders, rename files, delete files and folders;
 - upload files (an upload goes to a temporary file and replaces the target only when complete);
@@ -75,7 +80,8 @@ Paperust. It can:
 - upload a firmware image as `/firmware.bin`
   (see [Installing](/guides/installing/#firmware-updates-from-the-web)) or a locale file.
 
-`GET /api/status` answers with the device status.
+`GET /api/status` answers with the device status. Scripts send the code in an
+`X-Paperust-Code` header, for example `curl -H "X-Paperust-Code: <code>" http://<ip>/api/status`.
 
 Books deleted over the web leave the Recent list, and the last opened book is forgotten if it was
 deleted.
@@ -84,16 +90,20 @@ Press **Back** or **Power** to stop the server. Leaving the screen, or sleep, st
 connection is lost the screen says `Server stopped`, and the server counts as running again when
 the connection returns. After sleep the device wakes in the Apps list.
 
-![The Web Server screen with a QR code of the address and the network name](/screens/web-server.png)
+![The Web Server screen with a QR code of the address, the network name and the access code](/screens/web-server.png)
 
 A frame from the simulator, which shows its own address, `127.0.0.1`; on the device it is the
 address the reader got on the network.
 
 ## Security
 
-- The hotspot is open and the web server has no password, as in PapyriX. Anyone who can reach the
-  device can read and change the card. Use a trusted network and stop the server after the
-  transfer. A hotspot password and an access code on the screen are in the backlog.
+- The hotspot uses WPA2 with the password shown on the screen.
+- Every request but the page itself needs the access code shown on the screen: only someone who
+  can see the reader gets in. The code is compared in constant time; after 10 wrong codes the
+  server refuses every request until it starts again: when the web server screen is opened again
+  (with a new code), or when the link returns after it was lost (with the same code).
+  The connection is plain HTTP, so others on the same network can still overhear a transfer: use
+  a trusted network and stop the server after the transfer.
 - Requests must address the device by its IP (`Host`) and, when sent from a web page, come from
   the device's own pages (`Origin`). This blocks other web pages and DNS rebinding.
 - File names are checked: UTF-8 only, no hidden names, no forbidden characters, no empty path

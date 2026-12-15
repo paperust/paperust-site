@@ -62,4 +62,5 @@ server could not start; press Power to try again.
 
 ## Security
 
-The printer has no password and accepts jobs from anyone who can reach it. The hotspot is open.
+The printer has no password and accepts jobs from anyone who can reach it. On the hotspot, that
+is whoever has its password.

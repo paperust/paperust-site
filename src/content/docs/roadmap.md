@@ -112,13 +112,14 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 
 ## Network
 
-- [x] Wi-Fi: saved networks, scan and join, open hotspot (not yet verified on a device)
+- [x] Wi-Fi: saved networks, scan and join, WPA2 hotspot (not yet verified on a device)
 - [x] Web server for file transfer with a QR code on the screen (not yet verified on a device)
 - [x] Calibre wireless device with a working password (not yet verified on a device)
 - [x] LocalSend receiver (not yet verified on a device)
 - [x] Driverless IPP printer with an mDNS announcement (not yet verified on a device)
 - [x] Time sync over NTP (not yet verified on a device)
-- [ ] Password for the hotspot and an access code for the web server shown on the screen
+- [x] Password for the hotspot and an access code for the web server shown on the screen (not yet
+  verified on a device)
 
 ## Firmware update and data
 

@@ -123,6 +123,9 @@ here; see [Related projects](/related/).
 - Paths that are not UTF-8 and paths with empty components (`//`) are rejected. In PapyriX a
   trailing `//` slipped past the hidden-name check.
 - Requests must name the device IP in `Host` and come from its own pages (`Origin`).
+- Every request but the page needs the access code shown on the screen; PapyriX has none.
+- The hotspot uses WPA2 with a password kept on the card and shown on the screen; in PapyriX it
+  is open.
 - One connection may take 30 s plus 1 s per 4 KiB, so a slow client cannot hold the reader.
 - Upload state is reset after each response.
 

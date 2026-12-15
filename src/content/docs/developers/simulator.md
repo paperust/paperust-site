@@ -26,6 +26,7 @@ adds the `window` feature and `--window`.
 | `--plugged UTC`         | external power connected, the time of day in UTC seconds at the start: sleep shows the clock |
 | `--ntp SERVER`          | an NTP server a time sync really asks; repeatable. Without one the sync fails                |
 | `--web PORT`            | after the script, serve the card over HTTP on `127.0.0.1:PORT` until stopped                 |
+| `--web-code CODE`       | the access code of `--web` instead of a random one (for scripts)                             |
 | `--window`              | interactive window (needs the `window` feature)                                              |
 
 ## Script steps
@@ -66,8 +67,10 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
 - Wi-Fi requests are answered at once with `127.0.0.1`. A scan finds three networks: an open
   `Paperust Cafe`, a secured `Home` and a weak `Neighbour`.
 - `--web PORT` serves the card with the same web server as the device. Requests from pages of
-  another origin, or for another host name than `127.0.0.1` or `localhost`, get 403.
-  `tools/web/WebServerSmoke.py` runs against it.
+  another origin, or for another host name than `127.0.0.1` or `localhost`, get 403. As on the
+  device, every request but the page needs the access code it prints at the start (or the one
+  of `--web-code`). `tools/web/WebServerSmoke.py --host 127.0.0.1 --port PORT --code CODE` runs
+  against it.
 - Calibre is answered with `Calibre not found`; there are no LocalSend senders or print clients.
   Those exchanges are tested against fake peers on `127.0.0.1` in the `paperust-net` tests.
 - `--ntp SERVER` makes a real SNTP request with the device's own client; its time becomes the

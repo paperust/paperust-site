@@ -58,5 +58,5 @@ receiver could not start; press Power to try again.
 ## Security
 
 The receiver has no password and does not ask before accepting. Any device that can reach the
-reader can send it files. The hotspot is open. Use a trusted network and stop the receiver after
+reader can send it files. On the hotspot, that is whoever has its password. Use a trusted network and stop the receiver after
 the transfer.
