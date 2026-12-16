@@ -10,8 +10,10 @@ Paperust keeps no compatibility with PapyriX data. The one exception is a one-ti
 PapyriX settings and saved Wi-Fi networks: on its first start, when the card has no
 `/.config/paperust/` folder yet, Paperust reads `/.papyrix/settings.bin` (versions 3 to 19) and
 writes the settings it has an equivalent for to its own `settings.txt`, and reads
-`/.papyrix/wifi.bin` and adds the networks to its own `wifi.txt`. Writing these files creates
-`/.config/paperust/`, so the import never runs again; later changes in PapyriX are not followed.
+`/.papyrix/wifi.bin` and adds the networks to its own `wifi.txt`. These files are written to a
+folder of their own, which becomes `/.config/paperust/` only when they are all on the card, so
+the import never runs again; later changes in PapyriX are not followed. If the reader loses
+power during the import, it imports again at the next start.
 
 ## Erasing what was imported
 
