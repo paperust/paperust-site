@@ -123,9 +123,10 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
   to the card, or from `/force_update.bin` at startup. The image is checked before anything is
   written, and a new image must confirm itself or the device returns to the previous one. See
   [Installing](/guides/installing/).
-- **Settings import** from PapyriX, once, on the first start: font size, line spacing,
-  alignment, hyphenation, text smoothing, orientation, auto-sleep, the front light timer and
-  smoothing, and the sleep screen. See [Switching from PapyriX](/guides/migrating/).
+- **Settings and Wi-Fi import** from PapyriX, once, on the first start: font size, line
+  spacing, alignment, hyphenation, text smoothing, orientation, auto-sleep, the front light timer
+  and smoothing, the sleep screen and the saved Wi-Fi networks; then one question whether to
+  erase the PapyriX files read. See [Switching from PapyriX](/guides/migrating/).
 - **Coexistence**: Paperust keeps the PapyriX partition table and writes its board tag, so it
   installs into the spare slot and each firmware's updater accepts the other's images; Paperust's
   own updater checks the board in its own image descriptor.

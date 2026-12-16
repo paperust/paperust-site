@@ -26,13 +26,13 @@ here; see [Related projects](/related/).
 
 ## Data on the card
 
-- **Own data folder.** Paperust keeps everything in `/.config/paperust/` and never writes to
-  `/.papyrix/`, so both firmwares can use one card. Data of older Paperust builds in
+- **Own data folder.** Paperust keeps everything in `/.config/paperust/`, so both firmwares can
+  use one card; it writes to `/.papyrix/` only to erase the imported files if you agree. Data of older Paperust builds in
   `/.paperust/` is moved there at startup.
 - **Own formats.** Settings, recent books, statistics, bookmarks and positions are versioned
   text files, written to a temporary file and renamed into place. Paperust keeps no compatibility
-  with PapyriX data: on the first start it [imports the PapyriX settings](/guides/migrating/)
-  once, and nothing else.
+  with PapyriX data: on the first start it [imports the PapyriX settings and Wi-Fi
+  networks](/guides/migrating/) once, and nothing else.
 - **Recent books.** Up to 20 entries in `recent.txt`; PapyriX keeps 10 with the author in
   `recent.bin`. As in PapyriX, books deleted over the web server leave the list; Paperust also
   forgets the last opened book if it was deleted.

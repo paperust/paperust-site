@@ -49,6 +49,7 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Working        | "Opening book", "Applying settings", "Go to" with a progress bar                                                                               |
 | Error          | "Cannot read" with the reason                                                                                                                  |
 | Sleep          | cover or "Sleeping"; on external power, the clock                                                                                              |
+| PapyriX import | "Erase the imported PapyriX files from the card?" Yes / No, once after the first start imported something                                     |
 
 ### How the screens look
 
@@ -93,8 +94,11 @@ The same book page on the X3: the wider and shorter screen gives longer lines.
 ## Transitions
 
 ```
-Sleep ──hold Power──► Start ─┬─ last book opens ──► Book
+Sleep ──hold Power──► Start ─┬─ PapyriX files imported, not yet asked ──► PapyriX import
+                             ├─ last book opens ──► Book
                              └─ otherwise ────────► Home
+
+PapyriX import ──Up/Left: Yes, Down/Right: No; Power, Confirm or tap answers; Back: No──► Start
 
 Home
 ├─ Power, Back, tap Read/card ──► Book          (Power without a book: Library)

@@ -138,6 +138,7 @@ firmware itself.
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
 | App saves                                      | `apps/2048.txt`                                                                                                    |
+| PapyriX files imported, question not answered  | `papyrix-import.txt`                                                                                               |
 | Received files and printouts                   | `/received`, `/printouts`                                                                                          |
 
 Files are written to a temporary file and renamed into place. FAT cannot rename over an existing

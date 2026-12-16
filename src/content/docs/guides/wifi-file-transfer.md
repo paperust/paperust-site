@@ -21,8 +21,9 @@ tries them. The number on the right of the settings row is how many are saved.
   `SSID: 1-32 characters` or `Already saved`, and the input stays.
 
 Networks are stored in `/.config/paperust/wifi.txt`. Names and passwords are base64-encoded:
-this hides them from a casual look, it is not encryption. Passwords never go to the log. Networks
-saved by PapyriX are not taken over.
+this hides them from a casual look, it is not encryption. Passwords never go to the log. On the
+first start the networks saved by PapyriX (`/.papyrix/wifi.bin`) are imported once, and Paperust
+asks whether to erase the PapyriX file: see [Switching from PapyriX](/guides/migrating/).
 
 ### On-screen keyboard
 
