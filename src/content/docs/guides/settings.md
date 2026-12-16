@@ -69,8 +69,10 @@ left and right margins; the top and bottom ones stay.
 
 - **Font** shows and changes the family of the current font size: each of the four sizes has its
   own. A family is a folder `/.config/paperust/fonts/<name>/` holding `regular.epdfont` and,
-  optionally, `bold.epdfont`; italic is taken from regular. A family that fails to load (a broken
-  file, or larger than 4 MiB) is silently replaced by the built-in font.
+  optionally, `bold.epdfont`; italic is taken from regular. Upload families on the Fonts tab of
+  the [web file manager](/guides/wifi-file-transfer/#fonts), or copy them to the card. The list
+  is read each time the settings screen opens. A family that fails to load (a broken file, or
+  larger than 4 MiB) is silently replaced by the built-in font.
 - **Books folder** is where the library starts and where Calibre puts books. If the folder is not
   on the card, the library is the whole card. Hidden folders are not offered. The path is up to
   255 bytes of plain, visible names. Changing it does not lay the book out again.

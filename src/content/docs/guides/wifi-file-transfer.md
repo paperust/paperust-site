@@ -77,8 +77,28 @@ can:
 - browse the card, create folders, rename files, delete files and folders;
 - upload files (an upload goes to a temporary file and replaces the target only when complete);
 - download files;
+- add reader fonts on the **Fonts** tab (see below);
 - upload a firmware image as `/firmware.bin`
-  (see [Installing](/guides/installing/#firmware-updates-from-the-web)) or a locale file.
+  (see [Installing](/guides/installing/#firmware-updates-from-the-web)).
+
+The **Themes** and **Locale** tabs still upload `.theme` files and a translation file, but the
+reader does not use them yet: it has no themes to choose, and its English and Russian texts are
+built in.
+
+### Fonts
+
+The **Fonts** tab lists the font families on the reader with the size of their regular and bold
+faces. **Upload** asks for a family name, the face (Regular or Bold) and an `.epdfont` file; the
+file goes to `/.config/paperust/fonts/<family>/regular.epdfont` or `bold.epdfont`, where the
+reader reads it, replacing a face of the same family only when the upload is complete. A family
+name is at most 31 bytes, without leading or trailing spaces, and the characters a file name
+cannot have; a font file is at most 4 MiB and must start with the `.epdfont` header. A family
+without a regular face is listed but not offered by the reader. A face or a whole family can be
+deleted; a family folder that holds other files is kept.
+
+A new family shows up in **Settings > Font** the next time the settings screen opens, without a
+restart. New files of the family in use are loaded at the next start, or when the family is
+chosen again.
 
 `GET /api/status` answers with the device status. Scripts send the code in an
 `X-Paperust-Code` header, for example `curl -H "X-Paperust-Code: <code>" http://<ip>/api/status`.

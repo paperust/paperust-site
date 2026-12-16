@@ -86,7 +86,7 @@ All network features are not yet checked on a device.
 - **Wi-Fi**: up to eight saved networks tried in order, a scan to join a new one, or a WPA2
   hotspot named `Paperust` with the password on the screen. See [Wi-Fi and file transfer](/guides/wifi-file-transfer/).
 - **Web server** at `http://<ip>/` with the web UI of PapyriX: browse, upload, download,
-  rename, delete, create folders, upload firmware. The screen shows a QR code for the address and an access code
+  rename, delete, create folders, add reader fonts, upload firmware. The screen shows a QR code for the address and an access code
   the page asks for.
 - **Calibre wireless device**: receives and deletes books, with an optional password. See
   [Calibre](/guides/calibre/).
