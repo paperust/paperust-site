@@ -62,10 +62,10 @@ left and right margins; the top and bottom ones stay.
 
 ## Books and fonts
 
-| Setting      | Values                                                                               | Default  | Key and stored values                                                                                                  |
-| ------------ | ------------------------------------------------------------------------------------ | -------- | ---------------------------------------------------------------------------------------------------------------------- |
-| Font         | Built-in, then the font families on the card in alphabetical order                   | Built-in | `reader_font_xsmall`, `reader_font_small`, `reader_font_medium`, `reader_font_large`: family name; absent for Built-in |
-| Books folder | the folders at the root of the card in alphabetical order, then `/` (the whole card) | `/books` | `books_folder`: `/path`                                                                                                |
+| Setting      | Values                                                                                                                           | Default  | Key and stored values                                                                                                  |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Font         | Built-in, then the font families on the card in alphabetical order ([upload them over Wi-Fi](/guides/wifi-file-transfer/#fonts)) | Built-in | `reader_font_xsmall`, `reader_font_small`, `reader_font_medium`, `reader_font_large`: family name; absent for Built-in |
+| Books folder | the folders at the root of the card in alphabetical order, then `/` (the whole card)                                             | `/books` | `books_folder`: `/path`                                                                                                |
 
 - **Font** shows and changes the family of the current font size: each of the four sizes has its
   own. A family is a folder `/.config/paperust/fonts/<name>/` holding `regular.epdfont` and,

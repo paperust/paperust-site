@@ -77,7 +77,7 @@ can:
 - browse the card, create folders, rename files, delete files and folders;
 - upload files (an upload goes to a temporary file and replaces the target only when complete);
 - download files;
-- add reader fonts on the **Fonts** tab (see below);
+- upload, replace and delete reader fonts on the **Fonts** tab (see [Fonts](#fonts) below);
 - upload a firmware image as `/firmware.bin`
   (see [Installing](/guides/installing/#firmware-updates-from-the-web)).
 
@@ -88,13 +88,15 @@ built in.
 ### Fonts
 
 The **Fonts** tab lists the font families on the reader with the size of their regular and bold
-faces. **Upload** asks for a family name, the face (Regular or Bold) and an `.epdfont` file; the
-file goes to `/.config/paperust/fonts/<family>/regular.epdfont` or `bold.epdfont`, where the
-reader reads it, replacing a face of the same family only when the upload is complete. A family
-name is at most 31 bytes, without leading or trailing spaces, and the characters a file name
-cannot have; a font file is at most 4 MiB and must start with the `.epdfont` header. A family
-without a regular face is listed but not offered by the reader. A face or a whole family can be
-deleted; a family folder that holds other files is kept.
+faces: every family the reader offers in its settings, also those copied to the card by hand.
+**Upload** asks for a family name, the face (Regular or Bold) and an `.epdfont` file; the file
+goes to `/.config/paperust/fonts/<family>/regular.epdfont` or `bold.epdfont`, where the reader
+reads it, replacing a face of the same family only when the upload is complete. A new family
+starts with its regular face; its name is at most 31 bytes, without leading or trailing spaces,
+a trailing dot, or the characters a file name cannot have. The reader offers at most 64
+families, so a new one is refused when 64 exist. A font file is at most 4 MiB and must start
+with the `.epdfont` header. The bold face or a whole family can be deleted; a family folder
+that holds other files is kept.
 
 A new family shows up in **Settings > Font** the next time the settings screen opens, without a
 restart. New files of the family in use are loaded at the next start, or when the family is
