@@ -53,10 +53,10 @@ Every library is one crate at the root of its repository, with its own tests and
 carry test data, committed snapshots, generators and fuzz targets
 (see [Verification](/developers/verification/)). The libraries depend on each other by git:
 `text` is used by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`;
-`epd` by `hal`, `hal` by `platform`; `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`,
-`platform`, `fonts` and `image` by `ui`; `ui`, `gfx`, `formats`, `layout`, `fonts`, `image`, `hal`
-and `platform` by `app`; `net` uses `formats` and `text` (and `image` in its tests). `epd`,
-`image` and `text` depend on no other repository. The firmware uses `app`, `epd`, `fonts`, `gfx`,
+`epd` by `hal`; `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`, `platform`, `fonts` and
+`image` by `ui`; `ui`, `gfx`, `formats`, `layout`, `fonts`, `image`, `hal` and `platform` by
+`app`; `net` uses `formats` and `text` (and `image` in its tests). `epd`, `image`, `text` and
+`platform` depend on no other repository. The firmware uses `app`, `epd`, `fonts`, `gfx`,
 `hal`, `net` and `platform`; the simulator uses `hal` for the refresh mode of `epd`.
 
 The libraries are regular Cargo dependencies; see
@@ -68,7 +68,7 @@ The libraries are regular Cargo dependencies; see
 crates/paperust-app            the application: screens, reader, library, settings, apps, network screens
 crates/paperust-ui             UI elements, themes, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
-crates/paperust-hal            hardware traits: Clock, UpdateSlot, and RefreshMode of paperust-epd
+crates/paperust-hal            hardware traits: Clock, and RefreshMode of paperust-epd
 crates/paperust-platform       boards, input, touch, battery, RTC, front light, firmware image check
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
