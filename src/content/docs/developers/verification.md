@@ -32,18 +32,18 @@ own: its page tests read those of `paperust-formats`.
 
 What the snapshots hold, and where the first ones came from:
 
-| Area           | Made by                                                                        | Comparison                                                                          |
-| -------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
-| Page layout    | `reader-test --dump`; now the Rust layout itself                               | page breaks line by line, image positions, for every format and every batch size    |
-| Panel drivers  | the C++ drivers on test stubs, recording the bus                               | bus traffic byte by byte, with a failure injected at every wait                     |
-| Panel probe    | the C++ classifier                                                             | 4000 generated panel replies                                                        |
-| Images         | `ImageConverter`, picojpeg, the progressive JPEG decoder, pngle; PNGs now Rust | output BMPs byte by byte, and the same refusals                                     |
-| Fonts and text | the C++ renderer                                                               | reference frames and text metrics bit by bit                                        |
-| UI             | the C++ UI elements and views                                                  | scenes pixel by pixel (the five keyboard scenes are generated but not yet compared) |
-| Hyphenation    | the C++ library                                                                | 7416 cases: 309 words in 12 language settings, with and without fallback breaks     |
-| NFC, shaping   | the C++ helpers                                                                | 335 NFC cases; 65 Arabic and 65 Thai lines, including broken bytes                  |
-| Settings import | the C++ serialization code                                                    | PapyriX `settings.bin` files of versions 7 and 19 read back                         |
-| Network cores  | the C++ unit tests                                                             | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
+| Area            | Made by                                                                        | Comparison                                                                          |
+| --------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------- |
+| Page layout     | `reader-test --dump`; now the Rust layout itself                               | page breaks line by line, image positions, for every format and every batch size    |
+| Panel drivers   | the C++ drivers on test stubs, recording the bus                               | bus traffic byte by byte, with a failure injected at every wait                     |
+| Panel probe     | the C++ classifier                                                             | 4000 generated panel replies                                                        |
+| Images          | `ImageConverter`, picojpeg, the progressive JPEG decoder, pngle; PNGs now Rust | output BMPs byte by byte, and the same refusals                                     |
+| Fonts and text  | the C++ renderer                                                               | reference frames and text metrics bit by bit                                        |
+| UI              | the C++ UI elements and views                                                  | scenes pixel by pixel (the five keyboard scenes are generated but not yet compared) |
+| Hyphenation     | the C++ library                                                                | 7416 cases: 309 words in 12 language settings, with and without fallback breaks     |
+| NFC, shaping    | the C++ helpers                                                                | 335 NFC cases; 65 Arabic and 65 Thai lines, including broken bytes                  |
+| Settings import | the C++ serialization code                                                     | PapyriX `settings.bin` files of versions 7 and 19 read back                         |
+| Network cores   | the C++ unit tests                                                             | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
 
 Where Paperust changes behaviour on purpose, the snapshots are regenerated from Rust with
 `just bless` (the tests write their output over the snapshots when `PAPERUST_BLESS` is `1`) and

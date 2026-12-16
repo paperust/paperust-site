@@ -27,8 +27,8 @@ the import never runs again; later changes to the PapyriX settings are not follo
 | Smooth front light  | Smooth light     |                                                        |
 | Sleep screen        | Sleep screen     | every sleep screen other than the cover becomes `Text` |
 
-A value out of range keeps the Paperust default, and every other setting starts at its Paperust
-default. The startup behaviour of PapyriX is not imported: Paperust has no such setting and always
+A value out of range is read as the PapyriX default and mapped like any other value (font size
+`Medium`, sleep screen `Text`, and so on). Every other setting starts at its Paperust default. The startup behaviour of PapyriX is not imported: Paperust has no such setting and always
 returns to the book left open.
 
 ## Not imported
