@@ -73,8 +73,8 @@ over USB.
 
 A Paperust image carries the PapyriX board tag (`PAPYRIX-BOARD-V1:x4pro;` on the X4 Pro) for
 this one purpose: the PapyriX updater checks it, and then accepts the Paperust image from the SD
-card or its web UI. Paperust's own updater accepts a PapyriX image that carries the tag for its
-board (see [Image checks](#image-checks)). Paperust's updater writes the slot that is not
+card or its web UI. Paperust's own updater accepts PapyriX images (see
+[Image checks](#image-checks)). Paperust's updater writes the slot that is not
 running. This route is not yet checked on a device.
 
 ## Going back to PapyriX
@@ -98,8 +98,7 @@ If `app0` no longer holds PapyriX, install a PapyriX release image again. Releas
 `papyrix-x4pro.bin` for the X4 Pro and `papyrix-xteink-c3.bin` for the X3 and X4, on the
 [PapyriX releases](https://github.com/bigbag/papyrix-reader/releases). Either:
 
-- copy it to the card as `/firmware.bin` and run **Settings → Firmware update** in Paperust (a
-  release with the board tag; older releases without it are refused), or
+- copy it to the card as `/firmware.bin` and run **Settings → Firmware update** in Paperust, or
 - write it to `app0` over USB and select `app0`:
 
   ```sh
@@ -123,7 +122,7 @@ whether `/firmware.bin` was found.
 3. On success the screen shows `Update complete! Restarting...` and the device restarts after 2 s
    into the other slot.
 4. On failure it shows `Update failed`, or `Wrong firmware` if the image is for another chip or
-   board, or does not name its board. Any button returns. The boot slot does not change.
+   board. Any button returns. The boot slot does not change.
 
 `/firmware.bin` stays on the card after the update, as in PapyriX. Delete it from a computer or
 the web UI.
@@ -143,17 +142,17 @@ the checksum, the SHA-256 and the board. Then the image is read a second time an
 and the same checks run on exactly the bytes being written. A broken file therefore never erases
 the other slot.
 
-The image must name the board it is for:
+How the board is checked depends on the image:
 
 - **A Paperust image** names it in its descriptor, the standard ESP-IDF `esp_app_desc_t` at the
   start of the image: `project_name` is `paperust-x4pro` or `paperust-xteink_c3` (one image for
   the X3 and X4), and `version` is the firmware version. A Paperust image for another board is
   refused, even if it carries the board tag of this one.
-- **A PapyriX image** names it in the board tag `PAPYRIX-BOARD-V1:<board>;`. It is accepted so
-  that you can go back to PapyriX from the card. PapyriX releases older than the tag name no
-  board and are refused; install those over USB.
+- **Any other image**, such as a PapyriX release, is checked as PapyriX checks it, so that you
+  can go back to PapyriX from the card: the board tag `PAPYRIX-BOARD-V1:<board>;` is optional
+  (PapyriX releases carry none), but when present it must name this board.
 
-An image that names no board, a tag for another board, or two tags are refused.
+A tag for another board, or two tags, refuse any image.
 
 ## Firmware updates from the web
 

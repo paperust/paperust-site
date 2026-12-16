@@ -194,6 +194,6 @@ here; see [Related projects](/related/).
 - **No cancel** during the write.
 - **Board tag.** The image keeps the PapyriX tag `PAPYRIX-BOARD-V1:<board>;` only so that the
   PapyriX updater installs Paperust. Paperust's updater checks its own descriptor in
-  `esp_app_desc_t` (`project_name` `paperust-<board>` and the version), and accepts PapyriX
-  images by their tag. PapyriX passes an image without a tag; Paperust refuses an image that
-  names no board.
+  `esp_app_desc_t` (`project_name` `paperust-<board>` and the version), and checks other
+  images, such as PapyriX releases, as PapyriX does: the tag is optional, but must name this
+  board when present.
