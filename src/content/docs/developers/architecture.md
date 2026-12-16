@@ -10,8 +10,9 @@ description: The repositories of Paperust, and how the same application runs on 
   provides Wi-Fi, FAT on SDMMC and SPI SD cards, NVS, OTA, deep sleep and PSRAM. A `no_std` stack
   (`esp-hal` with Embassy) was rejected: FAT with long names, an HTTP server and OTA would have to
   be built from scratch, and the PC and device code would diverge.
-- **One application, two thin binaries.** All logic lives in platform-independent crates. The
-  PC simulator and the firmware are thin binaries over the same traits.
+- **One application, one loop, thin binaries.** All logic lives in platform-independent crates,
+  the loop of the reader included (`paperust-runtime`). The firmware of each chip and the PC
+  simulator are boards under that loop: they implement its `Host` trait.
 - **No platform calls in library code.** Time, files and restarts come in as parameters or
   traits; there are no global singletons for the theme, translations, the SD card or the
   renderer, only an explicit context.
@@ -28,14 +29,14 @@ description: The repositories of Paperust, and how the same application runs on 
 ## Repositories
 
 Paperust lives under [github.com/paperust](https://github.com/paperust). The crates that are of use
-only inside Paperust (the application, the UI, the renderer, the hardware traits, the board and
-platform logic, the built-in fonts and the web file manager) are in
+only inside Paperust (the application, its runtime loop, the UI, the renderer, the hardware
+traits, the board and platform logic, the built-in fonts and the web file manager) are in
 the `paperust` repository, under `crates/`. The general-purpose libraries that any Rust program
 could use have repositories of their own, so that each builds, tests and fuzzes on its own:
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer, hardware traits, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the oracle, heap and web tools, and the design notes |
+| [paperust](https://github.com/paperust/paperust) | The product: the application, runtime loop, UI, renderer, hardware traits, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the oracle, heap and web tools, and the design notes |
 | [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
 | [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, plain text with its encodings, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
@@ -55,9 +56,10 @@ carry test data, committed snapshots, generators and fuzz targets
 `text` is used by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`;
 `epd` by `hal`; `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`, `platform`, `fonts` and
 `image` by `ui`; `ui`, `gfx`, `formats`, `layout`, `fonts`, `image`, `hal` and `platform` by
-`app`; `net` uses `formats` and `text` (and `image` in its tests). `epd`, `image`, `text` and
-`platform` depend on no other repository. The firmware uses `app`, `epd`, `fonts`, `gfx`,
-`hal`, `net` and `platform`; the simulator uses `hal` for the refresh mode of `epd`.
+`app`; `app`, `epd`, `gfx`, `hal` and `platform` by `runtime`; `net` uses `formats` and `text`
+(and `image` in its tests). `epd`, `image`, `text` and `platform` depend on no other repository.
+The firmware uses `runtime`, `app`, `epd`, `fonts`, `gfx`, `hal`, `net` and `platform`; the
+simulator uses `runtime`, and `epd` and `hal` for the frames and the refresh mode it shows.
 
 The libraries are regular Cargo dependencies; see
 [Building](/developers/building/#library-repositories) for working on several of them together.
@@ -66,14 +68,15 @@ The libraries are regular Cargo dependencies; see
 
 ```text
 crates/paperust-app            the application: screens, reader, library, settings, apps, network screens
+crates/paperust-runtime        the loop of the reader over the Host trait, for both chips and the simulator
 crates/paperust-ui             UI elements, themes, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
 crates/paperust-hal            hardware traits: Clock, and RefreshMode of paperust-epd
 crates/paperust-platform       boards, input, touch, battery, RTC, front light, firmware image check
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
-firmware/paperust-fw           ESP-IDF firmware (separate Cargo workspace, built in Docker)
-bins/paperust-sim              PC simulator
+firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
+bins/paperust-sim              PC simulator: a simulated board under the runtime
 tools/heap                     heap measurements under valgrind
 tools/otadata.py               builds and decodes the OTA boot-slot selector
 tools/web                      HTTP limit and load checks of the web server on a reader
@@ -84,9 +87,11 @@ docs/                          plan, task list, navigation, firmware update note
 ## The application
 
 `paperust-app::Shell` is a state machine of screens: home, library, book, book menu, settings, the
-apps and the network screens. The platform calls it with input events and the current time and
-performs the action it returns: a refresh of a given kind (full, half, fast or gray), sleep, or
-nothing. The shell never touches the hardware directly.
+apps and the network screens. Each `Step` (an input event with the current time, the clock tick,
+the auto-sleep, news from the radio, long work going on) goes in through `Shell::step`, and the
+`Effect`s it returns come out in order: a request to the radio, the frame to show (a refresh of a
+given kind, full, half, fast or gray, or sleep) and a firmware update. The shell never touches
+the hardware directly.
 
 - **Input.** Buttons are polled by a thread every 10 ms and queued, so presses are not lost while
   the main loop draws or lays out pages. `ButtonTracker` turns them into press, long press,
@@ -95,11 +100,37 @@ nothing. The shell never touches the hardware directly.
 - **UI.** Immediate mode: free functions draw plain view structures, and hit tests
   use the same geometry as drawing.
 - **Long work** (opening a book, applying settings, laying out a book to its end) runs in steps
-  through `Shell::settle`, which returns a progress frame now and then, until it returns nothing.
+  through `Step::Settle`, which returns a progress frame now and then, until it returns nothing.
 - **Network.** The shell asks for the radio through `NetRequest` (connect, scan, start a hotspot,
-  stop) and hears back through `NetEvent`. The platform owns the radio. Calibre, LocalSend, the
+  stop) and hears back through `NetEvent`. The board owns the radio. Calibre, LocalSend, the
   printer and SNTP run in worker threads with a stop flag and a bounded event queue, the same on
   the device and in the simulator.
+
+## The loop
+
+`paperust-runtime` runs the shell on a `Host`, the board: the X4 Pro and the C3 firmware each
+implement it, and so does the simulator. The firmware calls `Runtime::run`, which never returns;
+each pass of it:
+
+1. the board's own work: the confirmation of a new image, the memory log;
+2. the radio: every request of the shell, then at most eight pieces of news, whose screens are
+   shown once with the strongest refresh any of them asked for, then the web server;
+3. the battery, the time of day and external power, and the clock tick while the clock shows;
+4. every input event that waits: its request to the radio first (so the radio goes off before
+   the sleep screen), the radio's frame, the event's own frame, the long work it announced with
+   its progress, then a firmware update the settings asked for;
+5. the auto-sleep, then a rest of one button sample when there was no input and no layout to do
+   in idle time.
+
+Before every frame but the sleep screen the front light gets the shell's level. A page with
+smoothed text goes to a panel with grayscale waveforms as `FrameRef::Gray4`, to any other as a
+black-and-white frame. After the sleep screen the board sleeps: the light fades out, the panel
+and the card go down, and with the clock asleep on battery a timer wakes it at the next minute,
+only when the sleep screen was shown. What only a board knows stays behind `Host` methods: the
+panel's bus, the sleep sequence, the C3 radio driver started on demand and dropped when unused,
+the OTA write, and the update at start from `force_update.bin`. The simulator, driven by a
+script, calls the parts of a pass itself, and its radio answers at once; the runtime's tests run
+the loop on a scripted host.
 
 ## The reading pipeline
 

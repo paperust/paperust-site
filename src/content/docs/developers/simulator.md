@@ -3,8 +3,8 @@ title: The simulator
 description: paperust-sim runs the firmware's application on a PC, headless with a script of steps or in a window.
 ---
 
-`paperust-sim` runs the same application as the firmware (`paperust-app::Shell`) against a
-directory that stands in for the SD card. It has two modes: headless, which applies a script of
+`paperust-sim` runs the same application as the firmware (`paperust-app::Shell`), under the same
+loop (`paperust-runtime`), against a directory that stands in for the SD card. It has two modes: headless, which applies a script of
 steps and writes every shown frame as a PGM image, and a window with keys and the mouse.
 
 ## Run it
@@ -65,7 +65,9 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
 ## Network in the simulator
 
 - Wi-Fi requests are answered at once with `127.0.0.1`. A scan finds three networks: an open
-  `Paperust Cafe`, a secured `Home` and a weak `Neighbour`.
+  `Paperust Cafe`, a secured `Home` and a weak `Neighbour`. As on the device when an answer comes
+  in the same pass of the loop, the answer's screen shows first and then the press's own frame,
+  so `Scanning...` and `Connecting...` do not show.
 - `--web PORT` serves the card with the same web file manager as the device (`paperust-web`).
   Requests from pages of another origin, or for another host name than `127.0.0.1` or
   `localhost`, get 403. As on the
