@@ -127,7 +127,10 @@ each pass of it:
 Before every frame but the sleep screen the front light gets the shell's level; once the shell
 falls asleep that level is off, so the light goes off (or starts its fade) before the sleep
 screen is drawn. A page with smoothed text goes to a panel with grayscale waveforms as
-`FrameRef::Gray4`, to any other as a black-and-white frame. After the sleep screen the board
+`FrameRef::Gray4`, to any other as a black-and-white frame. With the dark theme the runtime
+inverts the frame on its way to the panel and back after it, so the shell keeps drawing black on
+white; such a page then goes black and white, and the sleep screen is never inverted. After the
+sleep screen the board
 sleeps: the light is made sure to be off, the panel and the card go down, and with the clock asleep on battery a timer wakes it at the next minute,
 only when the sleep screen was shown. What only a board knows stays behind `Host` methods: the
 panel's bus, the sleep sequence, the C3 radio driver started on demand and dropped when unused,
@@ -167,7 +170,9 @@ firmware itself.
 - Images are decoded row by row: memory depends on the width, not the height. The PNG decoder
   needs about 43 KiB.
 - Heap peaks measured with `just heap` (above the frame buffer): about 104 to 112 KiB for the
-  first opening and full layout of a 1 MB EPUB novel, about 140 KiB for an EPUB with PNG images.
+  first opening and full layout of a 1 MB EPUB novel, about 140 KiB for an EPUB with PNG images,
+  and for the custom sleep image at 2048 × 3072 (above the frame and the font table) 57 KiB for a
+  baseline JPEG, 77 KiB for an RGBA PNG and 103 KiB for a progressive JPEG.
 
 ## Data on the card
 
@@ -178,6 +183,7 @@ firmware itself.
 | Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
+| Custom sleep image and its converted frame     | `sleep/image`, `sleep/frame.bmp`                                                                                   |
 | App saves                                      | `apps/2048.txt`                                                                                                    |
 | PapyriX files imported, question not answered  | `papyrix-import.txt`                                                                                               |
 | Received files and printouts                   | `/received`, `/printouts`                                                                                          |

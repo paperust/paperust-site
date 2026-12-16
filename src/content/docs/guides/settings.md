@@ -48,15 +48,24 @@ left and right margins; the top and bottom ones stay.
 | Setting          | Values                                         | Default    | Key and stored values                        |
 | ---------------- | ---------------------------------------------- | ---------- | -------------------------------------------- |
 | Language         | English, Русский                               | English    | `language`: `English`, `Russian`             |
-| Sleep screen     | Cover, Text                                    | Cover      | `sleep_screen`                               |
+| Sleep screen     | Cover, Text, Custom image                      | Cover      | `sleep_screen`                               |
 | Clock            | 24-hour, 12-hour                               | 24-hour    | `clock`: `24h`, `12h`                        |
 | Date format      | YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, DD.MM.YYYY | YYYY/MM/DD | `date_format`                                |
 | Auto sleep       | 5 min, 10 min, 15 min, 30 min, Never           | 10 min     | `auto_sleep`                                 |
 | Clock on battery | Off, Power saving                              | Off        | `clock_on_battery`: `Normal`, `Power saving` |
+| Theme            | Light, Dark                                    | Light      | `theme`                                      |
 
 - **Sleep screen: Cover** shows the cover of the open book, or of the home screen's book, fitted
   to the screen. Without a cover, and with **Text**, the screen says `Sleeping` and
   `Hold Power to wake`.
+- **Sleep screen: Custom image** shows the picture uploaded on the web file manager's
+  [Sleep tab](/guides/wifi-file-transfer/#sleep-image), fitted to the screen in black and white.
+  The reader converts it for its screen at the first sleep after it came, which takes a few
+  seconds longer; later sleeps show it at once. Without a picture, or with one the reader cannot
+  read, the sleep screen is the one of **Cover**.
+- **Theme: Dark** shows every screen white on black: lists, menus and book pages, pictures in
+  books too. The change shows at once, with a full refresh. Smoothed text is shown without its
+  gray edges in the dark theme, and the sleep screen and the clock asleep keep their colours.
 - **Clock**, **Date format** and **Clock on battery**: see [Clock and time sync](/guides/clock/).
 - **Auto sleep**: see [Auto-sleep](/guides/auto-sleep/).
 
@@ -125,6 +134,7 @@ clock=24h
 date_format=YYYY/MM/DD
 auto_sleep=10 min
 clock_on_battery=Normal
+theme=Light
 books_folder=/books
 utc_offset=0
 light_brightness=0

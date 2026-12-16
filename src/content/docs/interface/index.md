@@ -100,7 +100,7 @@ Light (☀): Brightness −/+, Warmth −/+, Timer                        (new)
 
 Settings: groups of at most 10 rows, each with a title              (changed)
 ├─ Reading        defaults of Appearance
-├─ Display        Sleep screen, Language, Front light ›
+├─ Display        Sleep screen, Theme, Language, Front light ›
 ├─ Clock & power  Clock, Date format, Time zone, Sync time ›, Auto sleep, Clock on battery
 ├─ Network        Wi-Fi networks ›, Calibre password ›
 ├─ Library        Books folder

@@ -48,7 +48,7 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Network        | modes, scan, password keyboard, connecting, save password?, hotspot, then the service screen                                                   |
 | Working        | "Opening book", "Applying settings", "Go to" with a progress bar                                                                               |
 | Error          | "Cannot read" with the reason                                                                                                                  |
-| Sleep          | cover or "Sleeping"; on external power, the clock                                                                                              |
+| Sleep          | custom image, cover or "Sleeping"; on external power, the clock                                                                               |
 | PapyriX import | "Erase the imported PapyriX files from the card?" Yes / No, once after the first start imported something                                     |
 
 ### How the screens look
@@ -133,13 +133,13 @@ Settings ── Firmware update ──► /firmware.bin: Power starts ──► 
 
 ### Settings rows
 
-One flat list of 22 rows, 26 with the front light:
+One flat list of 23 rows, 27 with the front light:
 
 ```
 Back / Apply and return
 Font size · Alignment · Line spacing · First-line indent · Hyphenation · Page margins ·
 Text smoothing · Reading orientation · Language · Sleep screen · Clock · Date format ·
-Auto sleep · Clock on battery                    (Power or tap: next value, wrapping)
+Auto sleep · Clock on battery · Theme            (Power or tap: next value, wrapping)
 Font · Books folder · Time zone (UTC−12…UTC+14)  (next value, wrapping)
 Sync time › · Wi-Fi networks › · Calibre password › · Firmware update ›
 Brightness · Warmth · Light timer · Smooth light (X4 Pro)

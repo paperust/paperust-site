@@ -30,6 +30,7 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   once. Changing a layout setting lays the book out again and keeps the place (chapter and
   fraction of the chapter).
 - Four reading orientations. Only the book page turns; lists and menus stay in portrait.
+- A light or dark theme: the dark one shows every screen but the sleep screen white on black.
 - CSS: `tag`, `.class` and `tag.class` selectors; `text-align`, `font-style`, `font-weight`,
   `direction`, margins, paddings, `display: none` and the `style` attribute.
 
@@ -100,7 +101,8 @@ All network features are not yet checked on a device.
 
 Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app), [paperust-platform](https://github.com/paperust/paperust/tree/main/crates/paperust-platform), [paperust-drivers](https://github.com/paperust/paperust-drivers), [paperust-ui](https://github.com/paperust/paperust/tree/main/crates/paperust-ui), [paperust](https://github.com/paperust/paperust).
 
-- **Sleep screen**: the cover of the current book, or a text screen.
+- **Sleep screen**: the cover of the current book, a text screen, or your own picture
+  uploaded from the web file manager's Sleep tab.
 - **Clock while on external power**: holding Power while charging shows the clock instead of
   sleeping and moves it on every minute.
 - **Deep-sleep clock on battery** (setting "Clock on battery: Power saving"): the device sleeps

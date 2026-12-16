@@ -22,7 +22,9 @@ here; see [Related projects](/related/).
 - **Formats.** XTC is not supported yet. Knuth–Plass line breaking is not implemented: PapyriX
   has it, but no parser calls it.
 - **Sleep screens.** Of the five PapyriX modes only the cover is implemented; the others are
-  replaced by a text screen.
+  replaced by a text screen. Instead of a folder of BMP files (`/sleep`) there is one custom
+  picture in JPEG, PNG or BMP, uploaded on the web file manager's Sleep tab.
+- **Themes.** No `.theme` files: a Light or Dark setting inverts the screens.
 
 ## Data on the card
 

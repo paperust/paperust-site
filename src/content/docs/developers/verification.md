@@ -95,7 +95,8 @@ unclosed `<div>` took tens of megabytes. Every XML parser now caps open elements
 nix develop -c just heap
 ```
 
-runs the simulator on the X3 and X4 profiles and the network sessions under valgrind massif in a
+runs the simulator on the X3 and X4 profiles (books, pictures, the custom sleep image at the
+largest size the reader converts) and the network sessions under valgrind massif in a
 Linux container, and writes the peak heap table to `out/heap/heap.txt`. This stands in for a
 memory-limited allocator and feeds the decision on the feature set of the C3 boards.
 

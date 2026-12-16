@@ -79,12 +79,14 @@ can:
 - upload files (an upload goes to a temporary file and replaces the target only when complete);
 - download files;
 - upload, replace and delete reader fonts on the **Fonts** tab (see [Fonts](#fonts) below);
+- upload, show and delete the picture of the sleep screen on the **Sleep** tab (see
+  [Sleep image](#sleep-image) below);
 - upload a firmware image as `/firmware.bin`
   (see [Installing](/guides/installing/#firmware-updates-from-the-web)).
 
-The **Themes** and **Locale** tabs still upload `.theme` files and a translation file, but the
-reader does not use them yet: it has no themes to choose, and its English and Russian texts are
-built in.
+The **Locale** tab still uploads a translation file, but the reader does not use it yet: its
+English and Russian texts are built in. There is no Themes tab: the light or dark theme is a
+setting on the reader ([Settings](/guides/settings/#interface-and-sleep)).
 
 ### Fonts
 
@@ -102,6 +104,22 @@ that holds other files is kept.
 A new family shows up in **Settings > Font** the next time the settings screen opens, without a
 restart. New files of the family in use are loaded at the next start, or when the family is
 chosen again.
+
+### Sleep image
+
+The **Sleep** tab shows the picture of the sleep screen, its format and size, and can delete
+it. **Upload** takes any picture the browser can show: a JPEG, PNG (not interlaced) or BMP file
+of at most 512 KiB and 1056 × 1600 pixels is sent as it is; anything else, such as a phone
+photo, is scaled in the browser to fit 1056 × 1600 and sent as a JPEG. The picture goes to
+`/.config/paperust/sleep/image` and replaces the one before only when the upload is complete.
+The reader takes only a file that starts as a JPEG, PNG or BMP, of at most 4 MiB.
+
+Choose **Settings > Sleep screen > Custom image** on the reader. At its next sleep it converts
+the picture for its screen (black and white, fitted to the screen of the board, centred on
+white) into `/.config/paperust/sleep/frame.bmp`, and later sleeps show that frame at once. A new
+picture or its removal deletes the frame. A picture the reader cannot convert (larger than
+2048 × 3072 pixels, a progressive JPEG over 512 KiB, damaged) leaves the sleep screen of
+**Cover**: the cover of the last book, or `Sleeping`.
 
 `GET /api/status` answers with the device status. Scripts send the code in an
 `X-Paperust-Code` header, for example `curl -H "X-Paperust-Code: <code>" http://<ip>/api/status`.
