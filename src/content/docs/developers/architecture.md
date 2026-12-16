@@ -122,10 +122,11 @@ each pass of it:
 5. the auto-sleep, then a rest of one button sample when there was no input and no layout to do
    in idle time.
 
-Before every frame but the sleep screen the front light gets the shell's level. A page with
-smoothed text goes to a panel with grayscale waveforms as `FrameRef::Gray4`, to any other as a
-black-and-white frame. After the sleep screen the board sleeps: the light fades out, the panel
-and the card go down, and with the clock asleep on battery a timer wakes it at the next minute,
+Before every frame but the sleep screen the front light gets the shell's level; once the shell
+falls asleep that level is off, so the light goes off (or starts its fade) before the sleep
+screen is drawn. A page with smoothed text goes to a panel with grayscale waveforms as
+`FrameRef::Gray4`, to any other as a black-and-white frame. After the sleep screen the board
+sleeps: the light is made sure to be off, the panel and the card go down, and with the clock asleep on battery a timer wakes it at the next minute,
 only when the sleep screen was shown. What only a board knows stays behind `Host` methods: the
 panel's bus, the sleep sequence, the C3 radio driver started on demand and dropped when unused,
 the OTA write, and the update at start from `force_update.bin`. The simulator, driven by a

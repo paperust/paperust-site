@@ -39,8 +39,8 @@ during a fade. Other changes are immediate.
 
 ## Sleep
 
-When the device goes to sleep, the sleep screen is drawn first, then the light fades out (with
-smooth light) or goes off, and only then the device sleeps. The light is also off on the clock
+When the device goes to sleep, the light goes off (with smooth light it fades out while the sleep
+screen is drawn), and then the device sleeps. The light is also off on the clock
 shown while charging.
 
 ## How it works
