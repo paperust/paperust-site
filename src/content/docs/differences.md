@@ -30,8 +30,9 @@ here; see [Related projects](/related/).
   `/.papyrix/`, so both firmwares can use one card. Data of older Paperust builds in
   `/.paperust/` is moved there at startup.
 - **Own formats.** Settings, recent books, statistics, bookmarks and positions are versioned
-  text files, written to a temporary file and renamed into place. Byte compatibility with PapyriX
-  files is not a goal; [`paperust-migrate`](/guides/migrating/) converts the data.
+  text files, written to a temporary file and renamed into place. Paperust keeps no compatibility
+  with PapyriX data: on the first start it [imports the PapyriX settings](/guides/migrating/)
+  once, and nothing else.
 - **Recent books.** Up to 20 entries in `recent.txt`; PapyriX keeps 10 with the author in
   `recent.bin`. As in PapyriX, books deleted over the web server leave the list; Paperust also
   forgets the last opened book if it was deleted.
@@ -40,7 +41,7 @@ here; see [Related projects](/related/).
   chapter and the first words of the page, so it is found again after the layout changes.
 - **Wi-Fi passwords.** `wifi.txt` with base64-encoded names and passwords. Base64 only hides
   them from a casual look, like the XOR of PapyriX; it is not encryption. PapyriX networks are
-  taken over at the first start.
+  not taken over.
 - **Books folder.** The library starts at `/books` (a setting); without that folder it is the
   whole card. Calibre writes books there, not to `/Calibre`.
 - **Fonts from the card.** Families live in `/.config/paperust/fonts/<name>/`. A font file is

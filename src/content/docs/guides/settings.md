@@ -19,7 +19,8 @@ menu (**Settings**). Its title is `Reading settings`. Settings are shared by all
 
 The values below are those shown with the English interface. Settings are stored in
 `/.config/paperust/settings.txt` as `key=value` lines, values under their English names; unknown
-keys and values are ignored and keep the default.
+keys and values are ignored and keep the default. On the first start, the settings of PapyriX
+that have an equivalent are imported once: see [Switching from PapyriX](/guides/migrating/).
 
 ## Reading
 

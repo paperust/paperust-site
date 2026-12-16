@@ -12,7 +12,8 @@ Auto-sleep works in the simulator and passes its tests, but is not yet checked o
 ## Setting
 
 **Settings → Auto sleep**: `5 min`, `10 min`, `15 min`, `30 min` or `Never`. The default is
-10 minutes, as in PapyriX. The value is migrated from PapyriX.
+10 minutes, as in PapyriX. The value is [imported from PapyriX](/guides/migrating/) on the first
+start.
 
 ## What counts as activity
 

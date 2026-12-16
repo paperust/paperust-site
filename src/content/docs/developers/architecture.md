@@ -35,7 +35,7 @@ could use have repositories of their own, so that each builds, tests and fuzzes 
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the PapyriX data migration tool, the oracle, heap and web tools, and the design notes |
+| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the oracle, heap and web tools, and the design notes |
 | [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
 | [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, plain text with its encodings, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
@@ -72,7 +72,6 @@ crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
 firmware/paperust-fw           ESP-IDF firmware (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator
-bins/paperust-migrate          PapyriX data migration
 tools/heap                     heap measurements under valgrind
 tools/otadata.py               builds and decodes the OTA boot-slot selector
 tools/web                      HTTP limit and load checks of the web server on a reader

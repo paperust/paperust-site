@@ -83,7 +83,7 @@ other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_IMAGE_DIR`):
 
 ```text
 <root>/.cargo/config.toml   installed by `just siblings` from tools/siblings/config.toml
-<root>/paperust/            the product crates, the firmware, the simulator and the migration tool
+<root>/paperust/            the product crates, the firmware and the simulator
 <root>/paperust-epd/        <root>/paperust-image/      <root>/paperust-net/
 <root>/paperust-text/       <root>/paperust-fonts/      <root>/paperust-hyphen/
 <root>/paperust-layout/     <root>/paperust-formats/

@@ -128,15 +128,14 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
       tag), boot confirmation and rollback (not yet verified on a device)
 - [x] Own data folder `/.config/paperust/`, so one SD card serves Paperust and PapyriX (not yet
       verified on a device)
-- [x] `paperust-migrate`: settings, recent books, statistics and position, Wi-Fi networks and the
-      2048 game from PapyriX data
+- [x] One-time import of the PapyriX settings on the first start (not yet verified on a device)
 - [ ] Release packaging with a manifest, and a beta on the device
 
 ## Development
 
 - [x] PC simulator: headless with a script, or in a window with mouse touch
 - [x] Output compared with PapyriX code: pages, panel bus traces, images, UI scenes, hyphenation,
-      text helpers, migration files
+      text helpers, PapyriX settings files
 - [x] Fuzzing of every parser; heap measurements under valgrind
 - [ ] Split the libraries into one repository each (see
       [Architecture](/developers/architecture/#repositories)) and publish them
@@ -147,5 +146,5 @@ These are deliberate choices, explained in [Compared with other firmwares](/diff
 
 - the X4 v2 Classic, the Seeed reTerminal Sticky and the Murphy M4 boards;
 - Knuth–Plass line breaking;
-- byte-compatible PapyriX data files (`paperust-migrate` converts them instead);
+- compatibility with PapyriX data beyond a one-time import of its settings;
 - scheduled NTP sync in the background.

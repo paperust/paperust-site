@@ -123,9 +123,9 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
   to the card, or from `/force_update.bin` at startup. The image is checked before anything is
   written, and a new image must confirm itself or the device returns to the previous one. See
   [Installing](/guides/installing/).
-- **Migration** of PapyriX data with `paperust-migrate`: settings, recent books, reading
-  statistics and position, Wi-Fi networks and the 2048 game. See
-  [Migrating from PapyriX](/guides/migrating/).
+- **Settings import** from PapyriX, once, on the first start: font size, line spacing,
+  alignment, hyphenation, text smoothing, orientation, auto-sleep, the front light timer and
+  smoothing, and the sleep screen. See [Switching from PapyriX](/guides/migrating/).
 - **Coexistence**: Paperust keeps the PapyriX partition table and board tag, so it installs
   into the spare slot and each firmware's updater accepts the other's images.
 - **PC simulator** that runs the same application as the firmware, headless with a script or in

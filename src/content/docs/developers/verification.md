@@ -23,7 +23,7 @@ repository keeps the snapshots its tests read:
 | `paperust-text` | NFC and shaping (`testdata/golden/text`) |
 | `paperust-epd` | panel bus traces (`testdata/golden/epd`) |
 | `paperust-image` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
-| `paperust` | migration data files (`paperust-app`, `testdata/golden/migrate`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), BQ27220 capacity writes (`paperust-platform`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
+| `paperust` | PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), BQ27220 capacity writes (`paperust-platform`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
 
 Tests that need the data of another repository (the books and page snapshots of
 `paperust-formats`, the images of `paperust-image`) read it from the sibling checkout, through the
@@ -42,7 +42,7 @@ What the snapshots hold, and where the first ones came from:
 | UI             | the C++ UI elements and views                                                  | scenes pixel by pixel (the five keyboard scenes are generated but not yet compared) |
 | Hyphenation    | the C++ library                                                                | 7416 cases: 309 words in 12 language settings, with and without fallback breaks     |
 | NFC, shaping   | the C++ helpers                                                                | 335 NFC cases; 65 Arabic and 65 Thai lines, including broken bytes                  |
-| Migration      | the C++ serialization code                                                     | files of a `/.papyrix` folder read back                                             |
+| Settings import | the C++ serialization code                                                    | PapyriX `settings.bin` files of versions 7 and 19 read back                         |
 | Network cores  | the C++ unit tests                                                             | all cases of the IPP and LocalSend tests; Calibre exchanges derived from the C code |
 
 Where Paperust changes behaviour on purpose, the snapshots are regenerated from Rust with

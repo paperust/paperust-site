@@ -50,4 +50,5 @@ The levels follow PapyriX: the duty cycle grows quadratically with brightness (1
 at 10 kHz with 10 bits on GPIO8 (cool) and GPIO9 (warm).
 
 PapyriX keeps brightness and warmth in NVS; Paperust keeps them in `settings.txt`. They are not
-migrated from PapyriX. The light timer and smooth light are.
+imported from PapyriX. The light timer and smooth light are, once, on the
+[first start](/guides/migrating/).
