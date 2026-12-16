@@ -28,14 +28,14 @@ description: The repositories of Paperust, and how the same application runs on 
 ## Repositories
 
 Paperust lives under [github.com/paperust](https://github.com/paperust). The crates that are of use
-only inside Paperust (the application, the UI, the renderer, the platform contracts, the built-in
-fonts and the web file manager) are in
+only inside Paperust (the application, the UI, the renderer, the hardware traits, the board and
+platform logic, the built-in fonts and the web file manager) are in
 the `paperust` repository, under `crates/`. The general-purpose libraries that any Rust program
 could use have repositories of their own, so that each builds, tests and fuzzes on its own:
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the oracle, heap and web tools, and the design notes |
+| [paperust](https://github.com/paperust/paperust) | The product: the application, UI, renderer, hardware traits, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the oracle, heap and web tools, and the design notes |
 | [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
 | [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, plain text with its encodings, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
@@ -53,10 +53,11 @@ Every library is one crate at the root of its repository, with its own tests and
 carry test data, committed snapshots, generators and fuzz targets
 (see [Verification](/developers/verification/)). The libraries depend on each other by git:
 `text` is used by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`;
-`platform`, `fonts`, `image` and `text` by `gfx`; `gfx`, `platform`, `fonts` and `image` by `ui`;
-`ui`, `gfx`, `formats`, `layout`, `fonts`, `image` and `platform` by `app`; `net` uses `formats`
-and `text` (and `image` in its tests). `epd`, `image`, `text` and `platform` depend on no other
-repository. The firmware uses `app`, `epd`, `fonts`, `gfx`, `net` and `platform`.
+`epd` by `hal`, `hal` by `platform`; `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`,
+`platform`, `fonts` and `image` by `ui`; `ui`, `gfx`, `formats`, `layout`, `fonts`, `image`, `hal`
+and `platform` by `app`; `net` uses `formats` and `text` (and `image` in its tests). `epd`,
+`image` and `text` depend on no other repository. The firmware uses `app`, `epd`, `fonts`, `gfx`,
+`hal`, `net` and `platform`; the simulator uses `hal` for the refresh mode of `epd`.
 
 The libraries are regular Cargo dependencies; see
 [Building](/developers/building/#library-repositories) for working on several of them together.
@@ -67,7 +68,8 @@ The libraries are regular Cargo dependencies; see
 crates/paperust-app            the application: screens, reader, library, settings, apps, network screens
 crates/paperust-ui             UI elements, themes, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
-crates/paperust-platform       boards, display, input, touch, battery, RTC, front light, firmware image check
+crates/paperust-hal            hardware traits: Clock, UpdateSlot, and RefreshMode of paperust-epd
+crates/paperust-platform       boards, input, touch, battery, RTC, front light, firmware image check
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
 firmware/paperust-fw           ESP-IDF firmware (separate Cargo workspace, built in Docker)
@@ -111,7 +113,12 @@ nothing. The shell never touches the hardware directly.
    are unchanged; the background layout continues while there is no input.
 4. **Renderer** (`paperust-gfx`): a 1-bit frame buffer in four orientations, text, images and
    gray planes for smoothed text.
-5. **Panel driver** (`paperust-epd`).
+5. **Panel driver** (`paperust-epd`). The probe identifies the controller and `AnyPanel` holds its
+   driver. `Panel::show` takes a frame (`FrameRef::Mono`, or `FrameRef::Gray4` for smoothed
+   text, whose gray planes the application draws into the one frame buffer when the panel asks for
+   each) and a `RefreshMode`, and returns a `PanelError` when the panel did not answer. The refresh
+   mode is the one type of the application, the simulator and the drivers (`paperust-hal`
+   re-exports it).
 
 The cache folder of a book is named by a stable FNV-1a 64-bit hash of its path, computed by the
 firmware itself.
