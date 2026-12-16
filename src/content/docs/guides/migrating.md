@@ -20,7 +20,8 @@ Erase the imported PapyriX files from the card?** `No` is selected; Up and Down 
 Right) move between `Yes` and `No`, Power or Confirm answers, and a tap on a button answers too.
 
 - **Yes** erases the files that were imported, `/.papyrix/settings.bin` and
-  `/.papyrix/wifi.bin` (or its backup `wifi.bin.bak`, if that was the one read), and nothing
+  the Wi-Fi file that was read, `/.papyrix/wifi.bin` with its backup `wifi.bin.bak` when there
+  is one (it holds the same passwords), or only the backup when `wifi.bin` did not read; nothing
   else: the other PapyriX files and the `/.papyrix/` folder stay.
 - **No**, or Back, leaves `/.papyrix/` as it is.
 
