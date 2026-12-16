@@ -22,8 +22,9 @@ repository keeps the snapshots its tests read:
 | `paperust-hyphen` | hyphenation tries (`assets/`) and break points (`testdata/golden/hyphen`) |
 | `paperust-text` | NFC and shaping (`testdata/golden/text`) |
 | `paperust-epd` | panel bus traces (`testdata/golden/epd`) |
+| `paperust-drivers` | BQ27220 capacity writes (the `ORACLE_*` constants of the `bq27220` tests) |
 | `paperust-image` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
-| `paperust` | PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), BQ27220 capacity writes (`paperust-platform`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
+| `paperust` | PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
 
 Tests that need the data of another repository (the books and page snapshots of
 `paperust-formats`, the images of `paperust-image`) read it from the sibling checkout, through the

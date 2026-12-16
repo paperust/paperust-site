@@ -86,7 +86,7 @@ other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_IMAGE_DIR`):
 <root>/paperust/            the product crates, the firmware and the simulator
 <root>/paperust-epd/        <root>/paperust-image/      <root>/paperust-net/
 <root>/paperust-text/       <root>/paperust-fonts/      <root>/paperust-hyphen/
-<root>/paperust-layout/     <root>/paperust-formats/
+<root>/paperust-layout/     <root>/paperust-formats/    <root>/paperust-drivers/
 ```
 
 ```sh

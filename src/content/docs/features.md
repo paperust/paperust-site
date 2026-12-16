@@ -98,7 +98,7 @@ All network features are not yet checked on a device.
 
 ## Power and clock
 
-Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app), [paperust-platform](https://github.com/paperust/paperust/tree/main/crates/paperust-platform), [paperust-ui](https://github.com/paperust/paperust/tree/main/crates/paperust-ui), [paperust](https://github.com/paperust/paperust).
+Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app), [paperust-platform](https://github.com/paperust/paperust/tree/main/crates/paperust-platform), [paperust-drivers](https://github.com/paperust/paperust-drivers), [paperust-ui](https://github.com/paperust/paperust/tree/main/crates/paperust-ui), [paperust](https://github.com/paperust/paperust).
 
 - **Sleep screen**: the cover of the current book, or a text screen.
 - **Clock while on external power**: holding Power while charging shows the clock instead of
