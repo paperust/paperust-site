@@ -44,7 +44,11 @@ would start without its settings and networks.
 | Auto sleep          | Auto sleep       |                                                        |
 | Front light timer   | Light timer      |                                                        |
 | Smooth front light  | Smooth light     |                                                        |
-| Sleep screen        | Sleep screen     | every sleep screen other than the cover becomes `Text` |
+| Sleep screen        | Sleep screen     | custom becomes `Custom image`, others `Text`           |
+
+The BMP files of the PapyriX `/sleep` folder are not used: with `Custom image` the reader shows
+the cover until a picture is uploaded on the web file manager's
+[Sleep tab](/guides/wifi-file-transfer/#sleep-image).
 
 A value out of range is read as the PapyriX default and mapped like any other value (font size
 `Medium`, sleep screen `Text`, and so on). Every other setting starts at its Paperust default. The startup behaviour of PapyriX is not imported: Paperust has no such setting and always

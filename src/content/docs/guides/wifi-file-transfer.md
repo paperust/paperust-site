@@ -108,18 +108,22 @@ chosen again.
 ### Sleep image
 
 The **Sleep** tab shows the picture of the sleep screen, its format and size, and can delete
-it. **Upload** takes any picture the browser can show: a JPEG, PNG (not interlaced) or BMP file
-of at most 512 KiB and 1056 × 1600 pixels is sent as it is; anything else, such as a phone
-photo, is scaled in the browser to fit 1056 × 1600 and sent as a JPEG. The picture goes to
+it. **Upload** takes any picture the browser can show: a PNG (not interlaced) or BMP file of at
+most 512 KiB and 1056 × 1600 pixels is sent as it is; anything else, every JPEG and phone
+photo included, is drawn as the browser shows it (turned upright), scaled to fit 1056 × 1600
+and sent as a JPEG. The picture goes to
 `/.config/paperust/sleep/image` and replaces the one before only when the upload is complete.
 The reader takes only a file that starts as a JPEG, PNG or BMP, of at most 4 MiB.
 
-Choose **Settings > Sleep screen > Custom image** on the reader. At its next sleep it converts
-the picture for its screen (black and white, fitted to the screen of the board, centred on
-white) into `/.config/paperust/sleep/frame.bmp`, and later sleeps show that frame at once. A new
-picture or its removal deletes the frame. A picture the reader cannot convert (larger than
-2048 × 3072 pixels, a progressive JPEG over 512 KiB, damaged) leaves the sleep screen of
-**Cover**: the cover of the last book, or `Sleeping`.
+Choose **Settings > Sleep screen > Custom image** on the reader. At a later sleep with Wi-Fi off
+(not the one that ends the transfer) it converts the picture for its screen (black and white,
+fitted to the screen of the board, centred on white) into `/.config/paperust/sleep/frame.bmp`,
+and later sleeps show that frame at once; until then the sleep screen is the one of **Cover**.
+`sleep/frame.src` records the picture's size and time and the screen it was made for, so a
+card moved to another board gets a new frame. A new picture or its removal deletes both. A
+picture the reader cannot convert (larger than 2048 × 3072 pixels, a progressive JPEG over
+512 KiB, damaged) is not tried again and leaves the sleep screen of **Cover**: the cover of the
+last book, or `Sleeping`.
 
 `GET /api/status` answers with the device status. Scripts send the code in an
 `X-Paperust-Code` header, for example `curl -H "X-Paperust-Code: <code>" http://<ip>/api/status`.

@@ -183,7 +183,7 @@ firmware itself.
 | Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
-| Custom sleep image and its converted frame     | `sleep/image`, `sleep/frame.bmp`                                                                                   |
+| Custom sleep image, its frame and its record   | `sleep/image`, `sleep/frame.bmp`, `sleep/frame.src`                                                                |
 | App saves                                      | `apps/2048.txt`                                                                                                    |
 | PapyriX files imported, question not answered  | `papyrix-import.txt`                                                                                               |
 | Received files and printouts                   | `/received`, `/printouts`                                                                                          |

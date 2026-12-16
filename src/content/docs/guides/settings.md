@@ -60,9 +60,11 @@ left and right margins; the top and bottom ones stay.
   `Hold Power to wake`.
 - **Sleep screen: Custom image** shows the picture uploaded on the web file manager's
   [Sleep tab](/guides/wifi-file-transfer/#sleep-image), fitted to the screen in black and white.
-  The reader converts it for its screen at the first sleep after it came, which takes a few
-  seconds longer; later sleeps show it at once. Without a picture, or with one the reader cannot
-  read, the sleep screen is the one of **Cover**.
+  The reader converts it for its screen at a sleep, which takes a few seconds longer; later
+  sleeps show it at once. It does not convert at the sleep that ends a file transfer (the Wi-Fi
+  memory is not back yet), nor on the X3 and X4 when too little memory is free: that sleep
+  shows **Cover**, and a later one converts. Without a picture, or with one the reader cannot
+  read (it does not try that picture again), the sleep screen is the one of **Cover**.
 - **Theme: Dark** shows every screen white on black: lists, menus and book pages, pictures in
   books too. The change shows at once, with a full refresh. Smoothed text is shown without its
   gray edges in the dark theme, and the sleep screen and the clock asleep keep their colours.
