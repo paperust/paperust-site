@@ -73,7 +73,7 @@ crates/paperust-app            the application: screens, reader, library, settin
 crates/paperust-runtime        the loop of the reader over the Host trait, for both chips and the simulator
 crates/paperust-ui             UI elements, themes, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
-crates/paperust-hal            hardware traits: Clock, and RefreshMode of paperust-epd
+crates/paperust-hal            hardware traits: Clock, Storage (the card), and RefreshMode of paperust-epd
 crates/paperust-platform       boards, input, touch, battery, clock time, front light, firmware image check
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
@@ -93,7 +93,8 @@ apps and the network screens. Each `Step` (an input event with the current time,
 the auto-sleep, news from the radio, long work going on) goes in through `Shell::step`, and the
 `Effect`s it returns come out in order: a request to the radio, the frame to show (a refresh of a
 given kind, full, half, fast or gray, or sleep) and a firmware update. The shell never touches
-the hardware directly.
+the hardware directly; it reaches the card through the `Storage` trait of `paperust-hal` it is
+given: `std::fs` on the device and in the simulator, a card in memory in the tests.
 
 - **Input.** Buttons are polled by a thread every 10 ms and queued, so presses are not lost while
   the main loop draws or lays out pages. `ButtonTracker` turns them into press, long press,
@@ -190,4 +191,8 @@ firmware itself.
 
 Files are written to a temporary file and renamed into place. FAT cannot rename over an existing
 file, so replacements keep the old copy as `.bak` until the new one is in place, and leftovers of
-interrupted transfers are swept at start.
+interrupted transfers are swept at start. The reader's own files go through
+`Storage::write_durable`: the temporary file is flushed with fsync before the old file moves to
+`.bak`, and a read falls back to the backup when the file is missing. Its tests write every one
+of these files on a card in memory that fails or loses its power at each operation in turn, and
+check that the old or the new content reads back.
