@@ -126,7 +126,8 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
 - **Settings import** from PapyriX, once, on the first start: font size, line spacing,
   alignment, hyphenation, text smoothing, orientation, auto-sleep, the front light timer and
   smoothing, and the sleep screen. See [Switching from PapyriX](/guides/migrating/).
-- **Coexistence**: Paperust keeps the PapyriX partition table and board tag, so it installs
-  into the spare slot and each firmware's updater accepts the other's images.
+- **Coexistence**: Paperust keeps the PapyriX partition table and writes its board tag, so it
+  installs into the spare slot and each firmware's updater accepts the other's images; Paperust's
+  own updater checks the board in its own image descriptor.
 - **PC simulator** that runs the same application as the firmware, headless with a script or in
   a window. See [Simulator](/developers/simulator/).

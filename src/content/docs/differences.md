@@ -3,7 +3,7 @@ title: Compared with other firmwares
 description: Where Paperust behaves differently from PapyriX, the firmware whose SD card, partition layout and data it shares.
 ---
 
-Paperust shares the SD card, the partition layout and the board tag with
+Paperust shares the SD card and the partition layout with
 [PapyriX](https://github.com/bigbag/papyrix-reader), and its page layout is checked against snapshots
 first made from PapyriX code, so this page compares it with PapyriX (version 1.38.2) in detail.
 Paperust keeps no compatibility with PapyriX: where its behaviour was a quirk, it is fixed. The differences
@@ -192,5 +192,8 @@ here; see [Related projects](/related/).
   PapyriX does not confirm.
 - **Slot switch** uses ESP-IDF's `esp_ota_set_boot_partition`, not the PapyriX `otadata` writer.
 - **No cancel** during the write.
-- **Board tag.** The image keeps the PapyriX tag `PAPYRIX-BOARD-V1:<board>;`. It names the board,
-  not the firmware, so each updater accepts the other's images.
+- **Board tag.** The image keeps the PapyriX tag `PAPYRIX-BOARD-V1:<board>;` only so that the
+  PapyriX updater installs Paperust. Paperust's updater checks its own descriptor in
+  `esp_app_desc_t` (`project_name` `paperust-<board>` and the version), and accepts PapyriX
+  images by their tag. PapyriX passes an image without a tag; Paperust refuses an image that
+  names no board.

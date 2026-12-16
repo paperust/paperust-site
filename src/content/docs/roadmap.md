@@ -125,7 +125,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 
 - [x] Update from the settings (`/firmware.bin`, also uploaded over the web UI) and from
       `/force_update.bin` at start: image check (size, chip, segments, checksum, SHA-256, board
-      tag), boot confirmation and rollback (not yet verified on a device)
+      by Paperust's descriptor or the PapyriX tag), boot confirmation and rollback (not yet
+      verified on a device)
 - [x] Own data folder `/.config/paperust/`, so one SD card serves Paperust and PapyriX (not yet
       verified on a device)
 - [x] One-time import of the PapyriX settings on the first start (not yet verified on a device)
