@@ -90,8 +90,13 @@ docs/                          plan, task list, navigation, firmware update note
 
 ## The application
 
-`paperust-app::Shell` is a state machine of screens: home, library, book, book menu, settings, the
-apps and the network screens. Each `Step` (an input event with the current time, the clock tick,
+`paperust-app::Shell` keeps the screens on a stack: home, library, book, book menu, settings, the
+apps and the network screens. Each screen is a module of its own and implements one trait,
+`Screen`: it gets an event (a button, Back, a tap, a swipe, news from the radio) with the context
+the screens share, draws itself and returns a transition (stay, redraw, open a screen over it, go
+back, open a book, show an error, start long work, sleep), which the shell carries out. The open
+book lives in that context, outside the stack, so the menus over it never move it and it is laid
+out once; opening books, long work, sleep and the clock stay in the shell. Each `Step` (an input event with the current time, the clock tick,
 the auto-sleep, news from the radio, long work going on) goes in through `Shell::step`, and the
 `Effect`s it returns come out in order: a request to the radio, the frame to show (a refresh of a
 given kind, full, half, fast or gray, or sleep) and a firmware update. The shell never touches

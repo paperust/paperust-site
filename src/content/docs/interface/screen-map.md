@@ -4,9 +4,10 @@ description: Every screen of Paperust, every control on it and every transition 
 ---
 
 This page maps every screen of the firmware and what each button and gesture does on it, as
-implemented on 2026-12-15. The source of truth is the state machine in
-`crates/paperust-app/src/shell.rs` of `paperust` (`enum State`, `Shell::handle`, `Shell::tap`, `Shell::back`,
-`Shell::swipe`), the network screens in `transfer.rs` and the settings rows in `settings.rs`.
+implemented on 2026-12-15. The source of truth is `crates/paperust-app/src/screens/` of
+`paperust` (a module per screen: `Screen::event` and the transition it returns) with the stack of
+screens in `shell/mod.rs` (`Shell::handle`, `Shell::apply`), the network screens in `transfer.rs`
+and the settings rows in `settings.rs`.
 
 ## Devices and controls
 
