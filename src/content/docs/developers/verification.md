@@ -100,6 +100,17 @@ largest size the reader converts) and the network sessions under valgrind massif
 Linux container, and writes the peak heap table to `out/heap/heap.txt`. This stands in for a
 memory-limited allocator and feeds the decision on the feature set of the C3 boards.
 
+## Remote tests
+
+The remote image (`paperust-remote`, `docs/REMOTE.md` in the firmware repository) drives the
+reader over HTTP: input in the language of the simulator's `--script`, a wait until the reader is
+idle, and the frame shown as PNG, PGM or the panel's own bytes. Its routes and the board wrapper
+are tested on the host over real sockets on `127.0.0.1`; `bins/paperust-sim/tests/remote.rs`
+runs the simulator with `--remote` and compares the frames it serves with the frames of the
+headless `--script` for the same steps. `nix develop -c just remote-smoke` runs the example
+client of `tools/remote` against the simulator. The same client is meant for tests on hardware
+once the firmware images of the remote image exist (a later change).
+
 ## On the device
 
 What is verified on a device and what is not yet is on the [Roadmap](/roadmap/). Device checks

@@ -36,7 +36,7 @@ could use have repositories of their own, so that each builds, tests and fuzzes 
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | The product: the application, runtime loop, UI, renderer, hardware traits, platform, built-in font and web file manager crates, the ESP-IDF firmware, the PC simulator, the heap, OTA boot-slot and web server tools, and the design notes |
+| [paperust](https://github.com/paperust/paperust) | The product: the application, runtime loop, UI, renderer, hardware traits, platform, built-in font, web file manager and remote crates, the ESP-IDF firmware, the PC simulator, the heap, OTA boot-slot, web server and remote API tools, and the design notes |
 | [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
 | [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, plain text with its encodings, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
@@ -77,11 +77,13 @@ crates/paperust-hal            hardware traits: Clock, Storage (the card), and R
 crates/paperust-platform       boards, input, touch, battery, clock time, front light, firmware image check
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
+crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator: a simulated board under the runtime
 tools/heap                     heap measurements under valgrind
 tools/otadata.py               builds and decodes the OTA boot-slot selector
 tools/web                      HTTP limit and load checks of the web server on a reader
+tools/remote                   a Python client of the remote API and an example test
 tools/siblings                 the shared Cargo [patch] and [env] configuration for side-by-side checkouts
 docs/                          plan, task list, navigation, firmware update notes, interface design
 ```
@@ -138,6 +140,16 @@ panel's bus, the sleep sequence, the C3 radio driver started on demand and dropp
 the OTA write, and the update at start from `force_update.bin`. The simulator, driven by a
 script, calls the parts of a pass itself, and its radio answers at once; the runtime's tests run
 the loop on a scripted host.
+
+`Host` has a supertrait `Screen` for the panel and the front light (`grayscale`, `show`,
+`light`): the progress of a firmware update draws on it, and a wrapper can stand in front of the
+board's panel. That is how the remote image works (`paperust-remote`, `docs/REMOTE.md` in the
+firmware repository): `Remote<H: Host>` is a `Host` around the board's one that copies every
+frame for clients, gives the shell input from the network after the board's own, keeps the
+device awake (`Host::keeps_awake`) and the network link up, and serves its HTTP API from the
+loop's own thread. Its display mode runs no shell at all: `Display<H: Host>`, a small loop that
+shows the frames a client sends. The simulator runs both (`--remote`); the firmware images of
+the remote image come with a later change.
 
 ## The reading pipeline
 

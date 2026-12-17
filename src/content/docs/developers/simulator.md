@@ -4,8 +4,9 @@ description: paperust-sim runs the firmware's application on a PC, headless with
 ---
 
 `paperust-sim` runs the same application as the firmware (`paperust-app::Shell`), under the same
-loop (`paperust-runtime`), against a directory that stands in for the SD card. It has two modes: headless, which applies a script of
-steps and writes every shown frame as a PGM image, and a window with keys and the mouse.
+loop (`paperust-runtime`), against a directory that stands in for the SD card. It has three modes: headless, which applies a script of
+steps and writes every shown frame as a PGM image, a window with keys and the mouse, and the
+remote image, driven over HTTP.
 
 ## Run it
 
@@ -28,6 +29,9 @@ adds the `window` feature and `--window`.
 | `--web PORT`            | after the script, serve the card over HTTP on `127.0.0.1:PORT` until stopped                 |
 | `--web-code CODE`       | the access code of `--web` instead of a random one (for scripts)                             |
 | `--window`              | interactive window (needs the `window` feature)                                              |
+| `--remote PORT`         | instead of a script: the remote image on `127.0.0.1:PORT` (0: any free port), see below      |
+| `--remote-mode MODE`    | `remote` (the reader) or `display`, instead of the mode in `remote.txt`                      |
+| `--remote-code CODE`    | the access code of `--remote` instead of the one in `remote.txt`                             |
 
 ## Script steps
 
@@ -79,3 +83,25 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
 - `--ntp SERVER` makes a real SNTP request with the device's own client; its time becomes the
   simulator's clock.
 - A firmware update only checks the image against the simulator board's tag; nothing is written.
+
+## The remote image
+
+```sh
+nix develop -c just sim-remote 8080 x4pro   # the page and the API on http://127.0.0.1:8080/
+nix develop -c just remote-smoke            # the example test of tools/remote against it
+```
+
+`--remote PORT` runs the remote image of the firmware (`paperust-remote`; its design and API are
+in `docs/REMOTE.md` of the firmware repository) on real time until stopped. It prints the address
+and the access code, which `remote.txt` in the card's data folder keeps (random at the first
+start). In remote mode the reader runs as usual: every frame is kept for clients and the input of
+`POST /api/input` takes the language of `--script` (input steps only). In display mode there is no
+reader: a status screen, then the frames clients send to `POST /api/display`. The page at `/`
+mirrors the screen, sends buttons, taps and swipes, and in display mode converts a picture and
+sends it. A restart (`/api/restart`, `/api/wake` after sleep, a mode switch) builds the image anew
+and keeps the address.
+
+The link is the network `Home` of the simulated radio on `127.0.0.1` (a hotspot with
+`hotspot=always` in `remote.txt`); only `127.0.0.1:PORT` and `localhost:PORT` are accepted as
+host names. `tools/remote/paperust_remote.py` is a Python client of the API; its
+`example_test.py` runs against the simulator or a device by address.
