@@ -71,7 +71,7 @@ The libraries are regular Cargo dependencies; see
 ```text
 crates/paperust-app            the application: screens, reader, library, settings, apps, network screens
 crates/paperust-runtime        the loop of the reader over the Host trait, for both chips and the simulator
-crates/paperust-ui             UI elements, themes, the keyboard, the home and clock views, QR codes
+crates/paperust-ui             UI elements and widgets (the list, the dialog, the status line), the theme, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
 crates/paperust-hal            hardware traits: Clock, Storage (the card), and RefreshMode of paperust-epd
 crates/paperust-platform       boards and their memory profile, input, touch, battery, clock time, front light, firmware image check
@@ -107,8 +107,13 @@ given: `std::fs` on the device and in the simulator, a card in memory in the tes
   the main loop draws or lays out pages. `ButtonTracker` turns them into press, long press,
   repeat and release; GT911 touch frames become taps and swipes. The same code runs in the
   simulator.
-- **UI.** Immediate mode: free functions draw plain view structures, and hit tests
-  use the same geometry as drawing.
+- **UI.** Free functions draw plain view structures, and widgets keep the little state they
+  need: the list keeps its selection, its scroll and one row buffer, and asks a `RowSource` for
+  the rows on the screen only, so a key press in a long list makes no text for the rows out of
+  sight; the dialog gives the answer under a tap; the status line of a book keeps its text. Hit
+  tests use the same geometry as drawing. The theme (`ink`, `paper` and the metrics) is in the
+  context of the screens; the app always draws black on white, and the platform inverts the
+  frame for the dark theme.
 - **Long work** (opening a book, applying settings, laying out a book to its end) runs in steps
   through `Step::Settle`, which returns a progress frame now and then, until it returns nothing.
 - **Network.** The shell asks for the radio through `NetRequest` (connect, scan, start a hotspot,
