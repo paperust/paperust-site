@@ -131,15 +131,15 @@ I (12345) paperust_fw_c3: heap connected: free 123456 B, lowest 100000 B, larges
 `free` is the free heap now, `lowest` the lowest it has been since the start (the peak use so
 far), `largest block` the largest block one allocation can get. The points are `at start`,
 `with the panel and the card`, `with the shell`, `with the first screen`, `alive …` every 30 s,
-`with a book open` and `with the book closed`, `before the radio`, `with the radio` (the
-driver up), `connected` (the station has its address), `with the hotspot`, `serving` (the web
-server listens) and `without the radio` (the driver dropped).
+`with a book open` and `with the book closed` (logged on the loop's pass after the book opens
+or closes, so with its first page drawn), `before the radio`, `with the radio` (the driver up),
+`connected` (the station has its address), `with the hotspot`, `serving` (the web server
+listens) and `without the radio` (the driver dropped).
 
-1. Install a C3 image with these lines (any release after 2026-12-17, or
-   `nix develop -c just fw xteink-c3` and `out/fw/paperust-xteink-c3.bin`) as `/firmware.bin`
-   through **Settings → Firmware update** ([Installing](/guides/installing/)). Put a novel
-   (EPUB) and an EPUB with pictures on the card, and save a Wi-Fi network (**Settings → Wi-Fi
-   networks**).
+1. Build the C3 image with these lines (`nix develop -c just fw xteink-c3`) and install
+   `out/fw/paperust-xteink-c3.bin` as `/firmware.bin` through **Settings → Firmware update**
+   ([Installing](/guides/installing/)). Put a novel (EPUB) and an EPUB with pictures on the
+   card, and save a Wi-Fi network (**Settings → Wi-Fi networks**).
 2. Connect the reader by USB and keep the log in a file; starting the monitor restarts the
    reader, so each run below begins with a fresh `lowest`:
 

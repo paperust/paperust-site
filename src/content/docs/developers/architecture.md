@@ -179,9 +179,10 @@ firmware itself.
 - One code base for every board, with a memory profile given by the board
   (`paperust_platform::Board::profile`): `Lite` on the X3 and the X4 (ESP32-C3, about 380 KB of
   heap, no PSRAM), `Full` on the X4 Pro and the PC; the simulator runs `Lite` with `--board x3`
-  or `--board x4`. The features are the same; the profile's `Limits` hold what differs: the
-  free block the custom sleep image waits for on the C3 (112 KiB) and the requests the remote
-  API lets wait (2 on the C3, 4 on the X4 Pro). Later stages add the glyph cache, the layout
+  or `--board x4` (except its remote mode, which only the X4 Pro runs). The features are the
+  same; the profile's `Limits` hold what differs: the free block the custom sleep image waits
+  for on the C3 (112 KiB) and the requests the remote API lets wait (2 on the C3, 4 on the X4
+  Pro). Later stages add the glyph cache, the layout
   window, image budgets and page pre-rendering.
 - On the X4 Pro a custom global allocator sends blocks of 16 KB and more to PSRAM and smaller
   ones to internal RAM while 64 KB of it stay free for ESP-IDF drivers; each kind of memory gives
