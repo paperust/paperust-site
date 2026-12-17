@@ -173,7 +173,9 @@ which add the board, the network held from the start and an mDNS name.
    Pages stay valid while the book file (size and modification time) and the layout fingerprint
    are unchanged; the background layout continues while there is no input.
 4. **Renderer** (`paperust-gfx`): a 1-bit frame buffer in four orientations, text, images and
-   gray planes for smoothed text.
+   gray planes for smoothed text. Each frame is drawn on a canvas in its own orientation and
+   mode, which notes the rectangles of the panel it writes; the application keeps the
+   orientation of the frame on the panel and maps touch points with it.
 5. **Panel driver** (`paperust-epd`). The probe identifies the controller and `AnyPanel` holds its
    driver. `Panel::show` takes a frame (`FrameRef::Mono`, or `FrameRef::Gray4` for smoothed
    text, whose gray planes the application draws into the one frame buffer when the panel asks for
