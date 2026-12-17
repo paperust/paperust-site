@@ -18,8 +18,9 @@ menu (**Settings**). Its title is `Reading settings`. Settings are shared by all
 ![The settings screen with the default values](/screens/settings.png)
 
 The values below are those shown with the English interface. Settings are stored in
-`/.config/paperust/settings.txt` as `key=value` lines, values under their English names; unknown
-keys and values are ignored and keep the default. On the first start, the settings of PapyriX
+`/.config/paperust/settings.txt` as `key=value` lines, values under their English names, after a
+first line `v=1` with the version of the format; unknown keys and values are ignored and keep the
+default. On the first start, the settings of PapyriX
 that have an equivalent are imported once, with its Wi-Fi networks: see [Switching from PapyriX](/guides/migrating/).
 
 ## Reading
@@ -122,6 +123,7 @@ and the books folder apply without a new layout.
 The defaults, as Paperust writes them:
 
 ```ini
+v=1
 font_size=Small
 alignment=Justified
 line_spacing=Normal
