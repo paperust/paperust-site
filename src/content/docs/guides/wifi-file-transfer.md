@@ -66,12 +66,14 @@ returns to the network list. Power or Back during a scan or a connection cancels
 
 Once connected, the screen shows **Web Server**, the address `http://<ip>/` in large type, the
 network name, the **access code** and a QR code. In station mode the QR code holds the address
-with the code (`http://<ip>/?code=<code>`), so a scan opens the web UI without typing. On the
+with the code after `#` (`http://<ip>/#code=<code>`), which the browser never sends: the page
+signs in with it by itself, so a scan opens the web UI without typing. On the
 hotspot it holds `WIFI:T:WPA;S:Paperust;P:<password>;;`, so a phone joins the hotspot first;
 the network name and its password are then shown first as well.
 
 Open the address in a browser on the same network. The page asks for the access code shown on
-the reader (in any case) and keeps it in a cookie for the rest of the session. A new code is made
+the reader (in any case), posts it as a form to `/` and keeps it in a cookie for the rest of the
+session. A code in the address (`/?code=`) is ignored. A new code is made
 each time the web server screen is opened. The web UI is the one of PapyriX, titled Paperust. It
 can:
 
@@ -150,7 +152,9 @@ address the reader got on the network.
   The connection is plain HTTP, so others on the same network can still overhear a transfer: use
   a trusted network and stop the server after the transfer.
 - Requests must address the device by its IP (`Host`) and, when sent from a web page, come from
-  the device's own pages (`Origin`). This blocks other web pages and DNS rebinding.
+  the device's own pages (`Origin`). This blocks other web pages and DNS rebinding. Since the
+  sign-in is a form post, a page of another site cannot count wrong codes until the server
+  locks: its form carries its `Origin` and is refused first.
 - File names are checked: UTF-8 only, no hidden names, no forbidden characters, no empty path
   components.
 - One connection may take at most 30 s plus 1 s per 4 KiB transferred, so a slow client cannot

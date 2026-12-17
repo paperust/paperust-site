@@ -104,4 +104,5 @@ and keeps the address.
 The link is the network `Home` of the simulated radio on `127.0.0.1` (a hotspot with
 `hotspot=always` in `remote.txt`); only `127.0.0.1:PORT` and `localhost:PORT` are accepted as
 host names. `tools/remote/paperust_remote.py` is a Python client of the API; its
-`example_test.py` runs against the simulator or a device by address.
+`example_test.py` runs against the simulator or a device by address. On a device the same API
+comes with the [remote image](/guides/remote/) (`just fw-remote`).

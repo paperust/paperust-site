@@ -38,6 +38,7 @@ nix develop -c just check       # or run one command in it
 | `just fuzz [seconds] [targets]`  | [fuzzing](/developers/verification/#fuzzing)                                                               |
 | `just heap`                      | peak heap under valgrind in a container; the table goes to `out/heap/heap.txt`                             |
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
+| `just fw-remote [board]`         | the [remote image](/guides/remote/) of the board: `out/fw/paperust-<board>-remote.bin`                     |
 | `just flash-app1 [board]`        | write the image to `app1` and select it (ESP32-S3)                                                         |
 | `just boot-app0`                 | select `app0` again                                                                                        |
 | `just slot`                      | show which slot boots next                                                                                 |
@@ -53,7 +54,21 @@ nix develop -c just fw x4pro         # X4 Pro -> out/fw/paperust-x4pro.bin
 nix develop -c just fw xteink-c3     # X3 + X4 -> out/fw/paperust-xteink-c3.bin
 ```
 
-`PAPERUST_FW_FEATURES` adds firmware features to either build. `rollback-test` makes an image
+The remote images (see [Remote image](/guides/remote/)) are the same firmware with the Cargo
+feature `remote`:
+
+```sh
+nix develop -c just fw-remote x4pro       # -> out/fw/paperust-x4pro-remote.bin, remote and display mode
+nix develop -c just fw-remote xteink-c3   # -> out/fw/paperust-xteink-c3-remote.bin, display mode only
+```
+
+They keep the descriptor name and the board tag and add `+remote` to the version, so the images
+install each other. `just fw` fails if a normal image contains the name of the remote API
+(`paperust-remote-api`), and `just fw-remote` if a remote image does not; CI builds all four
+images. To check a built image as the updater of a board does:
+`cargo run -p paperust-platform --example verify_image -- x4pro out/fw/paperust-x4pro-remote.bin`.
+
+`PAPERUST_FW_FEATURES` adds firmware features to any of these builds. `rollback-test` makes an image
 that panics 10 seconds after its first screen while it is still unconfirmed, to check on a
 device that the next start goes back to the previous slot (leave it awake for those 10 seconds:
 a sleep or an update before then confirms it); never install it for reading.

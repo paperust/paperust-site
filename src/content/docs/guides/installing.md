@@ -147,7 +147,10 @@ How the board is checked depends on the image:
 - **A Paperust image** names it in its descriptor, the standard ESP-IDF `esp_app_desc_t` at the
   start of the image: `project_name` is `paperust-x4pro` or `paperust-xteink_c3` (one image for
   the X3 and X4), and `version` is the firmware version. A Paperust image for another board is
-  refused, even if it carries the board tag of this one.
+  refused, even if it carries the board tag of this one. The [remote image](/guides/remote/)
+  (`paperust-<board>-remote.bin`) has the same name and tag, and the version
+  `<version>+remote`: the normal image installs it and it installs the normal image, as any
+  update. There is no version comparison, so neither way is refused as a downgrade.
 - **Any other image**, such as a PapyriX release, is checked as PapyriX checks it, so that you
   can go back to PapyriX from the card: the board tag `PAPYRIX-BOARD-V1:<board>;` is optional
   (PapyriX releases carry none), but when present it must name this board.

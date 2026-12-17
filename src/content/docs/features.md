@@ -134,3 +134,8 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
   own updater checks the board in its own image descriptor.
 - **PC simulator** that runs the same application as the firmware, headless with a script or in
   a window. See [Simulator](/developers/simulator/).
+- **Remote image**, a separate build (`paperust-<board>-remote.bin`, version `+remote`): an API
+  and a page on port 8080 that mirror the reader to a browser and take its buttons from there or
+  from a test script (remote mode, X4 Pro), or show pictures sent to the device (display mode,
+  every board). The normal images contain none of it. Not yet checked on a device. See
+  [Remote image](/guides/remote/).

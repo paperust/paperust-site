@@ -148,8 +148,9 @@ firmware repository): `Remote<H: Host>` is a `Host` around the board's one that 
 frame for clients, gives the shell input from the network after the board's own, keeps the
 device awake (`Host::keeps_awake`) and the network link up, and serves its HTTP API from the
 loop's own thread. Its display mode runs no shell at all: `Display<H: Host>`, a small loop that
-shows the frames a client sends. The simulator runs both (`--remote`); the firmware images of
-the remote image come with a later change.
+shows the frames a client sends. The simulator runs both (`--remote`), and so do the firmware's
+remote images (the feature `remote`, `just fw-remote`; the X3 and X4 image display mode only),
+which add the board, the network held from the start and an mDNS name.
 
 ## The reading pipeline
 

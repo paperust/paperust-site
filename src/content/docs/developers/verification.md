@@ -108,8 +108,11 @@ idle, and the frame shown as PNG, PGM or the panel's own bytes. Its routes and t
 are tested on the host over real sockets on `127.0.0.1`; `bins/paperust-sim/tests/remote.rs`
 runs the simulator with `--remote` and compares the frames it serves with the frames of the
 headless `--script` for the same steps. `nix develop -c just remote-smoke` runs the example
-client of `tools/remote` against the simulator. The same client is meant for tests on hardware
-once the firmware images of the remote image exist (a later change).
+client of `tools/remote` against the simulator. The same client runs tests on hardware against
+the firmware's [remote image](/guides/remote/) (`just fw-remote`), by the device's address; that
+is not yet done on a device. The normal images are checked not to contain the remote code
+(`just fw`), and `paperust-platform` tests that the normal and the remote image install each
+other.
 
 ## On the device
 
