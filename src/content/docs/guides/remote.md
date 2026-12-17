@@ -43,11 +43,20 @@ status screen with "No network yet" and brings up its network:
 1. It scans and joins the first of your [saved networks](/guides/wifi-file-transfer/) that it
    hears, in their order, 15 s each.
 2. If none joins, it opens the hotspot `Paperust` with the hotspot password kept on the card
-   (made at the first use).
+   (made at the first use; without a card, a password for this start only, shown on the
+   screen).
 3. If neither comes up, it tries again every 5 seconds.
 
+While it waits, the buttons work. In remote mode a button (or about twelve tries without a
+network) starts the reader without the remote API, so you can read, or install another image
+from the settings. In display mode a button shows the status screen with the reason, such as
+"No network yet: no saved network joined".
+
 It keeps that network for as long as it runs: a lost network is joined again every 5 seconds,
-without falling back to the hotspot. The status screen then shows the address
+without falling back to the hotspot, and a new address from the router is followed. With
+`hotspot=auto` it does not leave the hotspot for a saved network that comes into reach later:
+a scan from the hotspot would disturb the devices on it. Restart it to try the saved networks
+again. The status screen then shows the address
 (`http://<ip>:8080/`), the network, the hotspot password on the hotspot, and the **access
 code**. In remote mode it stays 5 seconds or until a button, then the reader starts; in display
 mode it stays until the first picture.
@@ -74,7 +83,8 @@ hotspot=auto
 - `code`: the access code, random at the first start and then kept, so that a test rig knows it
   across restarts. You may set your own (4 to 32 letters and digits).
 - `hotspot`: `auto` (the hotspot only when no saved network joins), `always` (the hotspot, no
-  saved networks) or `never` (only the saved networks, tried until one joins).
+  saved networks) or `never` (only the saved networks, tried until one joins; then also those
+  not heard, so that a hidden network joins too).
 
 ## Remote mode
 
@@ -169,3 +179,9 @@ Install the normal image (`paperust-<board>.bin`) as any update:
 
 Display mode has no settings: hold Power to get to remote mode first (on the X3 and X4, use
 `/force_update.bin` or USB). `remote.txt` stays on the card and does nothing on the normal image.
+
+If the first start after installing never gets a network, restart the device while it still
+shows "No network yet" (a reset over USB, or its power taken away): the image is not confirmed
+until it has shown its first real screen, so the device goes back to the image it ran before
+(see [Rollback](/guides/installing/#rollback)). In remote mode, a button also starts the reader
+without the API, from which **Settings → Firmware update** installs the normal image.
