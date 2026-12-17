@@ -20,7 +20,7 @@ adds the `window` feature and `--window`.
 
 | Option                  | Meaning                                                                                      |
 | ----------------------- | -------------------------------------------------------------------------------------------- |
-| `--board x4pro\|x4\|x3` | board profile, including the 792×528 panel of the X3 (default `x4pro`)                       |
+| `--board x4pro\|x4\|x3` | the board, including the 792×528 panel of the X3 and the memory profile (default `x4pro`)    |
 | `--sd DIR`              | directory used as the SD card (default `out/sdcard`)                                         |
 | `--out DIR`             | where frames go (default `out/sim`)                                                          |
 | `--script STEPS`        | comma-separated steps, see below                                                             |

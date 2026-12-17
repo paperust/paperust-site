@@ -74,7 +74,7 @@ crates/paperust-runtime        the loop of the reader over the Host trait, for b
 crates/paperust-ui             UI elements, themes, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
 crates/paperust-hal            hardware traits: Clock, Storage (the card), and RefreshMode of paperust-epd
-crates/paperust-platform       boards, input, touch, battery, clock time, front light, firmware image check
+crates/paperust-platform       boards and their memory profile, input, touch, battery, clock time, front light, firmware image check
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
 crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames
@@ -176,6 +176,13 @@ firmware itself.
 
 ## Memory
 
+- One code base for every board, with a memory profile given by the board
+  (`paperust_platform::Board::profile`): `Lite` on the X3 and the X4 (ESP32-C3, about 380 KB of
+  heap, no PSRAM), `Full` on the X4 Pro and the PC; the simulator runs `Lite` with `--board x3`
+  or `--board x4`. The features are the same; the profile's `Limits` hold what differs: the
+  free block the custom sleep image waits for on the C3 (112 KiB) and the requests the remote
+  API lets wait (2 on the C3, 4 on the X4 Pro). Later stages add the glyph cache, the layout
+  window, image budgets and page pre-rendering.
 - On the X4 Pro a custom global allocator sends blocks of 16 KB and more to PSRAM and smaller
   ones to internal RAM while 64 KB of it stay free for ESP-IDF drivers; each kind of memory gives
   way to the other when it runs out. Wi-Fi and lwIP buffers also go to PSRAM.

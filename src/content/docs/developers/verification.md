@@ -118,3 +118,51 @@ other.
 
 What is verified on a device and what is not yet is on the [Roadmap](/roadmap/). Device checks
 use the USB log (`just monitor`) and checklists recorded per feature in the plan.
+
+### The C3 memory measurement
+
+The limits of the `Lite` profile for the network wait for one measurement on an X3 or an X4: how
+much heap the Wi-Fi driver, lwIP and the web server leave. The C3 image writes lines like
+
+```text
+I (12345) paperust_fw_c3: heap connected: free 123456 B, lowest 100000 B, largest block 65536 B
+```
+
+`free` is the free heap now, `lowest` the lowest it has been since the start (the peak use so
+far), `largest block` the largest block one allocation can get. The points are `at start`,
+`with the panel and the card`, `with the shell`, `with the first screen`, `alive …` every 30 s,
+`with a book open` and `with the book closed`, `before the radio`, `with the radio` (the
+driver up), `connected` (the station has its address), `with the hotspot`, `serving` (the web
+server listens) and `without the radio` (the driver dropped).
+
+1. Install a C3 image with these lines (any release after 2026-12-17, or
+   `nix develop -c just fw xteink-c3` and `out/fw/paperust-xteink-c3.bin`) as `/firmware.bin`
+   through **Settings → Firmware update** ([Installing](/guides/installing/)). Put a novel
+   (EPUB) and an EPUB with pictures on the card, and save a Wi-Fi network (**Settings → Wi-Fi
+   networks**).
+2. Connect the reader by USB and keep the log in a file; starting the monitor restarts the
+   reader, so each run below begins with a fresh `lowest`:
+
+   ```sh
+   nix develop -c just monitor 2>&1 | tee c3-heap-1.log
+   ```
+
+   Run 1, reading: wait on the home screen for one `alive` line, open the novel and turn ten
+   pages, wait for an `alive` line, open the EPUB with pictures and turn to a picture, wait for
+   an `alive` line, go back to the home screen. Stop the monitor.
+3. Run 2, the network (a new log, `c3-heap-2.log`): from the home screen open **Apps → File
+   transfer → Recent** (or **Join Network**) and wait for the web server screen; open its address
+   in a browser, enter the code, upload a book of a few MB, wait for an `alive` line, then
+   **Back** to the home screen and wait for `without the radio`. Then **Apps → File transfer →
+   Create Hotspot**, join the `Paperust` network from a phone, open the page, upload the book
+   again, wait for an `alive` line, **Back** to the home screen and wait for
+   `without the radio`.
+4. Send back the lines of both logs that name the board, the version and the heap, with the
+   board (X3 or X4) and anything that failed on the way:
+
+   ```sh
+   grep -hE 'Paperust |board |heap |wifi: |web: ' c3-heap-1.log c3-heap-2.log
+   ```
+
+The lines show no passwords or access codes; they hold the name of the network and the address
+of the reader on it.
