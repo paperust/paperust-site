@@ -120,6 +120,20 @@ largest size the reader converts) and the network sessions under valgrind massif
 Linux container, and writes the peak heap table to `out/heap/heap.txt`. This stands in for a
 memory-limited allocator and feeds the decision on the feature set of the C3 boards.
 
+## Golden trace
+
+```sh
+tools/golden/baseline.sh 1366c99   # a commit of main: its simulator and two runs of the trace
+tools/golden/check.sh 1366c99      # this checkout against it
+```
+
+run 949 scripts in the simulator (every screen by hand-written walks, chapter jumps, font and
+margin changes and restarts in the middle of a book, and seeded random walks with touch, sleep
+and power) on the X4 Pro, X4 and X3 profiles, and record the status line and a hash of every
+frame. A change is compared with `main` screen by screen, and each difference it makes is
+explained. The commit's simulator is built with the libraries of its time; everything goes to
+`out/golden/` (`tools/golden/README.md` in the firmware repository).
+
 ## Remote tests
 
 The remote image (`paperust-remote`, `docs/REMOTE.md` in the firmware repository) drives the

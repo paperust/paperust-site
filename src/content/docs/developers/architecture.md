@@ -84,6 +84,7 @@ crates/paperust-web            the web file manager: the routes of the web serve
 crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator: a simulated board under the runtime
+tools/golden                   the golden trace: every screen of 949 simulator scripts against a commit of main
 tools/heap                     heap measurements under valgrind
 tools/otadata.py               builds and decodes the OTA boot-slot selector
 tools/web                      HTTP limit and load checks of the web server on a reader
@@ -188,13 +189,14 @@ which add the board, the network held from the start and an mDNS name.
    of parts (the pages of one file of the source: one part for a plain book, one per EPUB document,
    a spine item), with the chapter list in `sections.txt` and the place in `position.txt`. The file
    has a header (magic, format 4, book format, layout and parser versions, a key of the settings and
-   the font, a fingerprint of the book file) with two commit slots, then records: a record per page,
-   the words as spans and one arena of their texts, read with one allocation and drawn from its
-   bytes, with a hash so that a damaged record is an error; and, when a part is laid out to its end,
-   a part end with an index of its records and page starts and the anchors the table of contents
-   points at. Pages are synced after every batch; a part end is synced and then committed in the
-   slot not in use, so a power loss keeps the last commit, and the tail after it is checked and cut
-   off on open. Nothing is renamed. Only the current page is in memory. After a restart, the layout
+   the font, a fingerprint of the book file) with two commit slots, each in a sector of its own,
+   then records: a record per page, the words as spans and one arena of their texts, read with one
+   allocation and drawn from its bytes, with a hash so that a damaged record is an error; and, when
+   a part is laid out to its end, a part end with an index of its records and page starts and the
+   anchors the table of contents points at. Pages are synced after every batch; a part end is synced
+   and then committed in the slot not in use, so a power loss keeps the last commit, and the tail
+   after it is checked and cut off on open; the last commit also says whether the book is laid out
+   to its end. Nothing is renamed. Only the current page is in memory. After a restart, the layout
    of an EPUB book goes on at the document after the last part committed (`EventSource::seek_part`
    of `paperust-doc`); other books start again from the beginning and skip the pages stored. Each
    page record starts with the position in the source of the page's first word (`SourcePos`: the
