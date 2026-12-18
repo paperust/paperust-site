@@ -29,7 +29,11 @@ repository keeps the snapshots its tests read:
 Tests that need the data of another repository (the books and page snapshots of
 `paperust-formats`, the images of `paperust-image`) read it from the sibling checkout, through the
 directories that the shared Cargo configuration sets. `paperust-layout` has no snapshots of its
-own: its page tests read those of `paperust-formats`.
+own: its paginator is tested on scripted events, and the pages of whole books are compared in
+`paperust-formats`, where the books are parsed. When plain text moved onto the document events,
+a differential test compared the old and the new parser on every text file of the test books and
+45 generated texts, in five layouts and four batch sizes, batch by batch and byte for byte; the
+digests of those pages stay in `tests/txt.rs` of `paperust-formats`.
 
 What the snapshots hold, and where the first ones came from:
 

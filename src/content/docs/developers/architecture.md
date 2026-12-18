@@ -37,8 +37,9 @@ could use have repositories of their own, so that each builds, tests and fuzzes 
 | Repository | Contents |
 | --- | --- |
 | [paperust](https://github.com/paperust/paperust) | The product: the application, runtime loop, UI, renderer, hardware traits, platform, built-in font, web file manager and remote crates, the ESP-IDF firmware, the PC simulator, the heap, OTA boot-slot, web server and remote API tools, and the design notes |
-| [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, ZIP, pictures, covers and metadata |
-| [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination, plain text with its encodings, and the `ContentParser` trait |
+| [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, plain text with its encodings, ZIP, pictures, covers and metadata |
+| [paperust-doc](https://github.com/paperust/paperust-doc) | A resumable stream of document events between book parsers and page layout |
+| [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination of document events, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
 | [paperust-fonts](https://github.com/paperust/paperust-fonts) | The `.epdfont` font format and font families |
 | [paperust-text](https://github.com/paperust/paperust-text) | UTF-8 decoding of untrusted text, NFC composition, Thai and Arabic shaping, and language detection for hyphenation |
@@ -54,12 +55,13 @@ this site's repository checks that they agree.
 Every library is one crate at the root of its repository, with its own tests and CI; most also
 carry test data, committed snapshots, generators and fuzz targets
 (see [Verification](/developers/verification/)). The libraries depend on each other by git: `text`
-is used by `fonts` and `hyphen`, these by `layout`, all of them and `image` by `formats`; `epd` by
+is used by `fonts` and `hyphen`, these and `doc` by `layout`, all of them and `image` by `formats`;
+`epd` by
 `hal`; `drivers` by `platform`; `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`,
 `platform`, `fonts` and `image` by `ui`; `ui`, `gfx`, `formats`, `layout`, `fonts`, `image`, `hal`
 and `platform` by `app`; `app`, `epd`, `gfx`, `hal` and `platform` by `runtime`; `net` uses
-`formats` and `text` (and `image` in its tests). `epd`, `drivers`, `image` and `text` depend on no
-other repository. The firmware uses `runtime`, `app`, `drivers`, `epd`, `fonts`, `gfx`, `hal`,
+`formats` and `text` (and `image` in its tests). `doc`, `epd`, `drivers`, `image` and `text` depend
+on no other repository. The firmware uses `runtime`, `app`, `drivers`, `epd`, `fonts`, `gfx`, `hal`,
 `net` and `platform`; the simulator uses `runtime`, and `epd` and `hal` for the frames and the
 refresh mode it shows.
 
@@ -166,6 +168,10 @@ which add the board, the network held from the start and an mDNS name.
 
 1. **Format parser** (`ContentParser`): a streaming parser per format, resumable in batches. It
    must give the same pages whatever the batch size; tests check sizes 1, 2, 5 and unlimited.
+   Plain text is the first format whose parser only emits the document events of `paperust-doc`
+   (blocks, runs of words, pictures, anchors, page breaks, each with its byte offset in the book),
+   which the one `Paginator` of `paperust-layout` lays out; Markdown, FB2 and HTML/EPUB follow
+   (`docs/DOC_IR.md` of the `paperust` repository).
 2. **Layout**: greedy line filling with hyphenation, justification, first-line indent and
    right-to-left text, in windows of 512 words, as in PapyriX.
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter
