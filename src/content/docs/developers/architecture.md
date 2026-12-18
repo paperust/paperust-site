@@ -179,10 +179,10 @@ which add the board, the network held from the start and an mDNS name.
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter
    list in `sections.txt` and the place in `position.txt`. Only the current page is in memory.
    Pages stay valid while the book file (size and modification time) and the layout fingerprint
-   are unchanged; the background layout continues while there is no input. The pages of a
-   Markdown or FB2 book are kept only once it is laid out to its end: those of the parsers before
-   the document events depended on where their batches ended, and could not be continued
-   seamlessly.
+   are unchanged; the background layout continues while there is no input. Partial pages of
+   a Markdown or FB2 book are continued only if the document events made them (`cache.txt` notes
+   it): those of the parsers before the events depended on where their batches ended, and could
+   not be continued seamlessly, so such a book is laid out again.
 4. **Renderer** (`paperust-gfx`): a 1-bit frame buffer in four orientations, text, images and
    gray planes for smoothed text. Each frame is drawn on a canvas in its own orientation and
    mode, which notes the rectangles of the panel it writes; the application keeps the
