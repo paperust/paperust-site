@@ -38,7 +38,12 @@ every Markdown file of the test books and 64 generated texts; the two agreed exc
 parser's pages depended on the batch size, and its digests stay in `tests/markdown.rs`. FB2 did
 the same with the 14 FB2 books of the test books (zipped, with pictures, hostile) and 80 generated
 ones (Windows-1251, broken markup, long paragraphs, random); the two agreed except where the old
-parser's pages depended on the batch size, and its digests stay in `tests/fb2.rs`.
+parser's pages depended on the batch size, and its digests stay in `tests/fb2.rs`. HTML and EPUB
+did the same with the 19 HTML and EPUB files of the test books (hostile ones among them), 67
+generated documents both as HTML files and as one-document EPUB books, nine books of many
+documents and four documents in an archive, in six layouts and four batch sizes (3984 runs,
+383,891 pages); the two agreed except where the old parser's pages depended on the batch size
+and in the progress after some batches, and the digests stay in `tests/html_digests.rs`.
 
 What the snapshots hold, and where the first ones came from:
 

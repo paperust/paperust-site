@@ -168,21 +168,22 @@ which add the board, the network held from the start and an mDNS name.
 
 1. **Format parser** (`ContentParser`): a streaming parser per format, resumable in batches. It
    must give the same pages whatever the batch size; tests check sizes 1, 2, 5 and unlimited.
-   Plain text, Markdown and FB2 are the formats whose parsers only emit the document events of
-   `paperust-doc` (blocks, runs of words, line ends, titles, empty lines, pictures, anchors,
-   chapters, page breaks, each with its byte offset in the book), which the one `Paginator` of
-   `paperust-layout` lays out; HTML/EPUB follows (`docs/DOC_IR.md` of the `paperust`
-   repository). A parser hands the pictures it finds to an `ImageSink`, which converts them for
-   the page; the `Paginator` places them.
+   The parser of every format only emits the document events of `paperust-doc` (blocks with
+   their insets, runs of words, line ends, titles, empty lines, pictures, anchors, chapters, page
+   breaks, each with its file of the book and its byte offset in it), which the one `Paginator`
+   of `paperust-layout` lays out, with an option where a format's rules differ (`docs/DOC_IR.md`
+   of the `paperust` repository). A parser hands the pictures it finds to an `ImageSink`, which
+   converts them for the page; the `Paginator` places them. The chapters of an EPUB book come
+   from its table of contents, on the pages the `Paginator` binds to their anchors.
 2. **Layout**: greedy line filling with hyphenation, justification, first-line indent and
    right-to-left text, in windows of 512 words, as in PapyriX.
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter
    list in `sections.txt` and the place in `position.txt`. Only the current page is in memory.
    Pages stay valid while the book file (size and modification time) and the layout fingerprint
    are unchanged; the background layout continues while there is no input. Partial pages of
-   a Markdown or FB2 book are continued only if the document events made them (`cache.txt` notes
-   it): those of the parsers before the events depended on where their batches ended, and could
-   not be continued seamlessly, so such a book is laid out again.
+   a Markdown, FB2, HTML or EPUB book are continued only if the document events made them
+   (`cache.txt` notes it): those of the parsers before the events depended on where their
+   batches ended, and could not be continued seamlessly, so such a book is laid out again.
 4. **Renderer** (`paperust-gfx`): a 1-bit frame buffer in four orientations, text, images and
    gray planes for smoothed text. Each frame is drawn on a canvas in its own orientation and
    mode, which notes the rectangles of the panel it writes; the application keeps the
