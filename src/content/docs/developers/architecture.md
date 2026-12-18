@@ -71,7 +71,7 @@ The libraries are regular Cargo dependencies; see
 ## The firmware repository
 
 ```text
-crates/paperust-app            the application: screens, reader, library, settings, apps, network screens
+crates/paperust-app            the application: screens, reader, library, settings, apps, network screens (fuzz/: fuzz targets)
 crates/paperust-runtime        the loop of the reader over the Host trait, for both chips and the simulator
 crates/paperust-ui             UI elements and widgets (the list, the dialog, the status line), the theme, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)

@@ -91,6 +91,7 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 | `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png` |
 | `paperust-net` | `http` (the HTTP core) |
+| `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (through the renderer) |
 | `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
 
