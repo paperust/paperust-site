@@ -85,7 +85,7 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 
 | Repository | Targets |
 | --- | --- |
-| `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html_chapter`, `opf`, `toc`, `css`, `epub` |
+| `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `epub` |
 | `paperust-image` | `jpeg`, `png` |
 | `paperust-net` | `http` (the HTTP core) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (through the renderer) |

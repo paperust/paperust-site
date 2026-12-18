@@ -167,7 +167,9 @@ which add the board, the network held from the start and an mDNS name.
 ## The reading pipeline
 
 1. **Format parser** (`ContentParser`): a streaming parser per format, resumable in batches. It
-   must give the same pages whatever the batch size; tests check sizes 1, 2, 5 and unlimited.
+   must give the same pages whatever the batch size. The tests lay out every input in batches
+   of 1 and 3 pages, in the reader's schedule (5 pages, then 50 from the 30th page on) and all
+   at once; HTML and EPUB, whose inputs are larger, in the reader's schedule and all at once.
    The parser of every format only emits the document events of `paperust-doc` (blocks with
    their insets, runs of words, line ends, titles, empty lines, pictures, anchors, chapters, page
    breaks, each with its file of the book and its byte offset in it), which the one `Paginator`
