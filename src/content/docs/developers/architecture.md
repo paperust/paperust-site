@@ -184,9 +184,19 @@ which add the board, the network held from the start and an mDNS name.
    `paperust-doc` and `paperust-text`.
 2. **Layout**: greedy line filling with hyphenation, justification, first-line indent and
    right-to-left text, in windows of 512 words, as in PapyriX.
-3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter
-   list in `sections.txt` and the place in `position.txt`. Only the current page is in memory.
-   Each page record starts with the position in the source of the page's first word (`SourcePos`:
+3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages/`, a file per part of
+   the book (one for a plain book, one per EPUB document; `<first page>-<spine>.new` while it
+   grows, `.bin` once laid out to its end), with the chapter list in `sections.txt` and the place
+   in `position.txt`. A file has a header (magic, format 3, book format, layout and parser
+   versions, a key of the settings and the font, a fingerprint of the book file) and a record
+   per page: the words as spans and one arena of their texts, read with one allocation and
+   drawn from its bytes, with a hash so that a damaged record is an error. A finished file ends
+   with an index of the records and page starts and the anchors the table of contents points
+   at. A growing file is synced after every batch and its torn tail dropped on open; it gets its
+   index and is renamed after a sync, so a `.bin` file is whole. Only the current page is in
+   memory. After a restart, the layout of an EPUB book goes on at the document after the last
+   finished file (`EventSource::seek_part` of `paperust-doc`); other books start again from the
+   beginning and skip the pages stored. Each page record starts with the position in the source of the page's first word (`SourcePos`:
    the file of the book and the byte offset in it); the place and the bookmarks (`bookmarks.txt`)
    keep that position, which does not depend on the settings, and the chapters their pages. After
    the font, the margins or the orientation change, the book is laid out until the page that
@@ -238,7 +248,7 @@ firmware itself.
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Settings                                       | `/.config/paperust/settings.txt`                                                                                   |
 | Last book, recent books, statistics            | `last-book.txt`, `recent.txt`, `reading-stats.txt`                                                                 |
-| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
+| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages/`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/`    |
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
 | Custom sleep image, its frame and its record   | `sleep/image`, `sleep/frame.bmp`, `sleep/frame.src`                                                                |

@@ -27,7 +27,8 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 - Four font sizes, justified or left-aligned text, three line spacings, four first-line
   indents, three page margins.
 - Pages are cached on the SD card and laid out in the background, so a laid-out book opens at
-  once. The place and the bookmarks are positions in the book's text: changing the font, the
+  once. The cache keeps a file per chapter of an EPUB book: after a restart the layout goes on
+  in the chapter it stopped in instead of starting again from the beginning. The place and the bookmarks are positions in the book's text: changing the font, the
   margins or the orientation lays the book out again and opens the page with the same first word
   of the page you were on, and a bookmark leads to its words.
 - Four reading orientations. Only the book page turns; lists and menus stay in portrait.
