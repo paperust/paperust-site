@@ -26,9 +26,10 @@ repository keeps the snapshots its tests read:
 | `paperust-image` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
 | `paperust` | page layout of the test books (`paperust-app`, `testdata/pages`, and page digests in its `tests/`), PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
 
-Tests that need the data of another repository (the books and page snapshots of
-`paperust-formats`, the images of `paperust-image`) read it from the sibling checkout, through the
-directories that the shared Cargo configuration sets. `paperust-layout` has no snapshots of its
+Tests that need the data of another repository (the books of `paperust-formats` and the
+generated books of its `tests/corpus/mod.rs`, the images of `paperust-image`) read it from the
+sibling checkout, through the directories that the shared Cargo configuration sets; the page
+snapshots of the books are in `paperust-app` (`crates/paperust-app/testdata/pages`). `paperust-layout` has no snapshots of its
 own: its paginator is tested on scripted events, and the pages of whole books are compared in
 `paperust-app`, which pairs the parsers with the paginator as the reader does; `paperust-formats`
 keeps the events of the same books, with no fonts. When plain text moved onto the document events,
@@ -91,7 +92,7 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 | `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png` |
 | `paperust-net` | `http` (the HTTP core) |
-| `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end) |
+| `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end), `book_fb2_images`, `book_epub_images` (the same with the pictures converted) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (through the renderer) |
 | `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
 
