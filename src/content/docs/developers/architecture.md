@@ -168,10 +168,10 @@ which add the board, the network held from the start and an mDNS name.
 
 1. **Format parser** (`ContentParser`): a streaming parser per format, resumable in batches. It
    must give the same pages whatever the batch size; tests check sizes 1, 2, 5 and unlimited.
-   Plain text is the first format whose parser only emits the document events of `paperust-doc`
-   (blocks, runs of words, pictures, anchors, page breaks, each with its byte offset in the book),
-   which the one `Paginator` of `paperust-layout` lays out; Markdown, FB2 and HTML/EPUB follow
-   (`docs/DOC_IR.md` of the `paperust` repository).
+   Plain text and Markdown are the formats whose parsers only emit the document events of
+   `paperust-doc` (blocks, runs of words, line ends, pictures, anchors, chapters, page breaks,
+   each with its byte offset in the book), which the one `Paginator` of `paperust-layout` lays
+   out; FB2 and HTML/EPUB follow (`docs/DOC_IR.md` of the `paperust` repository).
 2. **Layout**: greedy line filling with hyphenation, justification, first-line indent and
    right-to-left text, in windows of 512 words, as in PapyriX.
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter

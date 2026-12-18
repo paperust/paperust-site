@@ -33,7 +33,9 @@ own: its paginator is tested on scripted events, and the pages of whole books ar
 `paperust-formats`, where the books are parsed. When plain text moved onto the document events,
 a differential test compared the old and the new parser on every text file of the test books and
 45 generated texts, in five layouts and four batch sizes, batch by batch and byte for byte; the
-digests of those pages stay in `tests/txt.rs` of `paperust-formats`.
+digests of those pages stay in `tests/txt.rs` of `paperust-formats`. Markdown did the same with
+every Markdown file of the test books and 64 generated texts; the two agreed except where the old
+parser's pages depended on the batch size, and its digests stay in `tests/markdown.rs`.
 
 What the snapshots hold, and where the first ones came from:
 
