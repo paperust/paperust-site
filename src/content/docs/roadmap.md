@@ -81,6 +81,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Chapter jumps by holding Up or Down
 - [x] Book menu with the table of contents
 - [x] Bookmarks, up to 50 per book (not yet verified on a device)
+- [x] The place and the bookmarks are positions in the text, kept across changes of the font,
+      the margins and the orientation
 - [x] "Go to" by percent (not yet verified on a device)
 - [x] Reading statistics: progress, time read, sessions, pages turned (not yet verified on a
       device)

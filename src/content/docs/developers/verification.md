@@ -3,7 +3,7 @@ title: Verification and fuzzing
 description: How the output of Paperust is checked against committed snapshots, the hostile corpus and fuzzing.
 ---
 
-Page numbers, and the bookmarks tied to them, depend on pixel widths, and a panel driver that
+Page numbers, and the pages the saved places lead to, depend on pixel widths, and a panel driver that
 sends one wrong command can leave ghosting or hang the refresh. So the output of Paperust is
 compared with committed snapshots: page breaks line by line, panel bus traffic byte by byte,
 images and UI scenes pixel by pixel. A change that alters a snapshot updates it on purpose and

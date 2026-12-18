@@ -40,8 +40,10 @@ here; see [Related projects](/related/).
   `recent.bin`. As in PapyriX, books deleted over the web server leave the list; Paperust also
   forgets the last opened book if it was deleted.
 - **Reading statistics.** A text file of up to 64 books, with an extra counter of pages turned.
-- **Bookmarks.** A text file per book. A bookmark remembers the chapter, the fraction of the
-  chapter and the first words of the page, so it is found again after the layout changes.
+- **Bookmarks.** A text file per book. A bookmark remembers the position in the book's text of
+  the first word of its page, with the first words as its label, so it leads to the same words
+  after the layout changes. So does the reading place. Places and bookmarks that older Paperust
+  builds saved as page numbers are converted once, when the book is next opened.
 - **Wi-Fi passwords.** `wifi.txt` with base64-encoded names and passwords. Base64 only hides
   them from a casual look, like the XOR of PapyriX; it is not encryption. PapyriX networks are
   not taken over.

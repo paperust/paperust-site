@@ -186,6 +186,11 @@ which add the board, the network held from the start and an mDNS name.
    right-to-left text, in windows of 512 words, as in PapyriX.
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter
    list in `sections.txt` and the place in `position.txt`. Only the current page is in memory.
+   Each page record starts with the position in the source of the page's first word (`SourcePos`:
+   the file of the book and the byte offset in it); the place, the bookmarks (`bookmarks.txt`) and
+   the chapters keep that position, which does not depend on the settings. After the font, the
+   margins or the orientation change, the book is laid out until the page that holds the saved
+   position, found by binary search over the starts of the pages.
    Pages stay valid while the book file (size and modification time) and the layout fingerprint
    are unchanged; the background layout continues while there is no input. Partial pages of
    a Markdown, FB2, HTML or EPUB book are continued only if the document events made them
