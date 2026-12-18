@@ -35,7 +35,10 @@ a differential test compared the old and the new parser on every text file of th
 45 generated texts, in five layouts and four batch sizes, batch by batch and byte for byte; the
 digests of those pages stay in `tests/txt.rs` of `paperust-formats`. Markdown did the same with
 every Markdown file of the test books and 64 generated texts; the two agreed except where the old
-parser's pages depended on the batch size, and its digests stay in `tests/markdown.rs`.
+parser's pages depended on the batch size, and its digests stay in `tests/markdown.rs`. FB2 did
+the same with the 14 FB2 books of the test books (zipped, with pictures, hostile) and 80 generated
+ones (Windows-1251, broken markup, long paragraphs, random); the two agreed except where the old
+parser's pages depended on the batch size, and its digests stay in `tests/fb2.rs`.
 
 What the snapshots hold, and where the first ones came from:
 
