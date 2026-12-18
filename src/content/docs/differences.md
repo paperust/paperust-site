@@ -43,7 +43,8 @@ here; see [Related projects](/related/).
 - **Bookmarks.** A text file per book. A bookmark remembers the position in the book's text of
   the first word of its page, with the first words as its label, so it leads to the same words
   after the layout changes. So does the reading place. Places and bookmarks that older Paperust
-  builds saved as page numbers are converted once, when the book is next opened.
+  builds saved as page numbers are converted once: the place when the book is next opened, the
+  bookmarks when its menu is next opened.
 - **Wi-Fi passwords.** `wifi.txt` with base64-encoded names and passwords. Base64 only hides
   them from a casual look, like the XOR of PapyriX; it is not encryption. PapyriX networks are
   not taken over.
