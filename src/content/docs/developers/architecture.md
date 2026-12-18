@@ -55,11 +55,11 @@ this site's repository checks that they agree.
 Every library is one crate at the root of its repository, with its own tests and CI; most also
 carry test data, committed snapshots, generators and fuzz targets
 (see [Verification](/developers/verification/)). The libraries depend on each other by git: `text`
-is used by `fonts` and `hyphen`, these and `doc` by `layout`, all of them and `image` by `formats`;
+is used by `fonts` and `hyphen`, these and `doc` by `layout`; `doc` and `text` by `formats`;
 `epd` by
 `hal`; `drivers` by `platform`; `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`,
-`platform`, `fonts` and `image` by `ui`; `ui`, `gfx`, `formats`, `layout`, `fonts`, `image`, `hal`
-and `platform` by `app`; `app`, `epd`, `gfx`, `hal` and `platform` by `runtime`; `net` uses
+`platform`, `fonts` and `image` by `ui`; `ui`, `gfx`, `formats`, `doc`, `layout`, `fonts`, `image`,
+`hal` and `platform` by `app`, which pairs the events of `formats` with the paginator of `layout`; `app`, `epd`, `gfx`, `hal` and `platform` by `runtime`; `net` uses
 `formats` and `text` (and `image` in its tests). `doc`, `epd`, `drivers`, `image` and `text` depend
 on no other repository. The firmware uses `runtime`, `app`, `drivers`, `epd`, `fonts`, `gfx`, `hal`,
 `net` and `platform`; the simulator uses `runtime`, and `epd` and `hal` for the frames and the
@@ -166,17 +166,20 @@ which add the board, the network held from the start and an mDNS name.
 
 ## The reading pipeline
 
-1. **Format parser** (`ContentParser`): a streaming parser per format, resumable in batches. It
-   must give the same pages whatever the batch size. The tests lay out every input in batches
+1. **Format parser**: a streaming parser per format in `paperust-formats`, resumable after any
+   event; `paperust-app` pairs it with the paginator as a `ContentParser`, resumable in batches,
+   which must give the same pages whatever the batch size. The tests lay out every input in batches
    of 1 and 3 pages, in the reader's schedule (5 pages, then 50 from the 30th page on) and all
    at once; HTML and EPUB, whose inputs are larger, in the reader's schedule and all at once.
    The parser of every format only emits the document events of `paperust-doc` (blocks with
    their insets, runs of words, line ends, titles, empty lines, pictures, anchors, chapters, page
    breaks, each with its file of the book and its byte offset in it), which the one `Paginator`
    of `paperust-layout` lays out, with an option where a format's rules differ (`docs/DOC_IR.md`
-   of the `paperust` repository). A parser hands the pictures it finds to an `ImageSink`, which
-   converts them for the page; the `Paginator` places them. The chapters of an EPUB book come
-   from its table of contents, on the pages the `Paginator` binds to their anchors.
+   of the `paperust` repository). A parser hands the pictures it finds to an `ImageSink` of the
+   app, which converts them for the page with `paperust-image`; the `Paginator` places them. The
+   chapters of an EPUB book come from its table of contents, on the pages the `Paginator` binds
+   to their anchors. `paperust-formats` needs no fonts and no layout: it depends only on
+   `paperust-doc` and `paperust-text`.
 2. **Layout**: greedy line filling with hyphenation, justification, first-line indent and
    right-to-left text, in windows of 512 words, as in PapyriX.
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin` with the chapter

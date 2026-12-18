@@ -112,5 +112,8 @@ cd paperust && nix develop -c just siblings
 Cargo loads every patch in every workspace, so all the patched checkouts must be present. Until
 the repositories are published, `Cargo.lock` must already hold the patched packages. Every
 library builds and tests on its own with `nix develop -c just check` in its checkout. The CI of
-each repository checks out the other library repositories and the firmware repository next to it
-and copies `tools/siblings/config.toml` the same way.
+each repository that depends on other libraries checks out the other library repositories and
+the firmware repository next to it and copies `tools/siblings/config.toml` the same way.
+`paperust-doc`, `paperust-text`, `paperust-image`, `paperust-epd` and `paperust-drivers` depend on
+no other repository, and `paperust-formats` only on `paperust-doc` and `paperust-text`, which
+Cargo fetches from GitHub: their CI checks out the repository alone.

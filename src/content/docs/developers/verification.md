@@ -18,22 +18,24 @@ repository keeps the snapshots its tests read:
 
 | Repository | Snapshots |
 | --- | --- |
-| `paperust-formats` | page layout of the test books (`testdata/golden/pages`) |
+| `paperust-formats` | the document events of the test books and generated inputs, as digests (`tests/events.rs`) |
 | `paperust-hyphen` | hyphenation tries (`assets/`) and break points (`testdata/golden/hyphen`) |
 | `paperust-text` | NFC and shaping (`testdata/golden/text`) |
 | `paperust-epd` | panel bus traces (`testdata/golden/epd`) |
 | `paperust-drivers` | BQ27220 capacity writes (the `ORACLE_*` constants of the `bq27220` tests) |
 | `paperust-image` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
-| `paperust` | PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
+| `paperust` | page layout of the test books (`paperust-app`, `testdata/pages`, and page digests in its `tests/`), PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
 
 Tests that need the data of another repository (the books and page snapshots of
 `paperust-formats`, the images of `paperust-image`) read it from the sibling checkout, through the
 directories that the shared Cargo configuration sets. `paperust-layout` has no snapshots of its
 own: its paginator is tested on scripted events, and the pages of whole books are compared in
-`paperust-formats`, where the books are parsed. When plain text moved onto the document events,
+`paperust-app`, which pairs the parsers with the paginator as the reader does; `paperust-formats`
+keeps the events of the same books, with no fonts. When plain text moved onto the document events,
 a differential test compared the old and the new parser on every text file of the test books and
 45 generated texts, in five layouts and four batch sizes, batch by batch and byte for byte; the
-digests of those pages stay in `tests/txt.rs` of `paperust-formats`. Markdown did the same with
+digests of those pages stay in `tests/txt.rs`, now of `paperust-app` (they moved there unchanged
+when the parsers stopped laying out pages). Markdown did the same with
 every Markdown file of the test books and 64 generated texts; the two agreed except where the old
 parser's pages depended on the batch size, and its digests stay in `tests/markdown.rs`. FB2 did
 the same with the 14 FB2 books of the test books (zipped, with pictures, hostile) and 80 generated
@@ -74,9 +76,10 @@ truncated, empty and garbage files, honest and lying zip bombs, an EPUB chapter 
 "billion laughs" document, a 4 MiB style sheet with 3000 rules, a zip with a false entry count,
 words of 200 letters, UTF-16 with and without a BOM.
 
-The test opens each one as the library does and reads it to the end in batches of 5 pages: it must
-end in a book or an error, without a panic, within a minute. Reading runs in a separate thread, so
-a hang inside one call is caught too.
+The test of `paperust-app` opens each one as the library does and reads it to the end in batches
+of 5 pages: it must end in a book or an error, without a panic, within a minute; the test of
+`paperust-formats` pulls the events of each to the end the same way. Reading runs in a separate
+thread, so a hang inside one call is caught too.
 
 ## Fuzzing
 
@@ -85,7 +88,7 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 
 | Repository | Targets |
 | --- | --- |
-| `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `epub` |
+| `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png` |
 | `paperust-net` | `http` (the HTTP core) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (through the renderer) |
@@ -95,8 +98,9 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
   sanitizer: the crates have no `unsafe` code, so the fuzzer looks for panics, hangs and memory
   growth.
 - Memory is capped at 256 MB (`-rss_limit_mb`) and each input at 10 s (`-timeout`).
-- Seeds come from the test books (including the hostile ones), images and fonts; the `http`
-  targets have no seed corpus and start from an empty one; new inputs go to
+- Seeds come from the test books (including the hostile ones), images and fonts (no fonts for
+  `paperust-formats`); the `http` targets have no seed corpus and start from an empty one; new
+  inputs go to
   `fuzz/corpus/<target>`, findings to `fuzz/artifacts/<target>` and logs to `fuzz/logs`.
 
 A finding of the fuzzer: `quick-xml` keeps the names of all open elements, so a document of a million
