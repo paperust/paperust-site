@@ -77,9 +77,10 @@ here; see [Related projects](/related/).
 - **Long words.** The break point of a word wider than the line is found with a binary search
   before PapyriX's own check. The result is the same; it is faster.
 - **Typesetting.** A justified line ends exactly at the right margin: the pixels left over are
-  spread over its spaces (PapyriX drops them, so the right edge is ragged by a pixel or two). A
-  page does not end with the first line of a paragraph alone or start with its last line alone,
-  and a heading goes to the next page with the text after it; PapyriX has neither. The first-line
+  spread over its spaces (PapyriX drops them, so the right edge is ragged by a few pixels). Page
+  breaks avoid leaving the first line of a paragraph alone at the bottom of a page or its last
+  line alone at the top, and a heading goes to the next page with the text after it; PapyriX
+  does neither. The first-line
   indent is a space before the line, on the right in right-to-left text, not spaces inside the
   first word.
 - **Page margins** setting (Narrow, Normal, Wide). PapyriX has no such setting.

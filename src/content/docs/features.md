@@ -26,8 +26,9 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 
 - Four font sizes, justified or left-aligned text, three line spacings, four first-line
   indents, three page margins.
-- Justified lines end exactly at the margin. A page never ends with the first line of a
-  paragraph alone or starts with its last line alone, and a heading stays with the text after it.
+- Justified lines end exactly at the margin. Page breaks avoid leaving the first line of a
+  paragraph alone at the bottom of a page or its last line alone at the top, and keep a heading
+  with the text after it.
 - Pages are cached on the SD card and laid out in the background, so a laid-out book opens at once.
   The cache commits each EPUB document (spine item) of a book as it is laid out: after a restart the
   layout goes on in the document it stopped in instead of starting again from the beginning. The
