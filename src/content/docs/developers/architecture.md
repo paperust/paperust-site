@@ -132,9 +132,12 @@ given: `std::fs` on the device and in the simulator, a card in memory in the tes
 - **Long work** (opening a book, applying settings, laying out a book to its end) runs in steps
   through `Step::Settle`, which returns a progress frame now and then, until it returns nothing.
 - **Network.** The shell asks for the radio through `NetRequest` (connect, scan, start a hotspot,
-  stop) and hears back through `NetEvent`. The board owns the radio. Calibre, LocalSend, the
-  printer and SNTP run in worker threads with a stop flag and a bounded event queue, the same on
-  the device and in the simulator.
+  stop) and hears back through `NetEvent`. The board owns the radio. The web server, Calibre,
+  LocalSend, the printer and SNTP run in worker threads with a stop flag and a bounded event
+  queue, the same on the device and in the simulator, so the interface never waits for a
+  client. The web server, LocalSend, the printer and the Calibre session share one HTTP/1.1
+  layer, `http_core` of paperust-net: one head parser, one body decoder (identity and chunked)
+  and one buffered connection with a deadline budget, with the same head limits everywhere.
 
 ## The loop
 
@@ -144,7 +147,8 @@ each pass of it:
 
 1. the board's own work: the confirmation of a new image, the memory log;
 2. the radio: every request of the shell, then at most eight pieces of news, whose screens are
-   shown once with the strongest refresh any of them asked for, then the web server;
+   shown once with the strongest refresh any of them asked for, then the web server's news
+   (the books deleted through it; the server itself answers on its own thread);
 3. the battery, the time of day and external power, and the clock tick while the clock shows;
 4. every input event that waits: its request to the radio first (so the radio goes off before
    the sleep screen), the radio's frame, the event's own frame, the long work it announced with

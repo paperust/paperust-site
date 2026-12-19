@@ -157,5 +157,6 @@ address the reader got on the network.
   locks: its form carries its `Origin` and is refused first.
 - File names are checked: UTF-8 only, no hidden names, no forbidden characters, no empty path
   components.
-- One connection may take at most 30 s plus 1 s per 4 KiB transferred, so a slow client cannot
-  hold the reader. The interface waits while a client is served, as in PapyriX.
+- One connection may take at most 30 s plus 1 s per 4 KiB transferred, and one read at most
+  5 s, so a slow client cannot hold the server. Clients are served one at a time on a thread of
+  their own: the interface keeps working during a transfer.

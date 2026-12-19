@@ -46,7 +46,7 @@ see it in the library, or move the files.
   expires after 60 s without activity.
 - At most 16 files per session, up to 256 MB each.
 - A file that would leave less than 16 MiB free on the card is refused.
-- A transfer that stalls for 2.5 s is dropped; the screen counts it as not received.
+- A transfer that stalls for 5 s is dropped; the screen counts it as not received.
 - Uploads must come from the address that prepared the session.
 
 ## Stop

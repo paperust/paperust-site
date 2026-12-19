@@ -55,7 +55,7 @@ lpadmin -p Paperust -E -v ipp://<ip>:631/ipp/print -m everywhere
 ## Limits
 
 - One client at a time.
-- A connection may last at most 120 s, and a request that stops sending for 2.5 s is dropped.
+- A connection may last at most 120 s, and a request that stops sending for 5 s is dropped.
 - There is no name conflict resolution: two Paperust readers on one network announce the same
   name.
 

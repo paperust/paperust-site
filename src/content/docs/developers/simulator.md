@@ -72,7 +72,8 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
   `Paperust Cafe`, a secured `Home` and a weak `Neighbour`. As on the device when an answer comes
   in the same pass of the loop, the answer's screen shows first and then the press's own frame,
   so `Scanning...` and `Connecting...` do not show.
-- `--web PORT` serves the card with the same web file manager as the device (`paperust-web`).
+- `--web PORT` serves the card with the same web file manager as the device (`paperust-web`),
+  on a thread of its own with the device's limits.
   Requests from pages of another origin, or for another host name than `127.0.0.1` or
   `localhost`, get 403. As on the
   device, every request but the page needs the access code it prints at the start (or the one
