@@ -262,10 +262,11 @@ firmware itself.
   there (`Limits::book_with_radio`, false on `Lite`): the step that first asks for the radio
   closes the open book, its place saved, and the reader, its pages, pictures, the archive and
   parser of a layout under way and the glyph cache of a family from the card go before the
-  driver starts; when the network screen is left and the radio is off, the book opens again on
-  its place from its cached pages, under the screens that were over it. With the radio on this
-  frees about 80 KiB on the X3 for a book whose layout is under way (`just heap`). One network
-  service runs at a time. The X4 Pro keeps the book open.
+  driver starts; when the network screen is left and the driver is gone, the book opens again
+  on its place from its cached pages, under the screens that were over it. The two are never in
+  memory together, except in the remote image, whose held link keeps the driver. With the radio
+  on this frees about 80 KiB on the X3 for a book whose layout is under way (`just heap`). One
+  network service runs at a time. The X4 Pro keeps the book open.
 - Fonts are `.epdfont` files (the format is specified in paperust-fonts: version 2 is a
   directory of sections with advances in sixteenths of a pixel, kerning classes (a matrix, or
   sparse rows of the pairs that kern) and names;
