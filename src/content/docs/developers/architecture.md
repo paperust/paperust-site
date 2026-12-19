@@ -237,9 +237,17 @@ firmware itself.
   heap, no PSRAM), `Full` on the X4 Pro and the PC; the simulator runs `Lite` with `--board x3`
   or `--board x4` (except its remote mode, which only the X4 Pro runs). The features are the
   same; the profile's `Limits` hold what differs: the free block the custom sleep image waits
-  for on the C3 (112 KiB) and the requests the remote API lets wait (2 on the C3, 4 on the X4
-  Pro). Later stages add the glyph cache, the layout
-  window, image budgets and page pre-rendering.
+  for on the C3 (112 KiB), the requests the remote API lets wait (2 on the C3, 4 on the X4
+  Pro) and the entries an archive may have (4096 on the C3, 10,000 on the X4 Pro and the PC).
+  The libraries take their limits as parameters with defaults, which the application sets from
+  `Limits`; every other limit is a constant, as it is the same on every board (most decide the
+  pages, which must be the same everywhere, or only stop damaged input). Later stages add the
+  glyph cache, the layout window, image budgets and page pre-rendering.
+- A zip archive (an EPUB book too) is opened once per book into an index of 8 bytes an entry:
+  the hash of each name and where its record is. A lookup reads the one record its hash points
+  to; the directory is never kept, and no file stays open between lookups. A book of 2000 files
+  is laid out reading 347 KB of its directory instead of 41 MB, with 130 KiB less heap at the
+  peak.
 - On the X4 Pro a custom global allocator sends blocks of 16 KB and more to PSRAM and smaller
   ones to internal RAM while 64 KB of it stay free for ESP-IDF drivers; each kind of memory gives
   way to the other when it runs out. Wi-Fi and lwIP buffers also go to PSRAM.
@@ -247,7 +255,7 @@ firmware itself.
   down afterwards, so its memory returns while reading.
 - Images are decoded row by row: memory depends on the width, not the height. The PNG decoder
   needs about 43 KiB.
-- Heap peaks measured with `just heap` (above the frame buffer): about 104 to 112 KiB for the
+- Heap peaks measured with `just heap` (above the frame buffer): about 100 KiB for the
   first opening and full layout of a 1 MB EPUB novel, about 140 KiB for an EPUB with PNG images,
   and for the custom sleep image at 2048 × 3072 (above the frame and the font table) 57 KiB for a
   baseline JPEG, 77 KiB for an RGBA PNG and 103 KiB for a progressive JPEG.

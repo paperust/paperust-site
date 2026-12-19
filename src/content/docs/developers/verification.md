@@ -93,7 +93,7 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 
 | Repository | Targets |
 | --- | --- |
-| `paperust-formats` | `zip`, `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `css_book`, `epub` (the events, without layout) |
+| `paperust-formats` | `zip` (every listed name looked up again, and the archive within small limits), `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `css_book`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png` |
 | `paperust-net` | `http` (the HTTP core) |
 | `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end), `book_fb2_images`, `book_epub_images` (the same with the pictures converted) |
@@ -119,9 +119,10 @@ unclosed `<div>` took tens of megabytes. Every XML parser now caps open elements
 nix develop -c just heap
 ```
 
-runs the simulator on the X3 and X4 profiles (books, pictures, the custom sleep image at the
-largest size the reader converts) and the network sessions under valgrind massif in a
-Linux container, and writes the peak heap table to `out/heap/heap.txt`. This stands in for a
+runs the simulator on the X3 and X4 profiles (books, an EPUB of 2000 files, pictures, the
+custom sleep image at the largest size the reader converts) and the network sessions under
+valgrind massif in a Linux container, and writes the peak heap table to `out/heap/heap.txt`:
+the exact peak among 1000 snapshots, without the simulator's own copies of the shown frame. This stands in for a
 memory-limited allocator and feeds the decision on the feature set of the C3 boards.
 
 ## Golden trace

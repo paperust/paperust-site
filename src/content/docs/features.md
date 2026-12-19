@@ -18,7 +18,9 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 - FB2, also zipped as `.fb2.zip` or `.fbz`. The FB2 language picks the hyphenation patterns.
 - HTML (`.html`, `.htm`, `.xhtml`), Markdown (`.md`, `.markdown`) and plain text (`.txt`).
 - Zip archives: `.fb2.zip`, `.md.zip`, `.txt.zip`, `.html.zip` and `.fbz` open as a book when
-  they hold exactly one file of that format. Any other zip opens in the library as a folder.
+  they hold exactly one file of that format. Any other zip opens in the library as a folder. An
+  archive, an EPUB book included, may hold up to 4096 files on the X3 and X4 and up to 10,000
+  on the X4 Pro.
 - Text encodings: UTF-8, Windows-1251, KOI8-R and Windows-1252, detected per file. HTML
   respects `<meta charset>`.
 
