@@ -160,3 +160,5 @@ address the reader got on the network.
 - One connection may take at most 30 s plus 1 s per 4 KiB transferred, and one read at most
   5 s, so a slow client cannot hold the server. Clients are served one at a time on a thread of
   their own: the interface keeps working during a transfer.
+- A book open on the reader cannot be deleted, renamed or replaced from the page, nor can a
+  folder that holds it: the page shows "The book is open on the reader".

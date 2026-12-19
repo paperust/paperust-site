@@ -179,7 +179,8 @@ far), `largest block` the largest block one allocation can get. The points are `
 `with a book open` and `with the book closed` (logged on the loop's pass after the book opens
 or closes, so with its first page drawn), `before the radio`, `with the radio` (the driver up),
 `connected` (the station has its address), `with the hotspot`, `serving` (the web server
-listens on its thread, whose 16 KiB stack comes from the heap) and `without the radio` (the driver dropped).
+listens on its thread, whose 16 KiB stack comes from the heap; as the thread ends,
+`web: thread ends, N B of its 16384 B stack never used` tells how much of it was used) and `without the radio` (the driver dropped).
 
 1. Build the C3 image with these lines (`nix develop -c just fw xteink-c3`) and install
    `out/fw/paperust-xteink-c3.bin` as `/firmware.bin` through **Settings → Firmware update**

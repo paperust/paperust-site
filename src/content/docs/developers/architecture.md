@@ -138,6 +138,9 @@ given: `std::fs` on the device and in the simulator, a card in memory in the tes
   client. The web server, LocalSend, the printer and the Calibre session share one HTTP/1.1
   layer, `http_core` of paperust-net: one head parser, one body decoder (identity and chunked)
   and one buffered connection with a deadline budget, with the same head limits everywhere.
+  The service threads run at the main loop's priority, not above it. While a thread writes the
+  card, FatFs refuses to write, delete or rename a file another thread has open
+  (`CONFIG_FATFS_FS_LOCK`), and the web server leaves the open book alone.
 
 ## The loop
 
