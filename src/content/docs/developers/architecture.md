@@ -260,7 +260,8 @@ firmware itself.
 - On the C3 boards (no PSRAM) the Wi-Fi driver is brought up only when a screen needs it and torn
   down afterwards, so its memory returns while reading.
 - Fonts are `.epdfont` files (the format is specified in paperust-fonts: version 2 is a
-  directory of sections with advances in sixteenths of a pixel, kerning classes and names;
+  directory of sections with advances in sixteenths of a pixel, kerning classes (a matrix, or
+  sparse rows of the pairs that kern) and names;
   version 1 is still read). The built-in faces are read in place from flash. A family from the
   card is read in place too, its glyphs as the pages need them, through a glyph cache that its
   faces share (16 KiB on the C3, 32 KiB on the X4 Pro): the novel in such a family peaks at
