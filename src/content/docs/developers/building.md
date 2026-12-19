@@ -79,9 +79,13 @@ ESP32-S3 and the RISC-V one for the ESP32-C3, and runs natively on arm64. `cargo
 directories, the ESP-IDF build and the Cargo registry live in named Docker volumes, so only the
 first build takes several minutes.
 
-- **X4 Pro**: target `xtensa-esp32s3-espidf`, feature `x4pro`.
-- **X3 / X4**: target `riscv32imc-esp-espidf`, feature `xteink-c3`, its own `sdkconfig.c3.defaults`
-  (16 MB flash in DIO mode, no PSRAM). One image serves both boards and picks the board at start.
+One image serves each chip family; the boards are descriptors in `paperust-platform`, and the
+Cargo feature names the chip:
+
+- **X4 Pro**: target `xtensa-esp32s3-espidf`, feature `esp32s3` (`just fw x4pro`).
+- **X3 / X4**: target `riscv32imc-esp-espidf`, feature `esp32c3` (`just fw xteink-c3`), its own
+  `sdkconfig.c3.defaults` (16 MB flash in DIO mode, no PSRAM). One image serves both boards and
+  picks the board at start.
 
 Both images use the same partition table as PapyriX, `espflash save-image` turns the ELF into an
 application image, and the recipe checks that it fits the slot. See [Installing](/guides/installing/)

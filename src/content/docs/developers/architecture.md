@@ -19,10 +19,20 @@ description: The repositories of Paperust, and how the same application runs on 
 - **Drivers over `embedded-hal` 1.0.** The panel bus takes an exclusive `SpiBus` with a chip-select
   `OutputPin`, and the drivers use `OutputPin`, `InputPin` and `DelayNs`, so their command
   sequences are checked on the PC against a recording mock.
-- **Boards as Cargo features**, not preprocessor targets: `x4pro`, and `xteink-c3` for one image
-  that serves the X3 and the X4.
-- **No `unsafe`** in the library crates (`unsafe_code = "forbid"`). In the firmware it appears
-  only in calls into ESP-IDF, each with a `SAFETY` comment.
+- **Boards as data, one image per chip family.** A descriptor per board
+  (`paperust_platform::board::Descriptor`) holds what differs between the boards: the chip, the
+  panel, touch, the front light, the real-time clock, the memory profile, the pins the firmware
+  drives by number and the power policy (battery source, sign of external power, what the power
+  rail holds in sleep). The code reads these values instead of asking which board it runs on, so
+  a new board is a descriptor, plus a panel driver if its panel is new. The Cargo features name
+  the chip family: `esp32s3` for the X4 Pro, and `esp32c3` for one image that serves the X3
+  and the X4 and tells them apart at start. The X4 Pro is the only S3 board, so its image takes
+  it from the descriptors when it is built; a second S3 board fails that build until the image
+  chooses at start too.
+- **No `unsafe`** in the library crates (`unsafe_code = "forbid"`). In the firmware it is
+  confined to one module, `esp_sys_ext`: safe wrappers of the ESP-IDF calls, each with the
+  invariant that makes it safe in a `SAFETY` comment. The crate roots deny `unsafe_code` and
+  allow it for that module only.
 - **Fixed limits.** Every buffer that depends on input has a documented limit; there is no
   `unwrap` or unchecked index on file data.
 
@@ -78,7 +88,7 @@ crates/paperust-runtime        the loop of the reader over the Host trait, for b
 crates/paperust-ui             UI elements and widgets (the list, the dialog, the status line), the theme, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
 crates/paperust-hal            hardware traits: Clock, Storage (the card), and RefreshMode of paperust-epd
-crates/paperust-platform       boards and their memory profile, input, touch, battery, clock time, front light, firmware image check
+crates/paperust-platform       boards as data (pins, panel, power policy, memory profile), input, touch, battery, clock time, front light, firmware image check
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
 crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames
