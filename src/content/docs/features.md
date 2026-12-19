@@ -50,8 +50,12 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 
 - Hyphenation from explicit hyphens and Liang patterns for English, French, German, Russian,
   Spanish, Italian and Ukrainian. TXT and Markdown pick the language from the first 4 KiB of text.
-- 15 built-in font faces. Font families from the card in `.epdfont` format, chosen separately
-  for each font size.
+- 15 built-in font faces. Font families from the card in `.epdfont` format (version 1 or 2),
+  chosen separately for each font size. A family is read from the card in place, its glyphs as
+  the pages need them through a glyph cache of 16 KiB (32 KiB on the X4 Pro), not loaded into
+  memory whole; if the card is removed while it is in use, the book opens again with the
+  built-in font. Version 2 also has advances in sixteenths of a pixel and kerning, which the
+  built-in reader faces carry; the layout does not use them yet.
 - Thai clusters and Arabic shaping with a simplified right-to-left layout.
 - Optional text smoothing: grayscale edges in two extra panel passes.
 

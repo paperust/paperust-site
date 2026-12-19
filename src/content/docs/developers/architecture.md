@@ -238,11 +238,12 @@ firmware itself.
   or `--board x4` (except its remote mode, which only the X4 Pro runs). The features are the
   same; the profile's `Limits` hold what differs: the free block the custom sleep image waits
   for on the C3 (112 KiB), the requests the remote API lets wait (2 on the C3, 4 on the X4
-  Pro) and the entries an archive may have (4096 on the C3, 10,000 on the X4 Pro and the PC).
+  Pro), the entries an archive may have (4096 on the C3, 10,000 on the X4 Pro and the PC) and
+  the glyph cache of a font family from the card (16 KiB on the C3, 32 KiB on the X4 Pro).
   The libraries take their limits as parameters with defaults, which the application sets from
   `Limits`; every other limit is a constant, as it is the same on every board (most decide the
   pages, which must be the same everywhere, or only stop damaged input). Later stages add the
-  glyph cache, the layout window, image budgets and page pre-rendering.
+  layout window, image budgets and page pre-rendering.
 - A zip archive (an EPUB book too) is opened once per book into an index of 8 bytes an entry:
   the hash of each name and where its record is. A lookup reads the records with that hash
   (one, but for a collision; at most four) and compares their names; the directory is never
@@ -254,6 +255,13 @@ firmware itself.
   way to the other when it runs out. Wi-Fi and lwIP buffers also go to PSRAM.
 - On the C3 boards (no PSRAM) the Wi-Fi driver is brought up only when a screen needs it and torn
   down afterwards, so its memory returns while reading.
+- Fonts are `.epdfont` files (the format is specified in paperust-fonts: version 2 is a
+  directory of sections with advances in sixteenths of a pixel, kerning classes and names;
+  version 1 is still read). The built-in faces are read in place from flash. A family from the
+  card is read in place too, its glyphs as the pages need them, through a glyph cache that its
+  faces share (16 KiB on the C3, 32 KiB on the X4 Pro): the novel in such a family peaks at
+  170 KiB of heap on the X3, where reading the family whole took 432 KiB. If its file stops
+  reading, the book opens again with the built-in font.
 - Images are decoded row by row: memory depends on the width, not the height. The PNG decoder
   needs about 43 KiB.
 - Heap peaks measured with `just heap` (above the frame buffer): about 100 KiB for the

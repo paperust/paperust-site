@@ -100,7 +100,7 @@ reads it, replacing a face of the same family only when the upload is complete. 
 starts with its regular face; its name is at most 31 bytes, without leading or trailing spaces,
 a trailing dot, or the characters a file name cannot have. The reader offers at most 64
 families, so a new one is refused when 64 exist. A font file is at most 4 MiB and must start
-with the `.epdfont` header. The bold face or a whole family can be deleted; a family folder
+with the `.epdfont` header (version 1 or 2). The bold face or a whole family can be deleted; a family folder
 that holds other files is kept.
 
 A new family shows up in **Settings > Font** the next time the settings screen opens, without a

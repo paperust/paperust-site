@@ -24,7 +24,7 @@ repository keeps the snapshots its tests read:
 | `paperust-epd` | panel bus traces (`testdata/golden/epd`) |
 | `paperust-drivers` | BQ27220 capacity writes (the `ORACLE_*` constants of the `bq27220` tests) |
 | `paperust-image` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
-| `paperust` | page layout of the test books (`paperust-app`, `testdata/pages`, and page digests in its `tests/`), PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), the built-in fonts (`paperust-builtin-fonts`, `assets/`) |
+| `paperust` | page layout of the test books (`paperust-app`, `testdata/pages`, and page digests in its `tests/`), PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), the built-in fonts (`paperust-builtin-fonts`, `assets/`; converted to `.epdfont` version 2 with the same bitmaps and whole advances, so no page digest, snapshot or golden frame changed) |
 
 Tests that need the data of another repository (the books of `paperust-formats` and the
 generated books of its `tests/corpus/mod.rs`, the images of `paperust-image`) read it from the
@@ -97,15 +97,15 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 | `paperust-image` | `jpeg`, `png` |
 | `paperust-net` | `http` (the HTTP core) |
 | `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end), `book_fb2_images`, `book_epub_images` (the same with the pictures converted) |
-| `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (through the renderer) |
+| `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (`.epdfont` version 1 and 2 read from memory and in place through a glyph cache of 4 KiB, kerning, names, and drawing with whole and fine spacing through the renderer) |
 | `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
 
 - `cargo fuzz` runs on the stable `rustc` of the dev shell through `RUSTC_BOOTSTRAP=1`, without a
   sanitizer: the crates have no `unsafe` code, so the fuzzer looks for panics, hangs and memory
   growth.
 - Memory is capped at 256 MB (`-rss_limit_mb`) and each input at 10 s (`-timeout`).
-- Seeds come from the test books (including the hostile ones), images and fonts (no fonts for
-  `paperust-formats`); the `http` targets have no seed corpus and start from an empty one; new
+- Seeds come from the test books (including the hostile ones), images and fonts (the built-in
+  faces of version 2 and a face of version 1; no fonts for `paperust-formats`); the `http` targets have no seed corpus and start from an empty one; new
   inputs go to
   `fuzz/corpus/<target>`, findings to `fuzz/artifacts/<target>` and logs to `fuzz/logs`.
 
@@ -119,8 +119,8 @@ unclosed `<div>` took tens of megabytes. Every XML parser now caps open elements
 nix develop -c just heap
 ```
 
-runs the simulator on the X3 and X4 profiles (books, an EPUB of 2000 files, pictures, the
-custom sleep image at the largest size the reader converts) and the network sessions under
+runs the simulator on the X3 and X4 profiles (books, an EPUB of 2000 files, pictures, a novel
+in a font family from the card, the custom sleep image at the largest size the reader converts) and the network sessions under
 valgrind massif in a Linux container, and writes the peak heap table to `out/heap/heap.txt`:
 the exact peak among 1000 snapshots, without the simulator's own copies of the shown frame. This stands in for a
 memory-limited allocator and feeds the decision on the feature set of the C3 boards.
