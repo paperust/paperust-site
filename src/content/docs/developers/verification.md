@@ -67,7 +67,11 @@ Where Paperust changes behaviour on purpose, the snapshots are regenerated from 
 `just bless` (the tests write their output over the snapshots when `PAPERUST_BLESS` is `1`) and
 the change is reviewed in the diff. So far: the layout measures words as the device draws them
 and hyphenates plain text with the hyphenation setting, so the page snapshots are the Rust
-layout's own; PNG colours turn gray by the full BT.601 formula instead of truncating each channel.
+layout's own, and since layout version 3 they have its widow and orphan control; PNG colours
+turn gray by the full BT.601 formula instead of truncating each channel. A change of layout
+version is checked rule by rule: `tests/typesetting.rs` of `paperust-app` lays out every book of
+the corpus with each rule alone and checks that the text is the same, that the rule changes only
+what it should, and that places saved before open on their words.
 
 ## Hostile books
 

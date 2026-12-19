@@ -183,8 +183,11 @@ which add the board, the network held from the start and an mDNS name.
    chapters of an EPUB book come from its table of contents, on the pages the `Paginator` binds
    to their anchors. `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
-2. **Layout**: greedy line filling with hyphenation, justification, first-line indent and
-   right-to-left text, in windows of 512 words, as in PapyriX.
+2. **Layout**: greedy line filling with hyphenation, justification that spreads the leftover
+   pixels, a first-line indent before the first word and right-to-left text, in windows of 512
+   words; the `Paginator` keeps widows and orphans off page edges and headings with the block
+   after them. Each typesetting rule is a switch of `Typesetting`, so tests compare a rule with
+   the pages of the layout version before it (`LAYOUT_VERSION` 3).
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin`, one append-only file
    of parts (the pages of one file of the source: one part for a plain book, one per EPUB document,
    a spine item), with the chapter list in `sections.txt` and the place in `position.txt`. The file
