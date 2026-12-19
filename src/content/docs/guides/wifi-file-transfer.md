@@ -104,8 +104,8 @@ with the `.epdfont` header (version 1 or 2). The bold face or a whole family can
 that holds other files is kept.
 
 A new family shows up in **Settings > Font** the next time the settings screen opens, without a
-restart. New files of the family in use are loaded at the next start, or when the family is
-chosen again.
+restart. New files of the family in use are read when the next book opens: while the web server
+runs no book is open, so the reader holds no font file then.
 
 ### Sleep image
 
