@@ -244,8 +244,9 @@ firmware itself.
   pages, which must be the same everywhere, or only stop damaged input). Later stages add the
   glyph cache, the layout window, image budgets and page pre-rendering.
 - A zip archive (an EPUB book too) is opened once per book into an index of 8 bytes an entry:
-  the hash of each name and where its record is. A lookup reads the one record its hash points
-  to; the directory is never kept, and no file stays open between lookups. A book of 2000 files
+  the hash of each name and where its record is. A lookup reads the records with that hash
+  (one, but for a collision; at most four) and compares their names; the directory is never
+  kept, and no file stays open between lookups. A book of 2000 files
   is laid out reading 347 KB of its directory instead of 41 MB, with 130 KiB less heap at the
   peak.
 - On the X4 Pro a custom global allocator sends blocks of 16 KB and more to PSRAM and smaller
