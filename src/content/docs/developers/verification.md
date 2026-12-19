@@ -145,6 +145,18 @@ frame. A change is compared with `main` screen by screen, and each difference it
 explained. The commit's simulator is built with the libraries of its time; everything goes to
 `out/golden/` (`tools/golden/README.md` in the firmware repository).
 
+## File locking
+
+The firmware builds FatFs with `CONFIG_FATFS_FS_LOCK`: a file open for writing is not opened
+again, an open file is not opened for writing, and an open file or folder is not deleted or
+renamed; the call fails with `EACCES`, as the FAT VFS of ESP-IDF maps `FR_LOCKED`. The web
+server, Calibre, LocalSend and the printer write the card from their own threads while the
+reader reads it, and the lock keeps them from writing under an open file. `tools/fatlock` in
+the firmware repository holds the same rules on the PC: a library preloaded into the test
+binaries (`just test`, `just check`), the simulator (`just sim`, `just remote-smoke`) and the
+simulator under the golden trace, which reports every refusal on stderr. `PAPERUST_FATLOCK=0`
+turns it off; the limit on files open at once is not emulated.
+
 ## Remote tests
 
 The remote image (`paperust-remote`, `docs/REMOTE.md` in the firmware repository) drives the

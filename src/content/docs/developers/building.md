@@ -32,7 +32,7 @@ nix develop -c just check       # or run one command in it
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------- |
 | `just siblings`                  | install the shared Cargo `[patch]` configuration above the checkouts                                       |
 | `just check`                     | `cargo fmt --check`, `cargo clippy -D warnings` (also with the simulator window), `cargo test --workspace` |
-| `just test`                      | `cargo test --workspace`                                                                                   |
+| `just test`                      | `cargo test --workspace`; here and in `just check` with the FatFs file locking of `tools/fatlock`          |
 | `just sim [board] [args]`        | the [simulator](/developers/simulator/), headless                                                          |
 | `just sim-window [board] [args]` | the simulator in a window                                                                                  |
 | `just fuzz [seconds] [targets]`  | [fuzzing](/developers/verification/#fuzzing)                                                               |
