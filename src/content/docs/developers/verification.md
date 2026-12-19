@@ -22,7 +22,7 @@ repository keeps the snapshots its tests read:
 | `paperust-hyphen` | hyphenation tries (`assets/`) and break points (`testdata/golden/hyphen`) |
 | `paperust-text` | NFC and shaping (`testdata/golden/text`) |
 | `paperust-epd` | panel bus traces (`testdata/golden/epd`) |
-| `paperust-drivers` | BQ27220 capacity writes (the `ORACLE_*` constants of the `bq27220` tests) |
+| `paperust-drivers` | BQ27220 capacity writes (the `ORACLE_*` constants of the `bq27220` tests); its register reads are tested on a fake bus too, at the edges of their conversions and with one refused read at a time |
 | `paperust-image` | BMP, JPEG and PNG conversions and their frames (`testdata/golden/images`) |
 | `paperust` | page layout of the test books (`paperust-app`, `testdata/pages`, and page digests in its `tests/`), PapyriX settings files (`paperust-app`, `testdata/papyrix`), UI element scenes (`paperust-ui`, `testdata/golden/ui`), text scenarios (`paperust-gfx`, `testdata/golden/gfx`), the built-in fonts (`paperust-builtin-fonts`, `assets/`; `.epdfont` version 2 with the same bitmaps and whole advances as version 1, the reader faces with the fractional advances and kerning of Roboto, reproduced byte for byte by `just fonts-check`) |
 
