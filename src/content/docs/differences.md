@@ -64,6 +64,10 @@ here; see [Related projects](/related/).
 - **HTML**: a long paragraph is laid out in full lines (PapyriX cuts it at 750 words, at the
   read-buffer boundary); nesting deeper than 100 is read as text (PapyriX stops reading the
   chapter); a markup error ends the document with the text read so far.
+- **CSS** goes beyond the `tag`, `.class` and `tag.class` selectors of PapyriX: ids, an ancestor
+  before the selector, specificity and `!important`, and `text-indent`, page breaks,
+  `white-space` and `display: block` and `inline`, so the pages of an EPUB book whose style
+  sheet uses them differ. A style sheet compiles once per book, at most 512 selectors.
 - **EPUB**: an `href` is also looked up with `%XX` decoded and `.` segments dropped; of several
   `dc:title` the first one wins (PapyriX joins them).
 - **Zip integrity.** Each entry read to the end is checked against the CRC-32 of the central

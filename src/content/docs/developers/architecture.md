@@ -181,7 +181,11 @@ which add the board, the network held from the start and an mDNS name.
    of the `paperust` repository). A parser hands the pictures it finds to an `ImageSink` of the
    app, which converts them for the page with `paperust-image`; the `Paginator` places them. The
    chapters of an EPUB book come from its table of contents, on the pages the `Paginator` binds
-   to their anchors. `paperust-formats` needs no fonts and no layout: it depends only on
+   to their anchors. The style sheets of an EPUB book compile once into selectors matched by
+   hashes against the open elements, and CSS reaches the `Paginator` only as block properties
+   (alignment, insets, the first-line indent, a page break before the block); each part is a
+   switch of `CssRules`, so tests compare it with the pages of the parser version before it
+   (`PARSER_VERSION` 2). `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
 2. **Layout**: greedy line filling with hyphenation, justification that spreads the leftover
    pixels, a first-line indent before the first word and right-to-left text, in windows of 512

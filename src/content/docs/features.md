@@ -37,8 +37,12 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   were on, and a bookmark leads to its words.
 - Four reading orientations. Only the book page turns; lists and menus stay in portrait.
 - A light or dark theme: the dark one shows every screen but the sleep screen white on black.
-- CSS: `tag`, `.class` and `tag.class` selectors; `text-align`, `font-style`, `font-weight`,
-  `direction`, margins, paddings, `display: none` and the `style` attribute.
+- CSS: selectors of a tag or `*`, classes and an id, with one ancestor before them (`div.poem p`,
+  `ol > li`), applied by specificity and order, then the `style` attribute, then `!important`;
+  `text-align`, `font-style`, `font-weight`, `direction`, margins, paddings, `text-indent`,
+  `break-before`, `break-after` and `page-break-*`, `white-space` (`pre`, `pre-wrap`, `pre-line`,
+  `nowrap`) and `display` (`none`, `block`, `inline`). Other selectors are left out rather than
+  applied too widely; `font-size` and `line-height` are not read yet.
 
 **Text**
 
