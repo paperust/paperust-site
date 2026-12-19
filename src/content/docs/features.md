@@ -54,9 +54,16 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   chosen separately for each font size. A family is read from the card in place, its glyphs as
   the pages need them through a glyph cache of 16 KiB (32 KiB on the X4 Pro), not loaded into
   memory whole; if the card is removed while it is in use, the book opens again with the
-  built-in font. Version 2 also has advances in sixteenths of a pixel, which the built-in
-  reader faces carry, and kerning; the layout does not use them yet.
-- Thai clusters and Arabic shaping with a simplified right-to-left layout.
+  built-in font. Version 2 also has advances in sixteenths of a pixel and kerning, which the
+  built-in reader faces carry and the layout uses: letters evenly spaced, kerned pairs such as
+  `AV` and `To` closer. A word is measured and drawn by the same shaper.
+- Right-to-left and mixed text by bidi (UAX #9, without explicit embeddings): Arabic and Hebrew
+  read from the right, Latin words and numbers among them from the left, brackets mirrored.
+  Arabic letters are joined; Thai is drawn in clusters.
+- Chinese, Japanese and Korean text breaks between characters with kinsoku (no line starts
+  with closing punctuation or a small kana, none ends with opening punctuation), without spaces
+  between the characters. The built-in faces have no CJK or Hebrew glyphs; a font from the card
+  gives them.
 - Optional text smoothing: grayscale edges in two extra panel passes.
 
 **Images**

@@ -62,7 +62,9 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Reading settings: font size, alignment, line spacing, first-line indent, hyphenation, page
       margins (not yet verified on a device)
 - [x] Fonts from the SD card, a family per font size (not yet verified on a device)
-- [x] Thai clusters and Arabic shaping with simplified right-to-left text (not yet verified on a
+- [x] Thai clusters and Arabic shaping; right-to-left and mixed text by bidi; CJK line breaking
+      with kinsoku (not yet verified on a device)
+- [x] Fractional advances and kerning of the built-in reader faces (not yet verified on a
       device)
 - [x] Text smoothing with gray panel passes (not yet verified on a device)
 - [x] Four reading orientations (not yet verified on a device)

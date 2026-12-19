@@ -41,8 +41,8 @@ could use have repositories of their own, so that each builds, tests and fuzzes 
 | [paperust-doc](https://github.com/paperust/paperust-doc) | A resumable stream of document events between book parsers and page layout |
 | [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination of document events, and the `ContentParser` trait |
 | [paperust-hyphen](https://github.com/paperust/paperust-hyphen) | Hyphenation at explicit hyphens and by Liang patterns for seven languages |
-| [paperust-fonts](https://github.com/paperust/paperust-fonts) | The `.epdfont` font format and font families |
-| [paperust-text](https://github.com/paperust/paperust-text) | UTF-8 decoding of untrusted text, NFC composition, Thai and Arabic shaping, and language detection for hyphenation |
+| [paperust-fonts](https://github.com/paperust/paperust-fonts) | The `.epdfont` font format, font families and a shaper |
+| [paperust-text](https://github.com/paperust/paperust-text) | UTF-8 decoding of untrusted text, NFC composition, Thai and Arabic shaping, bidi and line breaking, and language detection for hyphenation |
 | [paperust-epd](https://github.com/paperust/paperust-epd) | E-paper panel bus, panel probe and drivers: UC8279 and UC8179 (X4 Pro), UC8279 and UC8253 (X3), SSD1677 (X4) |
 | [paperust-drivers](https://github.com/paperust/paperust-drivers) | Drivers for the I2C chips of Xteink readers: GT911 touch, BQ27220 and CW2017 fuel gauges, BM8563 and DS3231 real-time clocks |
 | [paperust-image](https://github.com/paperust/paperust-image) | BMP, baseline and progressive JPEG and PNG decoding, with dithering and scaling row by row |
@@ -188,10 +188,14 @@ which add the board, the network held from the start and an mDNS name.
    (`PARSER_VERSION` 2). `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
 2. **Layout**: greedy line filling with hyphenation, justification that spreads the leftover
-   pixels, a first-line indent before the first word and right-to-left text, in windows of 512
-   words; the `Paginator` keeps widows and orphans off page edges and headings with the block
-   after them. Each typesetting rule is a switch of `Typesetting`, so tests compare a rule with
-   the pages of the layout version before it (`LAYOUT_VERSION` 3).
+   pixels, a first-line indent before the first word, bidi (the words of a paragraph resolved
+   into levels by UAX #9 of `paperust-text`, each line reordered) and CJK line breaks with
+   kinsoku (UAX #14), in windows of 512 words; the `Paginator` keeps widows and orphans off page
+   edges and headings with the block after them. Words are measured with the `Shaper` of
+   `paperust-fonts` (fractional advances, kerning, joined Arabic, right-to-left runs) that the
+   renderer draws them with, so the two cannot drift. Each typesetting rule is a switch of
+   `Typesetting`, so tests compare a rule with the pages of the layout version before it
+   (`LAYOUT_VERSION` 4).
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin`, one append-only file
    of parts (the pages of one file of the source: one part for a plain book, one per EPUB document,
    a spine item), with the chapter list in `sections.txt` and the place in `position.txt`. The file

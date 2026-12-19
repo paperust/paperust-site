@@ -86,7 +86,11 @@ here; see [Related projects](/related/).
   line alone at the top, and a heading goes to the next page with the text after it; PapyriX
   does neither. The first-line
   indent is a space before the line, on the right in right-to-left text, not spaces inside the
-  first word.
+  first word. Words are spaced by fractional advances and kerning, which PapyriX's fonts do not
+  have.
+- **Right-to-left and CJK text.** Mixed right-to-left and left-to-right lines are ordered by
+  bidi, and CJK text breaks by kinsoku without spaces between characters. PapyriX only flips the
+  alignment of right-to-left text and treats every CJK character as a word.
 - **Page margins** setting (Narrow, Normal, Wide). PapyriX has no such setting.
 - **Home screen metadata.** Unknown entities such as `&mdash;` in an FB2 description are skipped
   (expat rejects the whole description); an unreadable EPUB is named after its file (PapyriX
