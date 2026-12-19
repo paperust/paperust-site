@@ -85,6 +85,11 @@ The X4 has no clock chip, so it has no clock asleep.
 
 Back returns to the settings, on the Sync time row.
 
+On the X3 and X4 a book open under the settings is closed while Wi-Fi is on, to free its memory
+for the radio. After Back the screen shows `Opening the book` and `Wi-Fi is off: back to your
+page` for a moment, then the settings, with the book on the same page. If the device sleeps
+meanwhile, it wakes on that page. The X4 Pro keeps the book open.
+
 The servers are those of PapyriX, `pool.ntp.org` and `time.nist.gov`, up to two addresses each,
 3 s per address and 10 s in total. Replies are checked: the reply must answer this request, come
 from a synchronised server (stratum 1 to 15) and carry a time between 2025 and 2099. The time is

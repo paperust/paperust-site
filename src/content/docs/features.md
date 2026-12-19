@@ -122,6 +122,9 @@ All network features are not yet checked on a device.
 - **Printer**: a driverless IPP printer with an mDNS announcement. Each page is shown on the
   screen and kept in `/printouts`. See [Printing](/guides/printing/).
 - **Time sync** over NTP from the settings. See [Clock and time sync](/guides/clock/).
+- **One network service at a time.** On the X3 and X4 the open book is closed while Wi-Fi is on,
+  so that the book and the radio never share the memory, and reopens at your place when Wi-Fi
+  goes off; the X4 Pro keeps it open.
 
 ## Power and clock
 

@@ -26,7 +26,7 @@ adds the `window` feature and `--window`.
 | `--script STEPS`        | comma-separated steps, see below                                                             |
 | `--plugged UTC`         | external power connected, the time of day in UTC seconds at the start: sleep shows the clock |
 | `--ntp SERVER`          | an NTP server a time sync really asks; repeatable. Without one the sync fails                |
-| `--web PORT`            | after the script, serve the card over HTTP on `127.0.0.1:PORT` until stopped                 |
+| `--web PORT`            | after the script, serve the card on `127.0.0.1:PORT` until stopped, the reader kept as it is |
 | `--web-code CODE`       | the access code of `--web` instead of a random one (for scripts)                             |
 | `--window`              | interactive window (needs the `window` feature)                                              |
 | `--remote PORT`         | instead of a script: the remote image on `127.0.0.1:PORT` (0: any free port), see below      |
@@ -77,7 +77,8 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
   `localhost`, get 403. As on the
   device, every request but the page needs the access code it prints at the start (or the one
   of `--web-code`). `tools/web/WebServerSmoke.py --host 127.0.0.1 --port PORT --code CODE` runs
-  against it.
+  against it. The reader stays as the script left it while the card is served, so its memory and
+  the server's add up as on the device (`just heap` measures them so).
 - Calibre is answered with `Calibre not found`; there are no LocalSend senders or print clients.
   Those exchanges are tested against fake peers on `127.0.0.1` in the `paperust-net` tests.
 - `--ntp SERVER` makes a real SNTP request with the device's own client; its time becomes the

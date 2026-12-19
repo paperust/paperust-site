@@ -84,7 +84,7 @@ crates/paperust-web            the web file manager: the routes of the web serve
 crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator: a simulated board under the runtime
-tools/golden                   the golden trace: every screen of 949 simulator scripts against a commit of main
+tools/golden                   the golden trace: every screen of 973 simulator scripts against a commit of main
 tools/heap                     heap measurements under valgrind
 tools/otadata.py               builds and decodes the OTA boot-slot selector
 tools/web                      HTTP limit and load checks of the web server on a reader
@@ -258,7 +258,14 @@ firmware itself.
   ones to internal RAM while 64 KB of it stay free for ESP-IDF drivers; each kind of memory gives
   way to the other when it runs out. Wi-Fi and lwIP buffers also go to PSRAM.
 - On the C3 boards (no PSRAM) the Wi-Fi driver is brought up only when a screen needs it and torn
-  down afterwards, so its memory returns while reading.
+  down afterwards, so its memory returns while reading. Reading and the network are exclusive
+  there (`Limits::book_with_radio`, false on `Lite`): the step that first asks for the radio
+  closes the open book, its place saved, and the reader, its pages, pictures, the archive and
+  parser of a layout under way and the glyph cache of a family from the card go before the
+  driver starts; when the network screen is left and the radio is off, the book opens again on
+  its place from its cached pages, under the screens that were over it. With the radio on this
+  frees about 80 KiB on the X3 for a book whose layout is under way (`just heap`). One network
+  service runs at a time. The X4 Pro keeps the book open.
 - Fonts are `.epdfont` files (the format is specified in paperust-fonts: version 2 is a
   directory of sections with advances in sixteenths of a pixel, kerning classes (a matrix, or
   sparse rows of the pairs that kern) and names;
