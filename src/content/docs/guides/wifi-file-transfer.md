@@ -125,11 +125,11 @@ Choose **Settings > Sleep screen > Custom image** on the reader. At a later slee
 (not the one that ends the transfer) it converts the picture for its screen (black and white,
 fitted to the screen of the board, centred on white) into `/.config/paperust/sleep/frame.bmp`,
 and later sleeps show that frame at once; until then the sleep screen is the one of **Cover**.
-`sleep/frame.src` records the picture's size and time and the screen it was made for, so a
-card moved to another board gets a new frame. A new picture or its removal deletes both. A
-picture the reader cannot convert (larger than 2048 × 3072 pixels, a progressive JPEG over
-512 KiB, damaged) is not tried again and leaves the sleep screen of **Cover**: the cover of the
-last book, or `Sleeping`.
+`sleep/frame.src` records the picture's size and time, the screen it was made for and the
+memory budget of the conversion, so a card moved to another board gets a new frame. A new
+picture or its removal deletes both. A picture the reader cannot convert (damaged, or over the
+board's budget: larger than 2048 × 3072 pixels on the X3 and X4) is not tried again on that
+board and leaves the sleep screen of **Cover**: the cover of the last book, or `Sleeping`.
 
 `GET /api/status` answers with the device status. Scripts send the code in an
 `X-Paperust-Code` header, for example `curl -H "X-Paperust-Code: <code>" http://<ip>/api/status`.

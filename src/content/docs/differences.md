@@ -118,7 +118,11 @@ here; see [Related projects](/related/).
 - **Covers** are always 1-bit. An EPUB inside another archive is unpacked to a temporary file to
   find its cover.
 - **Failed images.** There is no retry flag: a chapter that hit a temporary card error is not
-  rebuilt.
+  rebuilt. A picture that fails leaves a marker with its cause; one that was only over the
+  memory budget is tried again on a board with a larger one, and so are covers. Pages laid out
+  under the earlier rules are laid out again once, so pictures that now convert appear.
+- **Home-screen thumbnail.** It is made in idle time and stops at the first button press, to be
+  made at the next idle time.
 
 ## Reading screens
 
