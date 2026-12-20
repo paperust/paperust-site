@@ -91,26 +91,35 @@ thread, so a hang inside one call is caught too.
 
 ## Fuzzing
 
-Each repository fuzzes the code it owns with `just fuzz` (every target for 300 s in parallel)
-or `just fuzz 60 TARGET…` (named targets for 60 s):
+Each repository fuzzes the code it owns with `just fuzz` (every target for 300 s in parallel),
+`just fuzz 60 TARGET…` (named targets for 60 s) or `just fuzz-all SECONDS` (every target for
+SECONDS, the recipe the CI is to run with a short budget once it runs). Every parser of bytes
+from the network has a target:
 
 | Repository | Targets |
 | --- | --- |
 | `paperust-formats` | `zip` (every listed name looked up again, and the archive within small limits), `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `css_book`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png` |
-| `paperust-net` | `head` (the head parser of the HTTP core, whole and read in pieces), `chunked` (the chunk decoder, whole, in pieces and in place), `http` (the web server), `mdns` (the mDNS packet parser with its compression pointers, and the responder answering any packet) |
+| `paperust-net` | `head` (the head parser of the HTTP core, whole and read in pieces), `chunked` (the chunk decoder, whole, in pieces and in place), `http` (the web server: request line, headers, query, multipart forms), `mdns` (the mDNS packet parser with its compression pointers, and the responder answering any packet), `ipp` (the printer end to end: attributes, then URF or PWG raster through the scaler; every row in the letterbox, every response parses again), `ipp_attributes` (the IPP request parser, and requests the response writer encodes parsed back), `raster` (the URF and PWG decoder, and pages encoded by the target decoded back), `localsend_json` (the prepare-upload body, and its entries written back as JSON), `localsend_query` (the route and query of a LocalSend request target), `calibre` (a Calibre session over an in-memory card: replies well formed, files closed and inside the books folder), `calibre_json` (the Calibre key search, deletions, error texts, book metadata, the discovery answer), `sntp` (the SNTP answer), `names` (names and paths from a browser) |
 | `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end), `book_fb2_images`, `book_epub_images` (the same with the pictures converted) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (`.epdfont` version 1 and 2 read from memory and in place through a glyph cache of 4 KiB, kerning, names, and drawing with whole and fine spacing through the renderer), `shape` (hostile text through bidi, line breaking and the shaper, measured and drawn as the reader does) |
 | `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
+| `paperust` (`crates/paperust-platform/fuzz`) | `firmware` (the check of an update image and its signature, on arbitrary bytes and on images it lays out and signs: the same verdict read whole and in pieces, the slot written with exactly the bytes checked, a byte changed after signing refused) |
+| `paperust` (`crates/paperust-remote/fuzz`) | `remote_rle` (the PackBits decoder of a frame uploaded in display mode), `remote_script` (the input script of the remote API) |
 
 - `cargo fuzz` runs on the stable `rustc` of the dev shell through `RUSTC_BOOTSTRAP=1`, without a
   sanitizer: the crates have no `unsafe` code, so the fuzzer looks for panics, hangs and memory
   growth.
 - Memory is capped at 256 MB (`-rss_limit_mb`) and each input at 10 s (`-timeout`).
 - Seeds come from the test books (including the hostile ones), images and fonts (the built-in
-  faces of version 2 and a face of version 1; no fonts for `paperust-formats`); the `http` targets have no seed corpus and start from an empty one; new
-  inputs go to
-  `fuzz/corpus/<target>`, findings to `fuzz/artifacts/<target>` and logs to `fuzz/logs`.
+  faces of version 2 and a face of version 1; no fonts for `paperust-formats`); the network
+  targets and the firmware and remote targets get theirs from `fuzz/seeds.py`, which writes the
+  test vectors of their crate to `fuzz/seeds/<target>`; the `http` target of paperust-web starts
+  from an empty corpus. New inputs go to `fuzz/corpus/<target>`, findings to
+  `fuzz/artifacts/<target>` and logs to `fuzz/logs`.
+- Most targets read their input in pieces of a size its first byte picks and check that the
+  pieces change nothing, and check cheap invariants: fields within their buffers, every page
+  ended, every reply well formed, and round trips where an encoder exists.
 
 A finding of the fuzzer: `quick-xml` keeps the names of all open elements, so a document of a million
 unclosed `<div>` took tens of megabytes. Every XML parser now caps open elements at 10 000 or

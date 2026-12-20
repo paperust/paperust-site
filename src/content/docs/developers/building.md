@@ -36,6 +36,7 @@ nix develop -c just check       # or run one command in it
 | `just sim [board] [args]`        | the [simulator](/developers/simulator/), headless                                                          |
 | `just sim-window [board] [args]` | the simulator in a window                                                                                  |
 | `just fuzz [seconds] [targets]`  | [fuzzing](/developers/verification/#fuzzing)                                                               |
+| `just fuzz-all [seconds]`        | every fuzz target for the given time (120 s by default), as the CI is to run them                          |
 | `just heap`                      | peak heap under valgrind in a container; the table goes to `out/heap/heap.txt`                             |
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
 | `just fw-remote [board]`         | the [remote image](/guides/remote/) of the board: `out/fw/paperust-<board>-remote.bin`                     |

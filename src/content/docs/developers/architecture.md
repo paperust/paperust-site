@@ -88,10 +88,10 @@ crates/paperust-runtime        the loop of the reader over the Host trait, for b
 crates/paperust-ui             UI elements and widgets (the list, the dialog, the status line), the theme, the keyboard, the home and clock views, QR codes
 crates/paperust-gfx            the renderer on the 1-bit frame buffer, in four orientations (fuzz/: fuzz targets)
 crates/paperust-hal            hardware traits: Clock, Storage (the card), and RefreshMode of paperust-epd
-crates/paperust-platform       boards as data (pins, panel, power policy, memory profile), input, touch, battery, clock time, front light, firmware image check
+crates/paperust-platform       boards as data (pins, panel, power policy, memory profile), input, touch, battery, clock time, front light, firmware image check (fuzz/: fuzz target)
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
-crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames
+crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames (fuzz/: fuzz targets)
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator: a simulated board under the runtime
 tools/golden                   the golden trace: every screen of 973 simulator scripts against a commit of main
