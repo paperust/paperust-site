@@ -66,6 +66,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
       with kinsoku (not yet verified on a device)
 - [x] Fractional advances and kerning of the built-in reader faces (not yet verified on a
       device)
+- [x] Headings one or two sizes up, CSS font sizes, line heights and small capitals at the
+      sizes of the built-in reader face (not yet verified on a device)
 - [x] Text smoothing with gray panel passes (not yet verified on a device)
 - [x] Four reading orientations (not yet verified on a device)
 

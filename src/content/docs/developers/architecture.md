@@ -200,19 +200,22 @@ which add the board, the network held from the start and an mDNS name.
    chapters of an EPUB book come from its table of contents, on the pages the `Paginator` binds
    to their anchors. The style sheets of an EPUB book compile once into selectors matched by
    hashes against the open elements, and CSS reaches the `Paginator` only as block properties
-   (alignment, insets, the first-line indent, a page break before the block); each part is a
-   switch of `CssRules`, so tests compare it with the pages of the parser version before it
-   (`PARSER_VERSION` 2). `paperust-formats` needs no fonts and no layout: it depends only on
+   (alignment, insets, the first-line indent, a page break before the block, the font size and
+   line height) and run styles (bold, italic, size, small capitals); each part is a switch of
+   `CssRules`, so tests compare it with the pages of the parser version before it
+   (`PARSER_VERSION` 3). `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
 2. **Layout**: greedy line filling with hyphenation, justification that spreads the leftover
    pixels, a first-line indent before the first word, bidi (the words of a paragraph resolved
    into levels by UAX #9 of `paperust-text`, each line reordered) and CJK line breaks with
    kinsoku (UAX #14), in windows of 512 words; the `Paginator` keeps widows and orphans off page
-   edges and headings with the block after them. Words are measured with the `Shaper` of
+   edges and headings with the block after them. Headings, CSS sizes and small capitals are set
+   at the nearest size of the font (the four sizes of the built-in reader face, one for a family
+   from the card), each word stored with its size step. Words are measured with the `Shaper` of
    `paperust-fonts` (fractional advances, kerning, joined Arabic, right-to-left runs) that the
    renderer draws them with, so the two cannot drift. Each typesetting rule is a switch of
    `Typesetting`, so tests compare a rule with the pages of the layout version before it
-   (`LAYOUT_VERSION` 4).
+   (`LAYOUT_VERSION` 5).
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin`, one append-only file
    of parts (the pages of one file of the source: one part for a plain book, one per EPUB document,
    a spine item), with the chapter list in `sections.txt` and the place in `position.txt`. The file

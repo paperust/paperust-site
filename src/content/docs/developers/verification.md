@@ -74,7 +74,11 @@ version is checked rule by rule: `tests/typesetting.rs` of `paperust-app` lays o
 the corpus with each rule alone and checks that the text is the same, that the rule changes only
 what it should (bidi only books with right-to-left text, the CJK breaks only books with CJK
 text), and that places saved before open on their words. The pages of the version before stay
-as digests, unchanged, the baseline the next version is compared with.
+as digests, unchanged, the baseline the next version is compared with. Version 5, the
+typographic scale, is checked the same way by `tests/scale.rs`, measured with the four sizes of
+the built-in reader face: the heading sizes change exactly the books with a heading of the first
+two levels, and the sizes, line heights and small capitals of CSS only the books whose markup or
+style sheet gives them; with small capitals the text is compared in capitals.
 
 ## Hostile books
 

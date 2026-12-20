@@ -31,6 +31,9 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 - Justified lines end exactly at the margin. Page breaks avoid leaving the first line of a
   paragraph alone at the bottom of a page or its last line alone at the top, and keep a heading
   with the text after it.
+- Headings of the first two levels (HTML `h1` and `h2`, FB2 titles, Markdown `#` and `##`) are
+  set two and one sizes up, at the larger sizes of the built-in reader face; never by scaling
+  the letters. A family from the card has one size, so its headings stay at that size, bold.
 - Pages are cached on the SD card and laid out in the background, so a laid-out book opens at once.
   The cache commits each EPUB document (spine item) of a book as it is laid out: after a restart the
   layout goes on in the document it stopped in instead of starting again from the beginning. The
@@ -43,8 +46,10 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   `ol > li`), applied by specificity and order, then the `style` attribute, then `!important`;
   `text-align`, `font-style`, `font-weight`, `direction`, margins, paddings, `text-indent`,
   `break-before`, `break-after` and `page-break-*`, `white-space` (`pre`, `pre-wrap`, `pre-line`,
-  `nowrap`) and `display` (`none`, `block`, `inline`). Other selectors are left out rather than
-  applied too widely; `font-size` and `line-height` are not read yet.
+  `nowrap`) and `display` (`none`, `block`, `inline`), `font-size` (keywords, `em`, `%`, `rem`,
+  `px`, `pt`; `small`, `sub`, `sup` and `big` too), drawn at the nearest size of the built-in
+  reader face, `line-height`, and `font-variant: small-caps`. Other selectors are left out rather
+  than applied too widely.
 
 **Text**
 
