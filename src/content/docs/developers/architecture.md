@@ -70,8 +70,8 @@ is used by `fonts` and `hyphen`, these and `doc` by `layout`; `doc` and `text` b
 `hal`; `drivers` by `platform`; `platform`, `fonts`, `image` and `text` by `gfx`; `gfx`,
 `platform`, `fonts` and `image` by `ui`; `ui`, `gfx`, `formats`, `doc`, `layout`, `fonts`, `image`,
 `hal` and `platform` by `app`, which pairs the events of `formats` with the paginator of
-`layout`; `app`, `epd`, `gfx`, `hal` and `platform` by `runtime`; `net` uses `text` (and `image`
-in its tests); `web` uses `net` and `formats` (`FileKind`, to tell which uploaded files are
+`layout`; `app`, `epd`, `gfx`, `hal` and `platform` by `runtime`; `net` uses `text` and `image` (the
+printer's BMP header); `web` uses `net` and `formats` (`FileKind`, to tell which uploaded files are
 books). `doc`, `epd`, `drivers`, `image` and `text` depend
 on no other repository. The firmware uses `runtime`, `app`, `drivers`, `epd`, `fonts`, `gfx`, `hal`,
 `net` and `platform`; the simulator uses `runtime`, and `epd` and `hal` for the frames and the
