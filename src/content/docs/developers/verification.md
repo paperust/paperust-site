@@ -77,8 +77,9 @@ text), and that places saved before open on their words. The pages of the versio
 as digests, unchanged, the baseline the next version is compared with. Version 5, the
 typographic scale, is checked the same way by `tests/scale.rs`, measured with the four sizes of
 the built-in reader face: the heading sizes change exactly the books with a heading of the first
-two levels, and the sizes, line heights and small capitals of CSS only the books whose markup or
-style sheet gives them; with small capitals the text is compared in capitals.
+two levels, the sizes, line heights and small capitals of CSS only the books whose markup or
+style sheet gives them, and joining a word cut by markup only the books with such words; with
+small capitals the text is compared in capitals.
 
 ## Hostile books
 

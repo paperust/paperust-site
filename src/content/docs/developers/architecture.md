@@ -201,7 +201,8 @@ which add the board, the network held from the start and an mDNS name.
    to their anchors. The style sheets of an EPUB book compile once into selectors matched by
    hashes against the open elements, and CSS reaches the `Paginator` only as block properties
    (alignment, insets, the first-line indent, a page break before the block, the font size and
-   line height) and run styles (bold, italic, size, small capitals); each part is a switch of
+   line height) and run styles (bold, italic, size, small capitals, raised or lowered, glued to
+   the word before when markup cuts a word); each part is a switch of
    `CssRules`, so tests compare it with the pages of the parser version before it
    (`PARSER_VERSION` 3). `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
@@ -211,7 +212,8 @@ which add the board, the network held from the start and an mDNS name.
    kinsoku (UAX #14), in windows of 512 words; the `Paginator` keeps widows and orphans off page
    edges and headings with the block after them. Headings, CSS sizes and small capitals are set
    at the nearest size of the font (the four sizes of the built-in reader face, one for a family
-   from the card), each word stored with its size step. Words are measured with the `Shaper` of
+   from the card), each word stored with its size step and baseline; a glued run is joined to the
+   word before it, with no space and no line break between them. Words are measured with the `Shaper` of
    `paperust-fonts` (fractional advances, kerning, joined Arabic, right-to-left runs) that the
    renderer draws them with, so the two cannot drift. Each typesetting rule is a switch of
    `Typesetting`, so tests compare a rule with the pages of the layout version before it

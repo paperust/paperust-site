@@ -84,7 +84,7 @@ here; see [Related projects](/related/).
   spread over its spaces (PapyriX drops them, so the right edge is ragged by a few pixels). Page
   breaks avoid leaving the first line of a paragraph alone at the bottom of a page or its last
   line alone at the top, and a heading goes to the next page with the text after it; PapyriX
-  does neither. Headings of the first two levels are set one or two font sizes up; PapyriX
+  does neither. Headings of the first two levels are set up to two font sizes up; PapyriX
   draws headings at the body size. The first-line
   indent is a space before the line, on the right in right-to-left text, not spaces inside the
   first word. Words are spaced by fractional advances and kerning, which PapyriX's fonts do not

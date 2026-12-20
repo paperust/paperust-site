@@ -32,8 +32,10 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   paragraph alone at the bottom of a page or its last line alone at the top, and keep a heading
   with the text after it.
 - Headings of the first two levels (HTML `h1` and `h2`, FB2 titles, Markdown `#` and `##`) are
-  set two and one sizes up, at the larger sizes of the built-in reader face; never by scaling
-  the letters. A family from the card has one size, so its headings stay at that size, bold.
+  set up to two and one sizes up, limited by the largest size of the built-in reader face; never
+  by scaling the letters. A family from the card has one size, so its headings stay at that
+  size, bold. Superscripts are raised and subscripts lowered, and a word cut by markup
+  (`note<sup>12</sup>`, bold inside a word) stays one word.
 - Pages are cached on the SD card and laid out in the background, so a laid-out book opens at once.
   The cache commits each EPUB document (spine item) of a book as it is laid out: after a restart the
   layout goes on in the document it stopped in instead of starting again from the beginning. The
