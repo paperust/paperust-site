@@ -89,6 +89,9 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] The place and the bookmarks are positions in the text, kept across changes of the font,
       the margins and the orientation
 - [x] "Go to" by percent (not yet verified on a device)
+- [x] Notes (EPUB, FB2, Markdown) in a sheet over the page, opened by a tap on the reference on
+      the X4 Pro or from the book menu; not at the bottom of the page (not yet verified on a
+      device)
 - [x] Reading statistics: progress, time read, sessions, pages turned (not yet verified on a
       device)
 - [x] Progress bar while a book opens or is laid out (not yet verified on a device)

@@ -40,7 +40,9 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Home           | name, battery, card of the last book, buttons Read, Library, Apps, Settings                                                                    |
 | Library        | books folder, `Recent/`, `..`, folders, zip archives, books                                                                                    |
 | Book           | the page and the status line                                                                                                                   |
-| Book menu      | Continue reading, Library, Settings, Go to, Statistics, [Brightness, Warmth], bookmark, bookmarks, chapters                                    |
+| Book menu      | Continue reading, Library, Settings, Go to, Statistics, [Brightness, Warmth], bookmark, [Notes on this page], bookmarks, chapters               |
+| Note           | the page with a sheet over its lower two fifths: the note, "Back: close", its page `2/8`                                                       |
+| Notes list     | Back, then "Note 1", "Note *"… for each reference of the page                                                                                  |
 | Settings       | Back / Apply, 14 cycling settings, Font, Books folder, Time zone, Sync time, Wi-Fi networks, Calibre password, Firmware update, [4 light rows] |
 | Settings pages | saved Wi-Fi networks, Calibre password, firmware update                                                                                        |
 | Go to          | 0 % to 100 % in steps of 5 %                                                                                                                   |
@@ -115,6 +117,7 @@ Library ──Power/tap book──► Working ──► Book | Error ──any b
 Book ──Up/Down, tap edge thirds, swipe ←→──► next/previous page
 Book ──hold Up/Down──► chapter start
 Book ──Power, Back, tap middle third──► Book menu
+Book ──tap a reference (X4 Pro)──► Note ──Back, Power, tap above the sheet──► Book
   Book menu ── Continue, Back, chapter, bookmark, Add/Remove bookmark ──► Book
   Book menu ── Brightness, Warmth (X4 Pro) ──► +10 % in place, wrapping
   Book menu ── Library ──► Library
@@ -124,6 +127,8 @@ Book ──Power, Back, tap middle third──► Book menu
   Book menu ── Go to ──► [Working: lay out to the end] ──► Go to ──percent──► Book
   │                                                         └─ Back ──► Book menu
   Book menu ── Statistics ──► Statistics ──any button, tap──► Book menu
+  Book menu ── Notes on this page ─┬─ one note ──► Note ──Back, Power──► Book
+                                   └─ more ──► Notes list ──note──► Note; Back ──► Book menu
 
 Settings ── Sync time ──► Network (time) ──Back──► Settings
 Settings ── Wi-Fi networks ──► networks ─┬─ Add ──► keyboard: name ──► password
@@ -173,6 +178,7 @@ Service screen: web server address, Calibre, LocalSend, Printer, time sync ─�
 | Settings   | selection          | repeat         | next value / open | Back / Apply    | —         | —            | row              | ↑↓ a screen |
 | Go to      | selection          | repeat         | go                | book menu       | —         | —            | row              | ↑↓ a screen |
 | Statistics | —                  | —              | book menu         | book menu       | —         | —            | book menu        | —           |
+| Note       | page of the note   | —              | book              | book            | —         | —            | sheet: next page; above: book | page |
 | Apps       | selection          | —              | open              | Home            | open      | —            | row              | —           |
 | 2048       | tiles ↑↓           | —              | game menu         | back / leave    | game menu | tiles ←→     | arrows           | tiles       |
 | Keyboard   | key ←→             | row ↑↓         | press             | back            | press     | key ←→       | key              | —           |

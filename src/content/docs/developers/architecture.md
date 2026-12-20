@@ -193,7 +193,8 @@ which add the board, the network held from the start and an mDNS name.
    at once; HTML and EPUB, whose inputs are larger, in the reader's schedule and all at once.
    The parser of every format only emits the document events of `paperust-doc` (blocks with
    their insets, runs of words, line ends, titles, empty lines, pictures, anchors, chapters, page
-   breaks, each with its file of the book and its byte offset in it), which the one `Paginator`
+   breaks, references to notes and note bodies, each with its file of the book and its byte
+   offset in it), which the one `Paginator`
    of `paperust-layout` lays out, with an option where a format's rules differ (`docs/DOC_IR.md`
    of the `paperust` repository). A parser hands the pictures it finds to an `ImageSink` of the
    app, which converts them for the page with `paperust-image`; the `Paginator` places them. The
@@ -204,7 +205,9 @@ which add the board, the network held from the start and an mDNS name.
    line height) and run styles (bold, italic, size, small capitals, raised or lowered, glued to
    the word before when markup cuts a word); each part is a switch of
    `CssRules`, so tests compare it with the pages of the parser version before it
-   (`PARSER_VERSION` 3). `paperust-formats` needs no fonts and no layout: it depends only on
+   (`PARSER_VERSION` 4, whose notes are `CssRules::notes`: references marked on their words,
+   note bodies left out of the flow and read alone by `EventSource::select_note` for the popup
+   of a note). `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
 2. **Layout**: greedy line filling with hyphenation, justification that spreads the leftover
    pixels, a first-line indent before the first word, bidi (the words of a paragraph resolved
@@ -221,9 +224,10 @@ which add the board, the network held from the start and an mDNS name.
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin`, one append-only file
    of parts (the pages of one file of the source: one part for a plain book, one per EPUB document,
    a spine item), with the chapter list in `sections.txt` and the place in `position.txt`. The file
-   has a header (magic, format 4, book format, layout and parser versions, a key of the settings and
+   has a header (magic, format 6, book format, layout and parser versions, a key of the settings and
    the font, a fingerprint of the book file) with two commit slots, each in a sector of its own,
-   then records: a record per page, the words as spans and one arena of their texts, read with one
+   then records: a record per page, the words as spans and one arena of their texts (then the
+   references to notes of its words, if any), read with one
    allocation and drawn from its bytes, with a hash so that a damaged record is an error; and, when
    a part is laid out to its end, a part end with an index of its records and page starts and the
    anchors the table of contents points at. Pages are synced after every batch; a part end is synced
@@ -315,7 +319,7 @@ firmware itself.
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Settings                                       | `/.config/paperust/settings.txt`                                                                                   |
 | Last book, recent books, statistics            | `last-book.txt`, `recent.txt`, `reading-stats.txt`                                                                 |
-| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
+| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `notes.bin` (where the note bodies are), `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
 | Custom sleep image, its frame and its record   | `sleep/image`, `sleep/frame.bmp`, `sleep/frame.src`                                                                |
