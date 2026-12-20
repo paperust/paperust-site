@@ -138,7 +138,7 @@ nix develop -c just heap
 
 runs the simulator on the X3 and X4 profiles (books, an EPUB of 2000 files, pictures, a novel
 in a font family from the card, the popup of a note in FB2 and EPUB, also while the book is
-still laid out, the custom sleep image at the largest size the reader converts,
+still laid out, a large EPUB book with notes opened cold with a note, the custom sleep image at the largest size the reader converts,
 its web server with a novel open and its time synced, the heap then held with the radio on) and
 the network sessions under
 valgrind massif in a Linux container, and writes the peak heap table to `out/heap/heap.txt`:

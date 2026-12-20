@@ -41,7 +41,7 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Library        | books folder, `Recent/`, `..`, folders, zip archives, books                                                                                    |
 | Book           | the page and the status line                                                                                                                   |
 | Book menu      | Continue reading, Library, Settings, Go to, Statistics, [Brightness, Warmth], bookmark, [Notes on this page], bookmarks, chapters               |
-| Note           | the page with a sheet over its lower two fifths: the note, "Back: close", its page `2/8`                                                       |
+| Note           | the page with a sheet over its lower two fifths: the note, "Back: close", its page `2/8` (`8/8+` cut)                                          |
 | Notes list     | Back, then "Note 1", "Note *"… for each reference of the page                                                                                  |
 | Settings       | Back / Apply, 14 cycling settings, Font, Books folder, Time zone, Sync time, Wi-Fi networks, Calibre password, Firmware update, [4 light rows] |
 | Settings pages | saved Wi-Fi networks, Calibre password, firmware update                                                                                        |
@@ -49,7 +49,7 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Statistics     | progress, time read, sessions, pages turned                                                                                                    |
 | Apps           | Back, 2048, File transfer, Calibre Sync, LocalSend, Printer                                                                                    |
 | Network        | modes, scan, password keyboard, connecting, save password?, hotspot, then the service screen                                                   |
-| Working        | "Opening book", "Applying settings", "Go to" with a progress bar                                                                               |
+| Working        | "Opening book", "Applying settings", "Go to" with a progress bar; "Opening the note" on the X3 and X4                                          |
 | Error          | "Cannot read" with the reason                                                                                                                  |
 | Sleep          | custom image, cover or "Sleeping"; on external power, the clock                                                                               |
 | PapyriX import | "Erase the imported PapyriX files from the card?" Yes / No, once after the first start imported something                                     |

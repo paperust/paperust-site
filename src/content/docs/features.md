@@ -95,10 +95,11 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   statistics, bookmarks (up to 50 per book), the notes of the page and the chapters.
 - Notes: EPUB `noteref` links (and links of raised note numbers or `*`, `†`), FB2 links of
   `type="note"` and Markdown `[^1]` open the note in a sheet over the lower part of the page,
-  laid out in the reader's font and paged when long (up to eight pages). On the X4 Pro a tap on
-  the reference opens it; on every board "Notes on this page" in the book menu does. Back
-  closes it on the same page. The note bodies of EPUB (`footnote`, `endnote`, `rearnote`) and
-  Markdown are left out of the reading flow; notes are not placed at the bottom of the page.
+  laid out in the reader's font and paged when long (up to eight pages, `8/8+` when the note
+  goes on). On the X4 Pro a tap on the reference (or on its line beside it) opens it; on every
+  board "Notes on this page" in the book menu does. Back closes it on the same page. EPUB
+  footnotes and Markdown definitions are left out of the reading flow; EPUB end notes stay in
+  it and open in the sheet too; notes are not placed at the bottom of the page.
 - Reading statistics per book: progress, time read, sessions and pages turned.
 
 ![A book page with justified, hyphenated text](/screens/reader.png)

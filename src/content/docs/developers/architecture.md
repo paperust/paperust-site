@@ -206,8 +206,8 @@ which add the board, the network held from the start and an mDNS name.
    the word before when markup cuts a word); each part is a switch of
    `CssRules`, so tests compare it with the pages of the parser version before it
    (`PARSER_VERSION` 4, whose notes are `CssRules::notes`: references marked on their words,
-   note bodies left out of the flow and read alone by `EventSource::select_note` for the popup
-   of a note). `paperust-formats` needs no fonts and no layout: it depends only on
+   footnote bodies left out of the flow, and every note read alone by
+   `EventSource::select_note` for the popup of a note). `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
 2. **Layout**: greedy line filling with hyphenation, justification that spreads the leftover
    pixels, a first-line indent before the first word, bidi (the words of a paragraph resolved
@@ -319,7 +319,7 @@ firmware itself.
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Settings                                       | `/.config/paperust/settings.txt`                                                                                   |
 | Last book, recent books, statistics            | `last-book.txt`, `recent.txt`, `reading-stats.txt`                                                                 |
-| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `notes.bin` (where the note bodies are), `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
+| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `notes.bin` (where the note bodies of an FB2 book are), `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
 | Custom sleep image, its frame and its record   | `sleep/image`, `sleep/frame.bmp`, `sleep/frame.src`                                                                |

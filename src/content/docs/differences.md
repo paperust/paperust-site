@@ -72,8 +72,8 @@ here; see [Related projects](/related/).
   `dc:title` the first one wins (PapyriX joins them).
 - **Notes.** A reference to a note (EPUB `noteref` or a raised note number, FB2 `type="note"`,
   Markdown `[^1]`) opens the note in a sheet over the page: a tap on the X4 Pro, "Notes on this
-  page" in the book menu on every board. EPUB note bodies (`footnote`, `endnote`, `rearnote`)
-  and Markdown definitions are left out of the reading flow, and an FB2 reference joins the
+  page" in the book menu on every board. EPUB footnotes and Markdown definitions are left out
+  of the reading flow (EPUB end notes stay in it), and an FB2 reference joins the
   word before it. PapyriX shows EPUB and Markdown notes where they stand in the text and the
   notes of an FB2 book not at all. Neither places notes at the bottom of the page.
 - **Zip integrity.** Each entry read to the end is checked against the CRC-32 of the central
