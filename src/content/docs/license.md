@@ -43,8 +43,8 @@ SOFTWARE.
 
 ## Third-party code
 
-Some modules are Rust versions of C libraries that PapyriX uses, among them picojpeg, pngle and
-the tinfl inflater of miniz. Group5 (GPL-3.0), which PapyriX carries, is not used.
+Some modules are Rust versions of C libraries that PapyriX uses, among them picojpeg and pngle
+(whose tinfl inflater gave way to `miniz_oxide`). Group5 (GPL-3.0), which PapyriX carries, is not used.
 
 ## Trademarks
 

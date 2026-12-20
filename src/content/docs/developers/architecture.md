@@ -292,8 +292,13 @@ firmware itself.
   faces share (16 KiB on the C3, 32 KiB on the X4 Pro): the novel in such a family peaks at
   170 KiB of heap on the X3, where reading the family whole took 432 KiB. If its file stops
   reading, the book opens again with the built-in font.
-- Images are decoded row by row: memory depends on the width, not the height. The PNG decoder
-  needs about 43 KiB.
+- Images are decoded row by row: memory depends on the width, not the height. Every decoder
+  is a `RowSource` and one `Pipeline` scales, tones, dithers and encodes the rows of any of them.
+  A `MemoryBudget` per board bounds every conversion (`Limits::image_memory` and
+  `image_max_size`: 120 KiB and 2048 × 3072 on the C3, 1 MiB and 8192 × 8192 on the X4 Pro);
+  each decoder estimates its memory from the header and refuses a larger image before it
+  allocates. The PNG decoder needs about 44 KiB besides one scanline and a row of gray (the
+  inflater of `miniz_oxide`, the one of the zip archives, is the only one in the firmware).
 - Heap peaks measured with `just heap` (above the frame buffer): about 100 KiB for the
   first opening and full layout of a 1 MB EPUB novel, about 140 KiB for an EPUB with PNG images,
   and for the custom sleep image at 2048 × 3072 (above the frame and the font table) 57 KiB for a

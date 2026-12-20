@@ -73,6 +73,9 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 
 - Images in EPUB and FB2 books: BMP, baseline and progressive JPEG, and PNG, dithered to the
   panel's gray levels. GIF, SVG and `data:` images are skipped.
+- Pictures up to 2048 × 3072 pixels on the X3 and X4 and up to 8192 × 8192 on the X4 Pro,
+  each within the memory budget of its board; a larger one shows the placeholder. Progressive
+  JPEG files of any size (covers over 512 KiB included).
 - Book covers for the home screen and the sleep screen, from the book or from an image next to
   it.
 

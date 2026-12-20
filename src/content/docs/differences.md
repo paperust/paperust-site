@@ -103,10 +103,18 @@ here; see [Related projects](/related/).
   draws the bottom 8 rows of every MCU row black. Paperust fixes this.
 - **PNG colours** turn gray by the full BT.601 sum, `(77 R + 150 G + 29 B) >> 8`: white is 255
   and grays stay exact. PapyriX truncated each channel on its own, up to 2 levels darker.
-- **PNG** is decoded by a Rust version of pngle 1.0.2 and its tinfl inflater, streaming, with
-  memory independent of the image height, on both boards. Interlaced PNG is refused as
-  unsupported: PapyriX draws uninitialized memory for it. There is no largest-free-block check
-  before a conversion.
+- **PNG** is decoded by a Rust decoder derived from pngle 1.0.2, a scanline at a time, with the
+  zlib stream inflated by `miniz_oxide`, streaming, with memory independent of the image height,
+  on both boards. Interlaced PNG is refused as unsupported: PapyriX draws uninitialized memory
+  for it. There is no largest-free-block check before a conversion.
+- **Memory budget.** Every picture is converted within one memory budget per board (120 KiB
+  and 2048 × 3072 on the C3 boards, 1 MiB and 8192 × 8192 on the X4 Pro) instead of a limit per
+  format. PapyriX refuses progressive JPEG files over 512 KiB, so many real covers fail silently;
+  Paperust converts them on every board, since their memory does not depend on the file size.
+- **Dithering.** Atkinson with the panel's contrast of 1.35, as in PapyriX, is the default.
+  The converter also has Floyd-Steinberg (serpentine) and ordered dithering, a tone curve with
+  gamma and averaging in linear light; the reader does not use them until they are judged on the
+  panel.
 - **Covers** are always 1-bit. An EPUB inside another archive is unpacked to a temporary file to
   find its cover.
 - **Failed images.** There is no retry flag: a chapter that hit a temporary card error is not
