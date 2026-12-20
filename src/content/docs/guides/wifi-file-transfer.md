@@ -71,8 +71,8 @@ signs in with it by itself, so a scan opens the web UI without typing. On the
 hotspot it holds `WIFI:T:WPA;S:Paperust;P:<password>;;`, so a phone joins the hotspot first;
 the network name and its password are then shown first as well.
 
-Open the address in a browser on the same network; on a network (not on the hotspot) the reader
-also answers as `http://paperust.local/` (Bonjour/mDNS, which macOS, iOS, Windows 10 and later,
+Open the address in a browser on the same network; while the web server runs, on a network or
+on the hotspot, the reader also answers as `http://paperust.local/` (Bonjour/mDNS, which macOS, iOS, Windows 10 and later,
 Linux with Avahi and recent Android browsers resolve), or `paperust-2.local` if another device
 already holds the name. The page asks for the access code shown on
 the reader (in any case), posts it as a form to `/` and keeps it in a cookie for the rest of the

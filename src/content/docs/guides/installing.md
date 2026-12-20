@@ -155,8 +155,8 @@ How the board is checked depends on the image:
   `<version>+remote`: the normal image installs it and it installs the normal image, as any
   update. There is no version comparison, so neither way is refused as a downgrade.
 - **Any other image**, such as a PapyriX release, is checked as PapyriX checks it, so that you
-  can go back to PapyriX from the card: the board tag `PAPYRIX-BOARD-V1:<board>;` is optional
-  (PapyriX releases carry none), but when present it must name this board.
+  can go back to PapyriX from the card: the board tag `PAPYRIX-BOARD-V1:<board>;`, when present,
+  must name this board. An unsigned one must carry it (PapyriX releases since October 2026 do).
 
 A tag for another board, or two tags, refuse any image.
 
@@ -172,8 +172,12 @@ releases are signed with the release key, which never leaves its owner; a build 
   unknown key or changed after signing with `Firmware signature is not valid`, on every path:
   the settings, `/force_update.bin`, the web upload and the remote image.
 - Any other image is checked against its signature if it has one. A PapyriX release has none:
-  only **Settings → Firmware update**, which you start and confirm on the device, takes it, so
-  that going back to PapyriX from the card stays possible.
+  only **Settings → Firmware update**, which you start on the device, takes it, if it carries the
+  board tag, so that going back to PapyriX from the card stays possible. After the checks the
+  screen says `Not signed and not Paperust`: hold Power for 3 seconds to install it anyway, or
+  press any other button to go back. The remote image never takes it.
+- A refused or interrupted update erases the start of the spare slot, so a half-written image
+  can never be started from it.
 
 ## Firmware updates from the web
 

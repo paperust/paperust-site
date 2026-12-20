@@ -46,7 +46,7 @@ could use have repositories of their own, so that each builds, tests and fuzzes 
 
 | Repository | Contents |
 | --- | --- |
-| [paperust](https://github.com/paperust/paperust) | The product: the application, runtime loop, UI, renderer, hardware traits, platform, built-in font, web file manager and remote crates, the ESP-IDF firmware, the PC simulator, the heap, OTA boot-slot, web server and remote API tools, and the design notes |
+| [paperust](https://github.com/paperust/paperust) | The product: the application, runtime loop, UI, renderer, hardware traits, platform, built-in font, web file manager and remote crates, the ESP-IDF firmware, the PC simulator, the heap, OTA boot-slot, firmware signing, web server and remote API tools, and the design notes |
 | [paperust-formats](https://github.com/paperust/paperust-formats) | Book formats: EPUB 2/3 with CSS, FB2, HTML, Markdown, plain text with its encodings, ZIP, pictures, covers and metadata |
 | [paperust-doc](https://github.com/paperust/paperust-doc) | A resumable stream of document events between book parsers and page layout |
 | [paperust-layout](https://github.com/paperust/paperust-layout) | Line breaking, justification, pagination of document events, and the `ContentParser` trait |

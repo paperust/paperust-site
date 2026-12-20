@@ -112,7 +112,7 @@ All network features are not yet checked on a device.
 
 - **Wi-Fi**: up to eight saved networks tried in order, a scan to join a new one, or a WPA2
   hotspot named `Paperust` with the password on the screen. See [Wi-Fi and file transfer](/guides/wifi-file-transfer/).
-- **Web server** at `http://<ip>/` (or `http://paperust.local/` on a network) with the web UI of
+- **Web server** at `http://<ip>/` (or `http://paperust.local/`) with the web UI of
   PapyriX: browse, upload, download, rename, delete, create folders, add reader fonts, upload
   signed firmware. The screen shows a QR code for the address and an access code the page asks
   for.
@@ -122,9 +122,10 @@ All network features are not yet checked on a device.
   [LocalSend](/guides/localsend/).
 - **Printer**: a driverless IPP printer, found by computers and phones over mDNS. Each page is
   shown on the screen and kept in `/printouts`. See [Printing](/guides/printing/).
-- **mDNS**: one responder announces the reader as `paperust.local` and the web server and the
-  printer as services (`_http._tcp`, `_ipp._tcp`), with the probing and conflict handling of
-  RFC 6762: if another device holds the name, the reader takes `paperust-2.local`.
+- **mDNS**: while the web server or the printer runs (on a network or the hotspot), one responder
+  announces the reader as `paperust.local` and them as services (`_http._tcp`, `_ipp._tcp`), with
+  the probing and conflict handling of RFC 6762: if another device holds the name, the reader
+  takes `paperust-2.local`.
 - **Time sync** over NTP from the settings. See [Clock and time sync](/guides/clock/).
 - **One network service at a time.** On the X3 and X4 the open book is closed while Wi-Fi is on,
   so that the book and the radio never share the memory, and reopens at your place when Wi-Fi

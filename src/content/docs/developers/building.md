@@ -84,8 +84,11 @@ nix develop -c just keygen ~/.paperust/release-1.pem   # once; add the printed k
 PAPERUST_RELEASE=1 PAPERUST_SIGNING_KEY=~/.paperust/release-1.pem nix develop -c just fw x4pro
 ```
 
-A release build fails while `RELEASE_KEYS` is empty or `PAPERUST_SIGNING_KEY` is not set. The
-signature lives in reserved bytes of `esp_app_desc_t`, so the image keeps the layout the PapyriX
+Any non-empty `PAPERUST_RELEASE` means a release. A release build fails while `RELEASE_KEYS` is
+empty, when `PAPERUST_SIGNING_KEY` is not set or names the development key, and a local build
+fails when `PAPERUST_SIGNING_KEY` names any other key. After signing, each image is checked: the
+development key's name is in a local image and in no release image, and `verify_image` checks
+the file with the keys of its kind of build. The signature lives in reserved bytes of `esp_app_desc_t`, so the image keeps the layout the PapyriX
 updater checks. Details: `docs/RELEASE.md` in the paperust repository.
 
 `PAPERUST_FW_FEATURES` adds firmware features to any of these builds. `rollback-test` makes an image
