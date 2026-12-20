@@ -125,6 +125,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Time sync over NTP (not yet verified on a device)
 - [x] Password for the hotspot and an access code for the web server shown on the screen (not yet
   verified on a device)
+- [x] One mDNS responder: `paperust.local`, the web server and the printer, with probing and
+  conflict renaming (not yet verified on a device)
 
 ## Firmware update and data
 
@@ -132,6 +134,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
       `/force_update.bin` at start: image check (size, chip, segments, checksum, SHA-256, board
       by Paperust's descriptor or the PapyriX tag), boot confirmation and rollback (not yet
       verified on a device)
+- [x] Ed25519-signed images on every update path, a web upload checked before it is kept, the
+      way back to PapyriX from the card kept (not yet verified on a device)
 - [x] Own data folder `/.config/paperust/`, so one SD card serves Paperust and PapyriX (not yet
       verified on a device)
 - [x] One-time import of the PapyriX settings on the first start (not yet verified on a device)

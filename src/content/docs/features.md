@@ -112,15 +112,19 @@ All network features are not yet checked on a device.
 
 - **Wi-Fi**: up to eight saved networks tried in order, a scan to join a new one, or a WPA2
   hotspot named `Paperust` with the password on the screen. See [Wi-Fi and file transfer](/guides/wifi-file-transfer/).
-- **Web server** at `http://<ip>/` with the web UI of PapyriX: browse, upload, download,
-  rename, delete, create folders, add reader fonts, upload firmware. The screen shows a QR code for the address and an access code
-  the page asks for.
+- **Web server** at `http://<ip>/` (or `http://paperust.local/` on a network) with the web UI of
+  PapyriX: browse, upload, download, rename, delete, create folders, add reader fonts, upload
+  signed firmware. The screen shows a QR code for the address and an access code the page asks
+  for.
 - **Calibre wireless device**: receives and deletes books, with an optional password. See
   [Calibre](/guides/calibre/).
 - **LocalSend** receiver over plain HTTP; files go to `/received`. See
   [LocalSend](/guides/localsend/).
-- **Printer**: a driverless IPP printer with an mDNS announcement. Each page is shown on the
-  screen and kept in `/printouts`. See [Printing](/guides/printing/).
+- **Printer**: a driverless IPP printer, found by computers and phones over mDNS. Each page is
+  shown on the screen and kept in `/printouts`. See [Printing](/guides/printing/).
+- **mDNS**: one responder announces the reader as `paperust.local` and the web server and the
+  printer as services (`_http._tcp`, `_ipp._tcp`), with the probing and conflict handling of
+  RFC 6762: if another device holds the name, the reader takes `paperust-2.local`.
 - **Time sync** over NTP from the settings. See [Clock and time sync](/guides/clock/).
 - **One network service at a time.** On the X3 and X4 the open book is closed while Wi-Fi is on,
   so that the book and the radio never share the memory, and reopens at your place when Wi-Fi
@@ -152,8 +156,9 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
 
 - **Firmware update** from `/firmware.bin` in the settings, uploaded over the web UI or copied
   to the card, or from `/force_update.bin` at startup. The image is checked before anything is
-  written, and a new image must confirm itself or the device returns to the previous one. See
-  [Installing](/guides/installing/).
+  written, Paperust images must carry an Ed25519 signature by a key the firmware trusts, and a
+  new image must confirm itself or the device returns to the previous one. Going back to PapyriX
+  from the card stays possible. See [Installing](/guides/installing/).
 - **Settings and Wi-Fi import** from PapyriX, once, on the first start: font size, line
   spacing, alignment, hyphenation, text smoothing, orientation, auto-sleep, the front light timer
   and smoothing, the sleep screen and the saved Wi-Fi networks; then one question whether to

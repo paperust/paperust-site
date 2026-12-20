@@ -71,7 +71,10 @@ signs in with it by itself, so a scan opens the web UI without typing. On the
 hotspot it holds `WIFI:T:WPA;S:Paperust;P:<password>;;`, so a phone joins the hotspot first;
 the network name and its password are then shown first as well.
 
-Open the address in a browser on the same network. The page asks for the access code shown on
+Open the address in a browser on the same network; on a network (not on the hotspot) the reader
+also answers as `http://paperust.local/` (Bonjour/mDNS, which macOS, iOS, Windows 10 and later,
+Linux with Avahi and recent Android browsers resolve), or `paperust-2.local` if another device
+already holds the name. The page asks for the access code shown on
 the reader (in any case), posts it as a form to `/` and keeps it in a cookie for the rest of the
 session. A code in the address (`/?code=`) is ignored. A new code is made
 each time the web server screen is opened. The web UI is the one of PapyriX, titled Paperust. It
@@ -83,7 +86,8 @@ can:
 - upload, replace and delete reader fonts on the **Fonts** tab (see [Fonts](#fonts) below);
 - upload, show and delete the picture of the sleep screen on the **Sleep** tab (see
   [Sleep image](#sleep-image) below);
-- upload a firmware image as `/firmware.bin`
+- upload a signed firmware image as `/firmware.bin`; the reader checks it when the upload ends
+  and refuses what it would not install
   (see [Installing](/guides/installing/#firmware-updates-from-the-web)).
 
 The **Locale** tab still uploads a translation file, but the reader does not use it yet: its

@@ -98,7 +98,7 @@ or `just fuzz 60 TARGET…` (named targets for 60 s):
 | --- | --- |
 | `paperust-formats` | `zip` (every listed name looked up again, and the archive within small limits), `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `css_book`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png` |
-| `paperust-net` | `head` (the head parser of the HTTP core, whole and read in pieces), `chunked` (the chunk decoder, whole, in pieces and in place), `http` (the web server) |
+| `paperust-net` | `head` (the head parser of the HTTP core, whole and read in pieces), `chunked` (the chunk decoder, whole, in pieces and in place), `http` (the web server), `mdns` (the mDNS packet parser with its compression pointers, and the responder answering any packet) |
 | `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end), `book_fb2_images`, `book_epub_images` (the same with the pictures converted) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (`.epdfont` version 1 and 2 read from memory and in place through a glyph cache of 4 KiB, kerning, names, and drawing with whole and fine spacing through the renderer), `shape` (hostile text through bidi, line breaking and the shaper, measured and drawn as the reader does) |
 | `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
@@ -194,7 +194,8 @@ or closes, so with its first page drawn), `before the radio`, `with the radio` (
 listens on its thread, whose 16 KiB stack comes from the heap; as the thread ends,
 `web: thread ends, N B of its 16384 B stack never used` tells how much of it was used) and `without the radio` (the driver dropped).
 
-1. Build the C3 image with these lines (`nix develop -c just fw xteink-c3`) and install
+1. Build the C3 image with these lines (`nix develop -c just fw xteink-c3`, signed with the
+   development key: a device running a release refuses it, so install it by USB there) and install
    `out/fw/paperust-xteink-c3.bin` as `/firmware.bin` through **Settings → Firmware update**
    ([Installing](/guides/installing/)). Put a novel (EPUB) and an EPUB with pictures on the
    card, and save a Wi-Fi network (**Settings → Wi-Fi networks**).

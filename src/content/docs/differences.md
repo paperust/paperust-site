@@ -195,8 +195,10 @@ here; see [Related projects](/related/).
 - Every page of a job is printed (up to 64); PapyriX printed only the first.
 - Free space is checked before each page.
 - The 120 s connection limit is also enforced on the socket, not only between requests.
-- Its own minimal mDNS responder announces the printer. It answers only its own subnet, at most
-  512 bytes per reply, and limits the parsing of hostile packets.
+- One mDNS responder for the whole reader announces the printer, the web server and the name
+  `paperust.local`, with probing, conflict renaming, goodbye packets and known-answer
+  suppression. It answers only its own subnet, at most 512 bytes per reply to a legacy query,
+  and limits the parsing of hostile packets (compression pointers only backwards, at most 16).
 - There is no `Files` button. Entering the app does not try saved networks silently; it shows
   the same list of modes as the other network apps.
 
@@ -218,3 +220,8 @@ here; see [Related projects](/related/).
   `esp_app_desc_t` (`project_name` `paperust-<board>` and the version), and checks other
   images, such as PapyriX releases, as PapyriX does: the tag is optional, but must name this
   board when present.
+- **Signed images.** A Paperust image must carry an Ed25519 signature by a key the running
+  firmware trusts, on every update path; PapyriX checks integrity only. The signature sits in
+  the reserved bytes of `esp_app_desc_t`, so the PapyriX updater still installs a signed image.
+  An unsigned PapyriX image is taken only from the settings screen, after a confirmation on the
+  device, so going back to PapyriX from the card stays possible; a web upload must be signed.

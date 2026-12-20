@@ -39,6 +39,8 @@ nix develop -c just check       # or run one command in it
 | `just heap`                      | peak heap under valgrind in a container; the table goes to `out/heap/heap.txt`                             |
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
 | `just fw-remote [board]`         | the [remote image](/guides/remote/) of the board: `out/fw/paperust-<board>-remote.bin`                     |
+| `just sign IMAGE [KEY]`          | sign a firmware image in place (Ed25519); without KEY, `PAPERUST_SIGNING_KEY` or the development key        |
+| `just keygen PATH`               | make a signing key outside the repository and print its public half for `RELEASE_KEYS`                    |
 | `just flash-app1 [board]`        | write the image to `app1` and select it (ESP32-S3)                                                         |
 | `just boot-app0`                 | select `app0` again                                                                                        |
 | `just slot`                      | show which slot boots next                                                                                 |
@@ -66,7 +68,25 @@ They keep the descriptor name and the board tag and add `+remote` to the version
 install each other. `just fw` fails if a normal image contains the name of the remote API
 (`paperust-remote-api`), and `just fw-remote` if a remote image does not; CI builds all four
 images. To check a built image as the updater of a board does:
-`cargo run -p paperust-platform --example verify_image -- x4pro out/fw/paperust-x4pro-remote.bin`.
+`cargo run -p paperust-platform --features dev-key --example verify_image -- x4pro out/fw/paperust-x4pro-remote.bin`.
+
+### Signing
+
+Every update path of Paperust requires an Ed25519 signature on a Paperust image (see
+[Installing](/guides/installing/#signatures)). `just fw` and `just fw-remote` build with the
+Cargo feature `dev-key`, which makes the image trust the development key whose private half is
+committed in `crates/paperust-platform/keys`, and sign the image with that key, so a build of
+your own installs on a device running another build of your own. A release image trusts only
+the release keys and is signed with the release key, which never enters a repository:
+
+```sh
+nix develop -c just keygen ~/.paperust/release-1.pem   # once; add the printed key to RELEASE_KEYS
+PAPERUST_RELEASE=1 PAPERUST_SIGNING_KEY=~/.paperust/release-1.pem nix develop -c just fw x4pro
+```
+
+A release build fails while `RELEASE_KEYS` is empty or `PAPERUST_SIGNING_KEY` is not set. The
+signature lives in reserved bytes of `esp_app_desc_t`, so the image keeps the layout the PapyriX
+updater checks. Details: `docs/RELEASE.md` in the paperust repository.
 
 `PAPERUST_FW_FEATURES` adds firmware features to any of these builds. `rollback-test` makes an image
 that panics 10 seconds after its first screen while it is still unconfirmed, to check on a

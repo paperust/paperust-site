@@ -24,7 +24,9 @@ clients (macOS, iOS, CUPS) or on a device.
 ## Print
 
 The printer announces itself over mDNS (Bonjour) as `Paperust`, service `_ipp._tcp` with the
-`_universal` subtype, at `paperust.local:631`. Its model name is `Paperust E-Reader`. It accepts
+`_universal` subtype, at `paperust.local:631`, from the reader's one mDNS responder (if another
+printer on the network is already called `Paperust`, the reader takes `Paperust (2)`, and
+`paperust-2.local` if the name is taken). Its model name is `Paperust E-Reader`. It accepts
 `image/urf` and `image/pwg-raster`, the raster formats of driverless printing, and reports
 monochrome, one-sided printing.
 

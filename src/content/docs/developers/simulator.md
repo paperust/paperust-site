@@ -28,6 +28,7 @@ adds the `window` feature and `--window`.
 | `--ntp SERVER`          | an NTP server a time sync really asks; repeatable. Without one the sync fails                |
 | `--web PORT`            | after the script, serve the card on `127.0.0.1:PORT` until stopped, the reader kept as it is |
 | `--web-code CODE`       | the access code of `--web` instead of a random one (for scripts)                             |
+| `--mdns PORT`           | with `--web`, the reader's mDNS responder on `127.0.0.1:PORT` (`paperust.local`, `_http._tcp`) |
 | `--window`              | interactive window (needs the `window` feature)                                              |
 | `--remote PORT`         | instead of a script: the remote image on `127.0.0.1:PORT` (0: any free port), see below      |
 | `--remote-mode MODE`    | `remote` (the reader) or `display`, instead of the mode in `remote.txt`                      |
@@ -84,7 +85,12 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
   Those exchanges are tested against fake peers on `127.0.0.1` in the `paperust-net` tests.
 - `--ntp SERVER` makes a real SNTP request with the device's own client; its time becomes the
   simulator's clock.
-- A firmware update only checks the image against the simulator board's tag; nothing is written.
+- A firmware update only checks the image as the firmware does (the board, and the signature
+  against the keys of a local build, the development key included); nothing is written. A
+  firmware upload over `--web` is checked the same way, strictly, as on the device.
+- `--mdns PORT` runs the same mDNS responder as the device beside the web server, on a loopback
+  port without multicast; `dig @127.0.0.1 -p PORT paperust.local` and
+  `dig @127.0.0.1 -p PORT _http._tcp.local PTR` query it.
 
 ## The remote image
 

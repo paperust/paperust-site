@@ -98,7 +98,9 @@ If `app0` no longer holds PapyriX, install a PapyriX release image again. Releas
 `papyrix-x4pro.bin` for the X4 Pro and `papyrix-xteink-c3.bin` for the X3 and X4, on the
 [PapyriX releases](https://github.com/bigbag/papyrix-reader/releases). Either:
 
-- copy it to the card as `/firmware.bin` and run **Settings → Firmware update** in Paperust, or
+- copy it to the card as `/firmware.bin` and run **Settings → Firmware update** in Paperust (the
+  settings screen is the one path that takes an unsigned PapyriX image; the web upload and
+  `/force_update.bin` refuse it), or
 - write it to `app0` over USB and select `app0`:
 
   ```sh
@@ -121,8 +123,9 @@ whether `/firmware.bin` was found.
    and the write cannot be cancelled.
 3. On success the screen shows `Update complete! Restarting...` and the device restarts after 2 s
    into the other slot.
-4. On failure it shows `Update failed`, or `Wrong firmware` if the image is for another chip or
-   board. Any button returns. The boot slot does not change.
+4. On failure it shows `Update failed`, `Wrong firmware` if the image is for another chip or
+   board, `Firmware is not signed` or `Firmware signature is not valid` (see
+   [Signatures](#signatures)). Any button returns. The boot slot does not change.
 
 `/firmware.bin` stays on the card after the update, as in PapyriX. Delete it from a computer or
 the web UI.
@@ -138,7 +141,7 @@ must be deleted on a computer, and then starts as it was.
 
 Before anything is erased, the whole image is read and checked: file size (at least 64 KB, at
 most the slot size `0x640000`), the magic byte, the chip ID (ESP32-S3 or ESP32-C3), the segments,
-the checksum, the SHA-256 and the board. Then the image is read a second time and written,
+the checksum, the SHA-256, the board and the signature. Then the image is read a second time and written,
 and the same checks run on exactly the bytes being written. A broken file therefore never erases
 the other slot.
 
@@ -157,11 +160,30 @@ How the board is checked depends on the image:
 
 A tag for another board, or two tags, refuse any image.
 
+### Signatures
+
+Every Paperust image must carry an Ed25519 signature by a key the running firmware trusts. The
+signature is kept inside the image, in reserved bytes of its descriptor, so a signed image has
+the size and layout the PapyriX updater expects and installs from PapyriX as before. Official
+releases are signed with the release key, which never leaves its owner; a build of your own
+(`just fw`) is signed with the development key, which only builds of your own trust.
+
+- An unsigned Paperust image is refused with `Firmware is not signed`, and one signed with an
+  unknown key or changed after signing with `Firmware signature is not valid`, on every path:
+  the settings, `/force_update.bin`, the web upload and the remote image.
+- Any other image is checked against its signature if it has one. A PapyriX release has none:
+  only **Settings → Firmware update**, which you start and confirm on the device, takes it, so
+  that going back to PapyriX from the card stays possible.
+
 ## Firmware updates from the web
 
 Start the web server ([Wi-Fi and file transfer](/guides/wifi-file-transfer/)), open
-`http://<ip>/` and use the **Firmware** tab to upload a `.bin` file. It is stored as
-`/firmware.bin`. Then run **Settings → Firmware update** on the device.
+`http://<ip>/` (or `http://paperust.local/`) and use the **Firmware** tab to upload a `.bin`
+file. The reader checks the image as an update would, signature included, as soon as the upload
+ends: an image it would not install is deleted and the page shows why (`Firmware is not
+signed`, `Firmware signature is not valid`, `Firmware is for another board`...), and an earlier
+`/firmware.bin` stays. A good image is stored as `/firmware.bin`. Then run **Settings → Firmware
+update** on the device. An unsigned PapyriX image cannot be uploaded: copy it to the card.
 
 ## Rollback
 
