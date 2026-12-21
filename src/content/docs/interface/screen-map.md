@@ -40,18 +40,19 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Home           | name, battery, card of the last book, buttons Read, Library, Apps, Settings                                                                    |
 | Library        | books folder, `Recent/`, `..`, folders, zip archives, books                                                                                    |
 | Book           | the page and the status line                                                                                                                   |
-| Book menu      | Continue reading, Library, Settings, Go to, Statistics, [Brightness, Warmth], bookmark, [Return], [Notes on this page], [Links on this page], bookmarks, chapters |
+| Book menu      | Continue reading, Library, Settings, Go to, Statistics, [Brightness, Warmth], bookmark, Search in the book, [Search results, Next match, Previous match], [Return], [Notes on this page], [Links on this page], bookmarks, chapters |
 | Note           | the page with a sheet over its lower two fifths: the note, "Back: close", its page `2/8` (`8/8+` cut)                                          |
 | Notes list     | Back, then "Note 1", "Note *"… for each reference of the page                                                                                  |
 | Links list     | Back, then each link of the page by its words, its number or "web" on the right                                                                |
 | Link notice    | the address of a link out of the book, or "Link not found"                                                                                     |
+| Search         | New search and the last five queries; the search keyboard (Latin, Cyrillic, digits); the results: New search with the count, each match with its text and page, Next matches |
 | Settings       | Back / Apply, 14 cycling settings, Font, Books folder, Time zone, Sync time, Wi-Fi networks, Calibre password, Firmware update, [4 light rows] |
 | Settings pages | saved Wi-Fi networks, Calibre password, firmware update                                                                                        |
 | Go to          | 0 % to 100 % in steps of 5 %                                                                                                                   |
 | Statistics     | progress, time read, sessions, pages turned                                                                                                    |
 | Apps           | Back, 2048, File transfer, Calibre Sync, LocalSend, Printer                                                                                    |
 | Network        | modes, scan, password keyboard, connecting, save password?, hotspot, then the service screen                                                   |
-| Working        | "Opening book", "Applying settings", "Go to" with a progress bar; "Opening the note" on the X3 and X4                                          |
+| Working        | "Opening book", "Applying settings", "Go to" with a progress bar; "Opening the note" on the X3 and X4; "Searching the book" with the matches found |
 | Error          | "Cannot read" with the reason                                                                                                                  |
 | Sleep          | custom image, cover or "Sleeping"; on external power, the clock                                                                               |
 | PapyriX import | "Erase the imported PapyriX files from the card?" Yes / No, once after the first start imported something                                     |
@@ -136,7 +137,11 @@ Book ──tap a link (X4 Pro)──► Book (the target) ──Back──► Bo
                                                   ├─ link to a note ──► Note
                                                   ├─ link out, to nothing ──► Link notice ──any button──► Links list
                                                   └─ Back ──► Book menu
-  Book menu ── Return (after a link) ──► Book (the page of the link)
+  Book menu ── Search in the book ──► Search: recent queries / keyboard ──► Working: searching ──► results
+  │                                    └─ results ── match ──► [Working: lay out to it] ──► Book (the match underlined)
+  │                                                └─ Next matches ──► Working: searching ──► results
+  Book menu ── Search results, Next match, Previous match (after a search) ──► results / Book (the match)
+  Book menu ── Return (after a link or a match) ──► Book (the page left)
 
 Settings ── Sync time ──► Network (time) ──Back──► Settings
 Settings ── Wi-Fi networks ──► networks ─┬─ Add ──► keyboard: name ──► password

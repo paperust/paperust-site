@@ -94,6 +94,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
       device)
 - [x] Links inside the book followed by a tap on the X4 Pro or from the book menu, with a way
       back; links out of the book show their address (not yet verified on a device)
+- [x] Search in the book without regard to case or diacritics, the matches listed and
+      underlined on their page, next and previous (not yet verified on a device)
 - [x] Reading statistics: progress, time read, sessions, pages turned (not yet verified on a
       device)
 - [x] Progress bar while a book opens or is laid out (not yet verified on a device)

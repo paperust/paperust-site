@@ -80,6 +80,10 @@ here; see [Related projects](/related/).
   tap on the X4 Pro, "Links on this page" in the book menu on every board, with "Return" (or
   Back on the X4 Pro) to the page of the link. A link out of the book shows its address. PapyriX
   shows links as plain text and does not follow them.
+- **Search.** Paperust searches the whole book without regard to case or diacritics (`ё` as `е`,
+  accented Latin letters as plain ones, ligatures as their letters), across lines, pages and
+  hyphenation, lists the matches with their text and page, and underlines a match on its page;
+  "Next match" and "Previous match" step through them. PapyriX has no search.
 - **Zip integrity.** Each entry read to the end is checked against the CRC-32 of the central
   directory; a mismatch is a read error, not garbage on the page. PapyriX does not check it.
 - **XML limits.** Every XML parser keeps at most 10 000 open elements or 64 KiB of their names.

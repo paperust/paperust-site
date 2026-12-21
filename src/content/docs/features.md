@@ -92,8 +92,8 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 - Touch on the X4 Pro: left third back, right third forward, middle for the menu, swipes to turn
   pages.
 - The book menu: continue reading, library, settings, "Go to" by percent (in steps of 5 %),
-  statistics, bookmarks (up to 50 per book), the notes and the links of the page and the
-  chapters.
+  statistics, bookmarks (up to 50 per book), search, the notes and the links of the page and
+  the chapters.
 - Notes: EPUB `noteref` links (and links of raised note numbers or `*`, `†`), FB2 links of
   `type="note"` and Markdown `[^1]` open the note in a sheet over the lower part of the page,
   laid out in the reader's font and paged when long (up to eight pages, `8/8+` when the note
@@ -108,6 +108,16 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   when the book closes, at a restart or sleep and with new reading settings). Looking for a
   target in a book of one file shows a message, and a key stops it. A link out of the book (a web address, an e-mail) is underlined with
   dots and shows its address instead of opening; a link to nothing says so.
+- Search in the book: "Search in the book" in the book menu takes a query on a keyboard of Latin
+  and Cyrillic letters and digits, or one of the last five queries. It finds the query anywhere
+  in the text in reading order, without regard to case or diacritics (`ёлка` finds `Ёлка` and
+  `елка`, `cafe` finds `CAFÉ`, `strasse` finds `Straße`), across lines, pages and hyphenation,
+  through soft hyphens and ligatures; note bodies are not searched. A message shows how far it
+  got and how many matches it found, and a key stops it. The results list each match with the
+  text around it and its page; up to 100 are kept at once on the X3 and X4 and 500 on the X4 Pro
+  (fewer when the text around them is long), and "Next matches" goes on. A match opens on its page with the matched letters underlined by a
+  thick bar until the page turns; "Next match", "Previous match" and "Return" (back to where the
+  search left) are in the book menu.
 - Reading statistics per book: progress, time read, sessions and pages turned.
 
 ![A book page with justified, hyphenated text](/screens/reader.png)
