@@ -96,6 +96,10 @@ here; see [Related projects](/related/).
 - **Hyphenation language.** In PapyriX the language is a global, so a text file opened after an
   EPUB inherits its language. Paperust passes it explicitly, and TXT and Markdown detect it from
   their first 4 KiB: Cyrillic is Russian (Ukrainian if ї, і, є or ґ appear), Latin is English.
+- **Hyphenation patterns from the card.** A book in a language without built-in patterns takes
+  them from a [pattern file](/guides/hyphenation/) on the card (Polish, Dutch, Portuguese and
+  others, converted from the TeX patterns of hyph-utf8); a changed file lays its books out again.
+  PapyriX hyphenates only its built-in languages.
 - **Long words.** The break point of a word wider than the line is found with a binary search
   before PapyriX's own check. The result is the same; it is faster.
 - **Typesetting.** A justified line ends exactly at the right margin: the pixels left over are

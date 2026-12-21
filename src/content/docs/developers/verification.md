@@ -19,7 +19,7 @@ repository keeps the snapshots its tests read:
 | Repository | Snapshots |
 | --- | --- |
 | `paperust-formats` | the document events of the test books and generated inputs, as digests (`tests/events.rs`) |
-| `paperust-hyphen` | hyphenation tries (`assets/`) and break points (`testdata/golden/hyphen`) |
+| `paperust-hyphen` | hyphenation tries (`assets/`) and break points (`testdata/golden/hyphen`); the pattern files of `patterns/`, converted again from the pinned TeX sources by `tools/hyph-convert` and compared byte for byte, and their break points compared with Liang's algorithm on the TeX patterns (word lists, the exceptions and 3000 random words a language, and with `HYPH_UTF8_TEX` every language of hyph-utf8 it converts) |
 | `paperust-text` | NFC and shaping (`testdata/golden/text`) |
 | `paperust-epd` | panel bus traces (`testdata/golden/epd`) |
 | `paperust-drivers` | BQ27220 capacity writes (the `ORACLE_*` constants of the `bq27220` tests); its register reads are tested on a fake bus too, at the edges of their conversions and with one refused read at a time |
@@ -106,7 +106,8 @@ from the network has a target:
 | `paperust-formats` | `zip` (every listed name looked up again, and the archive within small limits), `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `css_book`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png`, `bmp` (BMP rows and conversion with every dithering, within two budgets), `pipeline` (any size, target size, dithering, tone and linear light through the pipeline: a complete BMP of the size announced) |
 | `paperust-net` | `head` (the head parser of the HTTP core, whole and read in pieces), `chunked` (the chunk decoder, whole, in pieces and in place), `http` (the web server: request line, headers, query, multipart forms), `mdns` (the mDNS packet parser with its compression pointers, and the responder answering any packet), `ipp` (the printer end to end: attributes, then URF or PWG raster through the scaler; every row in the letterbox, every response parses again), `ipp_attributes` (the IPP request parser, and requests the response writer encodes parsed back), `raster` (the URF and PWG decoder, and pages encoded by the target decoded back), `localsend_json` (the prepare-upload body, and its entries written back as JSON), `localsend_query` (the route and query of a LocalSend request target), `calibre` (a Calibre session over an in-memory card: replies well formed, files closed and inside the books folder), `calibre_json` (the Calibre key search, deletions, error texts, book metadata, the discovery answer), `sntp` (the SNTP answer), `names` (names and paths from a browser) |
-| `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end, the first notes it finds laid out alone, the targets of its first links found, and a search for the longest word of its first page in batches of seven matches), `book_fb2_images`, `book_epub_images` (the same with the pictures converted), `book_pages` (the page cache read from damaged files, pages with notes, links and the cells of tables), `search` (a query and a text through the folded search of paperust-text, against a plain search of the folded text) |
+| `paperust-hyphen` | `pattern_file` (a pattern file read whole and in pieces, its length and checksum fixed or not, and every word hyphenated by a file that reads) |
+| `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end, the first notes it finds laid out alone, the targets of its first links found, and a search for the longest word of its first page in batches of seven matches, with the pattern files of paperust-hyphen on the card at the limits of the C3), `book_fb2_images`, `book_epub_images` (the same with the pictures converted), `book_pages` (the page cache read from damaged files, pages with notes, links and the cells of tables), `search` (a query and a text through the folded search of paperust-text, against a plain search of the folded text) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (`.epdfont` version 1 and 2 read from memory and in place through a glyph cache of 4 KiB, kerning, names, and drawing with whole and fine spacing through the renderer), `shape` (hostile text through bidi, line breaking and the shaper, measured and drawn as the reader does) |
 | `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
 | `paperust` (`crates/paperust-platform/fuzz`) | `firmware` (the check of an update image and its signature, on arbitrary bytes and on images it lays out and signs: the same verdict read whole and in pieces, the slot written with exactly the bytes checked, a byte changed after signing refused) |
@@ -141,7 +142,9 @@ in a font family from the card, the popup of a note in FB2 and EPUB, also while 
 still laid out, a large EPUB book with notes opened cold with a note, a link followed far into
 a large EPUB and FB2 book opened cold and back, a search of a large EPUB and FB2 book opened
 cold and its match in the last chapter, a search that fills the matches kept and its last match,
-a large EPUB and FB2 book with many tables and one of 1500 rows opened cold and warm, the custom sleep image at the largest size the reader converts,
+a large EPUB and FB2 book with many tables and one of 1500 rows opened cold and warm, a large
+EPUB and FB2 book in Dutch opened cold and warm with the pattern file `nl.hyph` on the card and
+without it, the custom sleep image at the largest size the reader converts,
 its web server with a novel open and its time synced, the heap then held with the radio on) and
 the network sessions under
 valgrind massif in a Linux container, and writes the peak heap table to `out/heap/heap.txt`:

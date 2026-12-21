@@ -326,9 +326,10 @@ firmware itself.
 | ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | Settings                                       | `/.config/paperust/settings.txt`                                                                                   |
 | Last book, recent books, statistics            | `last-book.txt`, `recent.txt`, `reading-stats.txt`                                                                 |
-| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `notes.bin` (where the note bodies of an FB2 book are), `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
+| Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `notes.bin` (where the note bodies of an FB2 book are), `cache.txt`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
+| Hyphenation patterns of other languages        | `hyphen/<language>.hyph` (put there by the user; `cache.txt` of a book records the files it used)                  |
 | Custom sleep image, its frame and its record   | `sleep/image`, `sleep/frame.bmp`, `sleep/frame.src`                                                                |
 | App saves                                      | `apps/2048.txt`                                                                                                    |
 | PapyriX files imported, question not answered  | `papyrix-import.txt`                                                                                               |

@@ -47,6 +47,7 @@ export default defineConfig({
             { slug: "guides/front-light" },
             { slug: "guides/auto-sleep" },
             { slug: "guides/settings" },
+            { slug: "guides/hyphenation" },
             { slug: "guides/remote" },
           ],
         },
