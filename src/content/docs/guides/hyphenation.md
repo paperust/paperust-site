@@ -20,7 +20,9 @@ Pattern files work in the simulator and pass their tests, but are not yet checke
    example: `/.config/paperust/hyphen/pl.hyph`. The web file manager does not show the hidden
    `.config` folder, so it cannot put the file there.
 3. Open the book. Books in that language that were laid out before are laid out again, once,
-   and keep their reading place.
+   and keep their reading place. The first `.hyph` file put in the folder also lays out again,
+   once, every book whose pages were made before Paperust read pattern files, whatever its
+   language: those pages do not say which files they were made with.
 
 Hyphenation must be on (**Settings → Hyphenation**). Nothing else needs to be set: the book's own
 language picks the file.
@@ -45,6 +47,8 @@ language picks the file.
   takes `pl.hyph`. Norwegian `nb`, `nn` and `no` take each other's files when their own is
   missing.
 - The name of the file must match the language written inside it, so a renamed file is not used.
+- Only a language of 2 to 8 letters names a file: a book whose language tag is anything else
+  takes none.
 
 A file that is missing, damaged, too large or of another language is not used: the book is
 laid out without hyphenation and the log says why. Nothing else happens. Once the file is
@@ -52,11 +56,16 @@ replaced, the book is laid out again with it.
 
 ## Size and memory
 
-A file is read whole into memory while it is used. The X3 and X4 read files of up to 96 KiB,
-keep one at a time and release it when the book closes. They also read a file only when enough
-memory is free beside it. The X4 Pro reads files of up to 1 MiB and keeps the last two it used.
-The files in the table are 1 KiB (Portuguese) to 64 KiB (Dutch). Patterns as large as
-Norwegian (155 KiB) or Hungarian (346 KiB) are read only on the X4 Pro.
+A file is read whole into memory while it is used. The X3 and X4 read files of up to 32 KiB:
+Polish, Czech, Estonian and the smaller files of the table, not Dutch (64 KiB). They keep one
+file at a time, release it when the book closes, and read it only when enough memory is free
+beside it for the rest of the layout. If the reader restarts while a file is being loaded (the
+memory ran out), the file is not loaded again until it is replaced, so the book opens without
+hyphenation instead of failing again. The X4 Pro reads files of up to 1 MiB and keeps the last
+two it used. The files in the table are 1 KiB (Portuguese) to 64 KiB (Dutch).
+
+A file of the same size and time counts as the same file; a file replaced through the web file
+manager while its book is open on the X4 Pro is picked up when the file transfer screen is left.
 
 ## Other languages
 

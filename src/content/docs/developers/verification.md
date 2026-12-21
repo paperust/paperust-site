@@ -143,8 +143,8 @@ still laid out, a large EPUB book with notes opened cold with a note, a link fol
 a large EPUB and FB2 book opened cold and back, a search of a large EPUB and FB2 book opened
 cold and its match in the last chapter, a search that fills the matches kept and its last match,
 a large EPUB and FB2 book with many tables and one of 1500 rows opened cold and warm, a large
-EPUB and FB2 book in Dutch opened cold and warm with the pattern file `nl.hyph` on the card and
-without it, the custom sleep image at the largest size the reader converts,
+EPUB and FB2 book in Polish and in Dutch opened cold and warm with its pattern file on the card
+and without it, the custom sleep image at the largest size the reader converts,
 its web server with a novel open and its time synced, the heap then held with the radio on) and
 the network sessions under
 valgrind massif in a Linux container, and writes the peak heap table to `out/heap/heap.txt`:
