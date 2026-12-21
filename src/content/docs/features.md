@@ -36,6 +36,14 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   by scaling the letters. A family from the card has one size, so its headings stay at that
   size, bold. Superscripts are raised and subscripts lowered, and a word cut by markup
   (`note<sup>12</sup>`, bold inside a word) stays one word.
+- Tables of EPUB, HTML and FB2 books are laid out as rows of cells in thin frames. Column widths
+  come from the content of the cells, and text wraps and is hyphenated within its column. Cells
+  can span columns and rows, and header cells are centred. The header row comes again at the top
+  of every page the table goes on to. A row moves to the next page whole unless it is taller
+  than a page. A table whose columns do not fit the page becomes a list, each cell on a line of
+  its own after the header of its column. A table nested in a cell becomes lines of that cell,
+  and pictures in cells are left out. Right-to-left text keeps the columns in their order from
+  the left. Markdown pipe tables stay text.
 - Pages are cached on the SD card and laid out in the background, so a laid-out book opens at once.
   The cache commits each EPUB document (spine item) of a book as it is laid out: after a restart the
   layout goes on in the document it stopped in instead of starting again from the beginning. The

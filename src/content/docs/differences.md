@@ -80,6 +80,10 @@ here; see [Related projects](/related/).
   tap on the X4 Pro, "Links on this page" in the book menu on every board, with "Return" (or
   Back on the X4 Pro) to the page of the link. A link out of the book shows its address. PapyriX
   shows links as plain text and does not follow them.
+- **Tables.** EPUB, HTML and FB2 tables are laid out as rows of framed cells, with spans, the
+  header row repeated on every page, and a list of header and value lines when the columns do
+  not fit. PapyriX shows `[Table omitted]` in place of an EPUB or HTML table and has no tables
+  in FB2.
 - **Search.** Paperust searches the whole book without regard to case or diacritics (`ё` as `е`,
   accented Latin letters as plain ones, ligatures as their letters), across lines, pages and
   hyphenation, lists the matches with their text and page, and underlines a match on its page;

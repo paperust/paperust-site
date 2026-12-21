@@ -193,7 +193,7 @@ which add the board, the network held from the start and an mDNS name.
    at once; HTML and EPUB, whose inputs are larger, in the reader's schedule and all at once.
    The parser of every format only emits the document events of `paperust-doc` (blocks with
    their insets, runs of words, line ends, titles, empty lines, pictures, anchors, chapters, page
-   breaks, references to notes and note bodies, links and their targets, each with its file of the book and its byte
+   breaks, references to notes and note bodies, links and their targets, tables, rows and cells, each with its file of the book and its byte
    offset in it), which the one `Paginator`
    of `paperust-layout` lays out, with an option where a format's rules differ (`docs/DOC_IR.md`
    of the `paperust` repository). A parser hands the pictures it finds to an `ImageSink` of the
@@ -205,8 +205,10 @@ which add the board, the network held from the start and an mDNS name.
    line height) and run styles (bold, italic, size, small capitals, raised or lowered, glued to
    the word before when markup cuts a word); each part is a switch of
    `CssRules`, so tests compare it with the pages of the parser version before it
-   (`PARSER_VERSION` 5, whose links are `CssRules::links`: the words of a link between
-   `LinkStart` and `LinkEnd`, a target where an id stands; version 4 brought the notes,
+   (`PARSER_VERSION` 6, whose tables are `CssRules::tables`: a table, its rows and its cells
+   with their spans and headers, a paragraph of a cell a line break; version 5 brought the links,
+   `CssRules::links`: the words of a link between `LinkStart` and `LinkEnd`, a target where an id
+   stands; version 4 brought the notes,
    `CssRules::notes`: references marked on their words, footnote bodies left out of the flow,
    and every note read alone by `EventSource::select_note` for the popup of a note). `paperust-formats` needs no fonts and no layout: it depends only on
    `paperust-doc` and `paperust-text`.
@@ -219,16 +221,20 @@ which add the board, the network held from the start and an mDNS name.
    from the card), each word stored with its size step and baseline; a glued run is joined to the
    word before it, with no space and no line break between them. Words are measured with the `Shaper` of
    `paperust-fonts` (fractional advances, kerning, joined Arabic, right-to-left runs) that the
-   renderer draws them with, so the two cannot drift. Each typesetting rule is a switch of
-   `Typesetting`, so tests compare a rule with the pages of the layout version before it
-   (`LAYOUT_VERSION` 5).
+   renderer draws them with, so the two cannot drift. A table is laid out as rows of cells, its
+   columns from the narrowest and widest widths of their cells, or as a list of header and value
+   lines when they do not fit, within bounds of 64 columns, 256 cells and 512 words kept at a
+   time. Each typesetting rule is a switch of `Typesetting`, so tests compare a rule with the
+   pages of the layout version before it (`LAYOUT_VERSION` 6, whose tables are
+   `Typesetting::tables`).
 3. **Page store** on the SD card: `/.config/paperust/cache/<hash>/pages.bin`, one append-only file
    of parts (the pages of one file of the source: one part for a plain book, one per EPUB document,
    a spine item), with the chapter list in `sections.txt` and the place in `position.txt`. The file
-   has a header (magic, format 7, book format, layout and parser versions, a key of the settings and
+   has a header (magic, format 8, book format, layout and parser versions, a key of the settings and
    the font, a fingerprint of the book file) with two commit slots, each in a sector of its own,
    then records: a record per page, the words as spans and one arena of their texts (then the
-   references to notes of its words and its links, if any), read with one
+   references to notes of its words, its links and the boxes of the cells of its tables, if
+   any), read with one
    allocation and drawn from its bytes, with a hash so that a damaged record is an error; and, when
    a part is laid out to its end, a part end with an index of its records and page starts and the
    anchors the table of contents points at. Pages are synced after every batch; a part end is synced

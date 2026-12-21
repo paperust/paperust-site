@@ -46,6 +46,9 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] CSS in EPUB and HTML: `tag`, `.class`, `tag.class` selectors and the main text properties
       (not yet verified on a device)
 - [x] HTML, XHTML and zipped HTML (not yet verified on a device)
+- [x] Tables in EPUB, HTML and FB2 as rows of framed cells with spans and the header row on
+      every page, or as a list when too wide; Markdown pipe tables stay text (not yet verified
+      on a device)
 - [x] Zip archives with one book open as the book, other archives open as folders (not yet
       verified on a device)
 - [x] Encodings: UTF-8, Windows-1251, KOI8-R, Windows-1252
