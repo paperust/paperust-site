@@ -140,7 +140,7 @@ runs the simulator on the X3 and X4 profiles (books, an EPUB of 2000 files, pict
 in a font family from the card, the popup of a note in FB2 and EPUB, also while the book is
 still laid out, a large EPUB book with notes opened cold with a note, a link followed far into
 a large EPUB and FB2 book opened cold and back, a search of a large EPUB and FB2 book opened
-cold and its match in the last chapter, the custom sleep image at the largest size the reader converts,
+cold and its match in the last chapter, a search that fills the matches kept and its last match, the custom sleep image at the largest size the reader converts,
 its web server with a novel open and its time synced, the heap then held with the radio on) and
 the network sessions under
 valgrind massif in a Linux container, and writes the peak heap table to `out/heap/heap.txt`:
