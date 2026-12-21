@@ -92,6 +92,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Notes (EPUB, FB2, Markdown) in a sheet over the page, opened by a tap on the reference on
       the X4 Pro or from the book menu; not at the bottom of the page (not yet verified on a
       device)
+- [x] Links inside the book followed by a tap on the X4 Pro or from the book menu, with a way
+      back; links out of the book show their address (not yet verified on a device)
 - [x] Reading statistics: progress, time read, sessions, pages turned (not yet verified on a
       device)
 - [x] Progress bar while a book opens or is laid out (not yet verified on a device)

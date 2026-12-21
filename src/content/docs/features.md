@@ -92,7 +92,8 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
 - Touch on the X4 Pro: left third back, right third forward, middle for the menu, swipes to turn
   pages.
 - The book menu: continue reading, library, settings, "Go to" by percent (in steps of 5 %),
-  statistics, bookmarks (up to 50 per book), the notes of the page and the chapters.
+  statistics, bookmarks (up to 50 per book), the notes and the links of the page and the
+  chapters.
 - Notes: EPUB `noteref` links (and links of raised note numbers or `*`, `†`), FB2 links of
   `type="note"` and Markdown `[^1]` open the note in a sheet over the lower part of the page,
   laid out in the reader's font and paged when long (up to eight pages, `8/8+` when the note
@@ -100,6 +101,12 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   board "Notes on this page" in the book menu does. Back closes it on the same page. EPUB
   footnotes and Markdown definitions are left out of the reading flow; EPUB end notes stay in
   it and open in the sheet too; notes are not placed at the bottom of the page.
+- Links: EPUB and HTML links to an id or another document, FB2 links that are not notes and
+  Markdown links to a heading are underlined and followed to their target: on the X4 Pro by a
+  tap, on every board from "Links on this page" in the book menu. Back on the X4 Pro, or
+  "Return" in the book menu, goes back to the page of the link (up to four steps, forgotten
+  when the book closes). A link out of the book (a web address, an e-mail) is underlined with
+  dots and shows its address instead of opening; a link to nothing says so.
 - Reading statistics per book: progress, time read, sessions and pages turned.
 
 ![A book page with justified, hyphenated text](/screens/reader.png)

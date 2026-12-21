@@ -106,7 +106,7 @@ from the network has a target:
 | `paperust-formats` | `zip` (every listed name looked up again, and the archive within small limits), `fb2`, `markdown`, `txt`, `html_normalizer`, `html`, `opf`, `toc`, `css`, `css_book`, `epub` (the events, without layout) |
 | `paperust-image` | `jpeg`, `png`, `bmp` (BMP rows and conversion with every dithering, within two budgets), `pipeline` (any size, target size, dithering, tone and linear light through the pipeline: a complete BMP of the size announced) |
 | `paperust-net` | `head` (the head parser of the HTTP core, whole and read in pieces), `chunked` (the chunk decoder, whole, in pieces and in place), `http` (the web server: request line, headers, query, multipart forms), `mdns` (the mDNS packet parser with its compression pointers, and the responder answering any packet), `ipp` (the printer end to end: attributes, then URF or PWG raster through the scaler; every row in the letterbox, every response parses again), `ipp_attributes` (the IPP request parser, and requests the response writer encodes parsed back), `raster` (the URF and PWG decoder, and pages encoded by the target decoded back), `localsend_json` (the prepare-upload body, and its entries written back as JSON), `localsend_query` (the route and query of a LocalSend request target), `calibre` (a Calibre session over an in-memory card: replies well formed, files closed and inside the books folder), `calibre_json` (the Calibre key search, deletions, error texts, book metadata, the discovery answer), `sntp` (the SNTP answer), `names` (names and paths from a browser) |
-| `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end, and the first notes it finds laid out alone), `book_fb2_images`, `book_epub_images` (the same with the pictures converted), `book_pages` (the page cache read from damaged files) |
+| `paperust` (`crates/paperust-app/fuzz`) | `book_txt`, `book_markdown`, `book_fb2`, `book_html`, `book_epub` (a book opened and laid out by the paginator to its end, the first notes it finds laid out alone, and the targets of its first links found), `book_fb2_images`, `book_epub_images` (the same with the pictures converted), `book_pages` (the page cache read from damaged files) |
 | `paperust` (`crates/paperust-gfx/fuzz`) | `bmp`, `epdfont` (`.epdfont` version 1 and 2 read from memory and in place through a glyph cache of 4 KiB, kerning, names, and drawing with whole and fine spacing through the renderer), `shape` (hostile text through bidi, line breaking and the shaper, measured and drawn as the reader does) |
 | `paperust` (`crates/paperust-web/fuzz`) | `http` (the routes of the web file manager) |
 | `paperust` (`crates/paperust-platform/fuzz`) | `firmware` (the check of an update image and its signature, on arbitrary bytes and on images it lays out and signs: the same verdict read whole and in pieces, the slot written with exactly the bytes checked, a byte changed after signing refused) |
@@ -138,7 +138,8 @@ nix develop -c just heap
 
 runs the simulator on the X3 and X4 profiles (books, an EPUB of 2000 files, pictures, a novel
 in a font family from the card, the popup of a note in FB2 and EPUB, also while the book is
-still laid out, a large EPUB book with notes opened cold with a note, the custom sleep image at the largest size the reader converts,
+still laid out, a large EPUB book with notes opened cold with a note, a link followed far into
+a large EPUB and FB2 book opened cold and back, the custom sleep image at the largest size the reader converts,
 its web server with a novel open and its time synced, the heap then held with the radio on) and
 the network sessions under
 valgrind massif in a Linux container, and writes the peak heap table to `out/heap/heap.txt`:
@@ -152,9 +153,9 @@ tools/golden/baseline.sh 1366c99   # a commit of main: its simulator and two run
 tools/golden/check.sh 1366c99      # this checkout against it
 ```
 
-run 998 scripts in the simulator (every screen by hand-written walks, chapter jumps, font and
+run 1021 scripts in the simulator (every screen by hand-written walks, chapter jumps, font and
 margin changes and restarts in the middle of a book, the time synced from an open book, notes
-opened from the book menu and by a tap, and seeded random walks with touch, sleep
+opened from the book menu and by a tap, links followed and returned from, and seeded random walks with touch, sleep
 and power) on the X4 Pro, X4 and X3 profiles, and record the status line and a hash of every
 frame. A change is compared with `main` screen by screen, and each difference it makes is
 explained. The commit's simulator is built with the libraries of its time; everything goes to

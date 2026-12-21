@@ -76,6 +76,10 @@ here; see [Related projects](/related/).
   of the reading flow (EPUB end notes stay in it), and an FB2 reference joins the
   word before it. PapyriX shows EPUB and Markdown notes where they stand in the text and the
   notes of an FB2 book not at all. Neither places notes at the bottom of the page.
+- **Links.** Links inside the book (EPUB, HTML, FB2, Markdown) are underlined and followed: a
+  tap on the X4 Pro, "Links on this page" in the book menu on every board, with "Return" (or
+  Back on the X4 Pro) to the page of the link. A link out of the book shows its address. PapyriX
+  shows links as plain text and does not follow them.
 - **Zip integrity.** Each entry read to the end is checked against the CRC-32 of the central
   directory; a mismatch is a read error, not garbage on the page. PapyriX does not check it.
 - **XML limits.** Every XML parser keeps at most 10 000 open elements or 64 KiB of their names.
