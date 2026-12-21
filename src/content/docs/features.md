@@ -105,7 +105,8 @@ Code: [paperust-formats](https://github.com/paperust/paperust-formats), [paperus
   Markdown links to a heading are underlined and followed to their target: on the X4 Pro by a
   tap, on every board from "Links on this page" in the book menu. Back on the X4 Pro, or
   "Return" in the book menu, goes back to the page of the link (up to four steps, forgotten
-  when the book closes). A link out of the book (a web address, an e-mail) is underlined with
+  when the book closes, at a restart or sleep and with new reading settings). Looking for a
+  target in a book of one file shows a message, and a key stops it. A link out of the book (a web address, an e-mail) is underlined with
   dots and shows its address instead of opening; a link to nothing says so.
 - Reading statistics per book: progress, time read, sessions and pages turned.
 
