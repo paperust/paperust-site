@@ -42,7 +42,7 @@ html and htm.
 ### Where books go
 
 Books are written into the **books folder** from the settings, `/books` by default (see
-[Settings](/guides/settings/#books-and-fonts)); PapyriX wrote them to `/Calibre`. If the folder did
+[Settings](/guides/settings/#device)); PapyriX wrote them to `/Calibre`. If the folder did
 not exist and Calibre creates it, the library starts there.
 
 Each book is written to a temporary file first and moved into place only when complete. If a
@@ -55,7 +55,7 @@ folder. Deleted books also leave the Recent list.
 ## Password
 
 Calibre can protect its wireless connection with a password. To use one on the reader, open
-**Settings → Calibre password**: `Set` (or `Change`) types it on the keyboard, `Clear` removes it.
+**Settings → Network → Calibre password**: `Set` (or `Change`) types it on the keyboard, `Clear` removes it.
 The settings row shows whether a password is set. The password is up to 64 bytes.
 
 It is stored in `/.config/paperust/calibre.txt`, base64-encoded (hidden from a casual look, not

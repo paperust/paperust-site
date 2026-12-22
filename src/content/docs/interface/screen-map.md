@@ -4,10 +4,10 @@ description: Every screen of Paperust, every control on it and every transition 
 ---
 
 This page maps every screen of the firmware and what each button and gesture does on it, as
-implemented on 2026-12-15. The source of truth is `crates/paperust-app/src/screens/` of
+implemented on 2026-12-15, with the settings of 2026-12-22. The source of truth is `crates/paperust-app/src/screens/` of
 `paperust` (a module per screen: `Screen::event` and the transition it returns) with the stack of
 screens in `shell/mod.rs` (`Shell::handle`, `Shell::apply`), the network screens in `transfer.rs`
-and the settings rows in `settings.rs`.
+and the settings in `screens/settings/`.
 
 ## Devices and controls
 
@@ -46,7 +46,7 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Links list     | Back, then each link of the page by its words, its number or "web" on the right                                                                |
 | Link notice    | the address of a link out of the book, or "Link not found"                                                                                     |
 | Search         | New search and the last five queries; the search keyboard (Latin, Cyrillic, digits); the results: New search with the count, each match with its text and page, Next matches |
-| Settings       | Back / Apply, 14 cycling settings, Font, Books folder, Time zone, Sync time, Wi-Fi networks, Calibre password, Firmware update, [4 light rows] |
+| Settings       | the groups Reading, Display, Clock & time, Device, Network with Back / Apply; the rows of a group; over them, the list of the values of a row or the stepper of the light |
 | Settings pages | saved Wi-Fi networks, Calibre password, firmware update                                                                                        |
 | Go to          | 0 % to 100 % in steps of 5 %                                                                                                                   |
 | Statistics     | progress, time read, sessions, pages turned                                                                                                    |
@@ -75,7 +75,7 @@ Home, Library and Book.
 
 Book menu, Go to and Statistics.
 
-![Settings list with the current values](/screens/settings.png)
+![The groups of the settings with their main values](/screens/settings.png)
 ![Apps: 2048, File transfer, Calibre Sync, LocalSend, Printer](/screens/apps.png)
 ![The 2048 game with touch arrows](/screens/2048.png)
 
@@ -152,17 +152,21 @@ Settings ── Firmware update ──► /firmware.bin: Power starts ──► 
 
 ### Settings rows
 
-One flat list of 23 rows, 27 with the front light:
-
 ```
+From home: the groups
 Back / Apply and return
-Font size · Alignment · Line spacing · First-line indent · Hyphenation · Page margins ·
-Text smoothing · Reading orientation · Language · Sleep screen · Clock · Date format ·
-Auto sleep · Clock on battery · Theme            (Power or tap: next value, wrapping)
-Font · Books folder · Time zone (UTC−12…UTC+14)  (next value, wrapping)
-Sync time › · Wi-Fi networks › · Calibre password › · Firmware update ›
-Brightness · Warmth · Light timer · Smooth light (X4 Pro)
+Reading ›       Font size* · Font* · Line spacing* · Page margins* · First-line indent* · Alignment ·
+                Hyphenation · Text smoothing · Reading orientation*
+Display ›       Theme · Language* · Sleep screen* · [Brightness± · Warmth± · Light timer* · Smooth light]
+Clock & time ›  Time zone* · Sync time › · Clock · Date format* · Clock on battery
+Device ›        Auto sleep* · Books folder* · Firmware update ›
+Network ›       Wi-Fi networks › · Calibre password ›
+
+From the book menu: Reading, with Back / Apply and return to the book first and All settings › last
 ```
+
+`*` opens the list of the values, `±` the stepper, the others switch in place; the rows in brackets
+are on the X4 Pro only. The time zone list has the zones of a region, with `‹ All regions` first.
 
 ### Network screens
 
@@ -188,7 +192,9 @@ Service screen: web server address, Calibre, LocalSend, Printer, time sync ─�
 | Library    | selection          | repeat         | open              | up; Home at top | —         | —            | row              | ↑↓ a screen |
 | Book       | page               | chapter        | book menu         | book menu       | —         | —            | thirds: ← menu → | ←→ page     |
 | Book menu  | selection          | repeat         | choose            | Continue        | —         | —            | row              | ↑↓ a screen |
-| Settings   | selection          | repeat         | next value / open | Back / Apply    | —         | —            | row              | ↑↓ a screen |
+| Settings   | selection          | repeat         | choose            | a level up; Back / Apply | choose | value ∓     | row              | ↑↓ a screen |
+| List of values | selection      | a page         | set               | cancel          | set       | a page       | value; outside: cancel | ↑↓ a page |
+| Stepper    | ±10 %              | repeat         | done              | cancel          | done      | ∓10 %        | − + bar, Done; outside: cancel | — |
 | Go to      | selection          | repeat         | go                | book menu       | —         | —            | row              | ↑↓ a screen |
 | Statistics | —                  | —              | book menu         | book menu       | —         | —            | book menu        | —           |
 | Note       | page of the note   | —              | book              | book            | —         | —            | sheet: next page; above: book | page |
@@ -202,8 +208,8 @@ Service screen: web server address, Calibre, LocalSend, Printer, time sync ─�
 These findings drive the [interface variants](/interface/):
 
 1. **The seven buttons of the X3 and X4 work as three.** Confirm works only in apps, the
-   keyboard, the network screens and the update; Left and Right only in 2048, the keyboard and
-   the network screens. Books, the library, menus and settings select with Power (on the right
+   keyboard, the network screens, the update and the settings; Left and Right only in 2048, the
+   keyboard, the network screens and the settings. Books, the library and menus select with Power (on the right
    edge of the X4, on the top of the X3), and Left and Right do not turn pages. The stock firmware
    of the same boards selects with Confirm and turns pages with Left and Right.
 2. **Hidden commands.** Apps on three buttons is holding Down on the home screen; chapter jumps
@@ -211,12 +217,11 @@ These findings drive the [interface variants](/interface/):
 3. **Back means different things.** On the home screen it opens the book, in the book it opens
    the menu, in the menu it returns to the book; on service screens Power does what Back does and
    stops the service.
-4. **Settings are a flat list of 22 to 26 rows** that mixes reading, display, clock, network,
-   firmware and light. Values only step forward, wrapping: moving the time zone back by one hour
-   takes 26 presses.
-5. **Settings opened from a book include the device settings**, and Apply may lay the book out
-   again for up to a minute. There is no quick font or light control in a book, apart from the
-   two light rows of the book menu, which also only step up, wrapping.
+4. **The settings were a flat list of 22 to 26 rows** whose values only stepped forward, wrapping;
+   since 2026-12-22 they are in groups, with lists of values.
+5. **Changed settings may lay the book out again** for up to a minute. There is no quick font or
+   light control in a book, apart from the two light rows of the book menu, which only step up,
+   wrapping.
 6. **The book menu mixes actions, light, bookmarks and chapters** in one list; in a book with a
    hundred chapters the bookmarks and actions scroll away.
 7. **Without touch, the X4 Pro also loses Back** (the key is part of the touch controller): from

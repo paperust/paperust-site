@@ -32,7 +32,7 @@ nix develop -c just fw-remote xteink-c3   # out/fw/paperust-xteink-c3-remote.bin
 The remote image has the same descriptor name and board tag as the normal image of its board
 and the version `<version>+remote`, so the updater of Paperust and the one of PapyriX accept it
 as any image for the board. Install it as in [Installing](/guides/installing/): as
-`/firmware.bin` through **Settings → Firmware update**, as `/force_update.bin` at startup, or
+`/firmware.bin` through **Settings → Device → Firmware update**, as `/force_update.bin` at startup, or
 over USB. The footer of the reader shows the version with `+remote`.
 
 ## The first start
@@ -171,7 +171,7 @@ python3 tools/remote/example_test.py http://<ip>:8080/ <code>
 
 Install the normal image (`paperust-<board>.bin`) as any update:
 
-- in remote mode, as `/firmware.bin` through **Settings → Firmware update** (copy it to the card,
+- in remote mode, as `/firmware.bin` through **Settings → Device → Firmware update** (copy it to the card,
   or upload it with the web file manager on port 80);
 - in either mode, as `/force_update.bin`, which the remote image installs at startup before it
   brings up its network;
@@ -184,4 +184,4 @@ If the first start after installing never gets a network, restart the device whi
 shows "No network yet" (a reset over USB, or its power taken away): the image is not confirmed
 until it has shown its first real screen, so the device goes back to the image it ran before
 (see [Rollback](/guides/installing/#rollback)). In remote mode, a button also starts the reader
-without the API, from which **Settings → Firmware update** installs the normal image.
+without the API, from which **Settings → Device → Firmware update** installs the normal image.

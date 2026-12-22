@@ -167,6 +167,8 @@ here; see [Related projects](/related/).
   clock starts and it holds while the charge stays at 95 % or more.
 - **Deep-sleep clock** ("Power saving" in PapyriX) is a setting of the sleep screen, not of a
   Clock app. A short tap on Power keeps the clock asleep; PapyriX wakes on it.
+- **Time zones** are those of the IANA database with their daylight saving time, not only an offset
+  from UTC.
 - **No scheduled NTP sync.** PapyriX syncs every 3, 6 or 24 hours while its Clock app is open;
   Paperust syncs only when asked, from the settings, and has no NTP server list.
 - **Auto-sleep** does not lower the CPU frequency when idle.

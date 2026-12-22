@@ -12,7 +12,7 @@ The front light works in the simulator and passes its tests, but is not yet chec
 
 ## Settings
 
-The last four rows of **Settings**:
+The last four rows of **Settings → Display**:
 
 | Setting      | Values                         | Default |
 | ------------ | ------------------------------ | ------- |
@@ -21,11 +21,12 @@ The last four rows of **Settings**:
 | Light timer  | Off, 30 s, 1 min, 2 min, 5 min | Off     |
 | Smooth light | Off, On                        | Off     |
 
-Each press of **Power** (or a tap) on Brightness or Warmth adds 10 %; after 100 % it goes back
-to 0 %. A change shows at once, before you leave the settings.
+Brightness and Warmth open a stepper: tap `−`, `+` or the bar, or press **Up** and **Down**; each step
+is 10 %. **Done** or **Power** keeps the level, **Back** or a tap outside puts the one before back. A
+change shows at once, before you leave the settings.
 
 **Brightness** and **Warmth** are also in the book menu, before the bookmarks, so you can change
-them while reading. They are applied and saved at once.
+them while reading: there each press adds 10 %, and after 100 % it goes back to 0 %. They are applied and saved at once.
 
 ## Light timer
 

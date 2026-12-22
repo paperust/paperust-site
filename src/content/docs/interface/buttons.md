@@ -55,8 +55,9 @@ bookmark, holding Back leaves the page, Left and Right turn pages, holding Left 
 moves a screen of the list (`xteink/x3-user-guide-eng/X3-ENG-User-Guide.txt`,
 `xteink/firmware-page/release-notes.md`).
 
-Compared with the current code: Confirm selects everywhere (now only in apps, the keyboard, the
-network screens and the update), Left and Right turn pages and change values, Power stops being
+Compared with the current code: Confirm selects everywhere (now only in the settings, apps,
+the keyboard, the network screens and the update), Left and Right turn pages (they already change
+the values of the settings), Power stops being
 "select". During the transition, Power still selects in lists while the hints already show
 Confirm.
 
@@ -148,8 +149,8 @@ the thumb.
 
 Groups are a list; Confirm opens a group. Inside: Up / Down choose the row, Left / Right step the
 value back and forth without wrapping, holding them repeats, Confirm toggles a switch or opens the
-value picker or a page, Back returns to the groups. Moving the time zone back an hour is one press
-of Left.
+value picker or a page, Back returns to the groups. In a list of values Left / Right move a page at
+a time. This is in the code.
 
 ## Other screens
 
@@ -177,11 +178,10 @@ network from the scan fills in the name; the password field shows its length.
 
 | Today                                                    | Proposed                                                   |
 | -------------------------------------------------------- | ---------------------------------------------------------- |
-| Confirm does nothing in books, library, menus, settings  | Select everywhere; in a book, the menu                     |
-| Left and Right do not turn pages                         | they turn pages; in settings, they change the value        |
+| Confirm does nothing in books, library, menus            | Select everywhere; in a book, the menu                     |
+| Left and Right do not turn pages                         | they turn pages (in settings they change the value already) |
 | selecting is Power on the edge of the case               | Confirm under the thumb; Power is the quick panel and sleep |
 | Back on the page opens the book menu                     | Back goes to the library, holding it goes home             |
 | Apps is holding Down on the home screen                  | four visible items, focus with the arrows                  |
 | no hints                                                 | a bar above the bottom row, Buttons guide                  |
-| values only step forward, wrapping                       | Left and Right step both ways, without wrapping            |
 | error: Confirm does nothing, Up / Down close it          | Confirm is Retry, Back is Library                          |

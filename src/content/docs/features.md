@@ -191,6 +191,8 @@ Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paper
   sleeping and moves it on every minute.
 - **Deep-sleep clock on battery** (setting "Clock on battery: Power saving"): the device sleeps
   and wakes once a minute to draw the time.
+- **Time zones** of the IANA database with their daylight saving time, chosen by region and city.
+  See [Clock and time sync](/guides/clock/#time-zone).
 - **Auto-sleep** after 5, 10, 15 or 30 minutes without input, or never. See
   [Auto-sleep](/guides/auto-sleep/).
 - **Front light** on the X4 Pro: brightness, warmth, a light timer and smooth fades. See
@@ -210,6 +212,8 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
   written, Paperust images must carry an Ed25519 signature by a key the firmware trusts, and a
   new image must confirm itself or the device returns to the previous one. Going back to PapyriX
   from the card stays possible. See [Installing](/guides/installing/).
+- **Settings** in five groups, with lists of values, a sample paragraph for the layout and a
+  stepper for the front light. See the [settings reference](/guides/settings/).
 - **Settings and Wi-Fi import** from PapyriX, once, on the first start: font size, line
   spacing, alignment, hyphenation, text smoothing, orientation, auto-sleep, the front light timer
   and smoothing, the sleep screen and the saved Wi-Fi networks; then one question whether to

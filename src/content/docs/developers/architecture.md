@@ -94,9 +94,10 @@ crates/paperust-web            the web file manager: the routes of the web serve
 crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames (fuzz/: fuzz targets)
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator: a simulated board under the runtime
-tools/golden                   the golden trace: every screen of 973 simulator scripts against a commit of main
+tools/golden                   the golden trace: every screen of 1065 simulator scripts against a commit of main
 tools/heap                     heap measurements under valgrind
 tools/otadata.py               builds and decodes the OTA boot-slot selector
+tools/tz                       generates the time zone table from a pinned tzdata release
 tools/web                      HTTP limit and load checks of the web server on a reader
 tools/remote                   a Python client of the remote API and an example test
 tools/siblings                 the shared Cargo [patch] and [env] configuration for side-by-side checkouts

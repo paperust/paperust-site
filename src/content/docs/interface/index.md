@@ -4,8 +4,9 @@ description: One screen structure for every board, mapped to touch, seven button
 ---
 
 :::caution[Proposal]
-This section is a design, not a description of the firmware: nothing in the variant pages is in
-the code yet. How the screens work today is on the [screen map](/interface/screen-map/).
+This section is a design, not a description of the firmware: of the variant pages only the settings
+are in the code (groups, lists of values, the stepper, Left and Right on a value), with five groups
+in place of the seven below. How the screens work today is on the [screen map](/interface/screen-map/).
 :::
 
 Version 2 of the design (2026-12-15), revised against the Xteink documents, Material Design 3 and
@@ -47,7 +48,7 @@ on the variant pages.
 | ----------------- | --------------------------------------------- | -------------------------------------------- |
 | Prev / Next       | neighbouring item                             | row of a list, page, key                     |
 | PrevBig / NextBig | large step                                    | a screen of a list, a chapter, a row of keys |
-| Dec / Inc         | change a value in place, without wrapping     | font size, light, time zone                  |
+| Dec / Inc         | change a value in place, without wrapping     | font size, light                             |
 | Select            | do what has the focus                         | open a book, press a key                     |
 | Context           | actions on what has the focus                 | bookmark the page, file details              |
 | Menu              | menu of the current place                     | book panel                                   |
@@ -118,8 +119,8 @@ Apps: 2048, File transfer, Calibre, LocalSend, Printer
 | on / off          | Hyphenation, Smoothing           | an On / Off switch or ✓                    | Select toggles in place                                   |
 | two choices       | 24h/12h, Alignment               | segments, both choices visible             | Dec / Inc or Select                                       |
 | up to 5 values    | Font size, Line spacing, Margins | segments on their own line under the label | Dec / Inc; without Left and Right, the value picker       |
-| a long list       | Font, Books folder, Date format  | the value on the right, `›`                | the value picker, open on the current value               |
-| a number          | Time zone, Brightness            | the value and `−` / `+`                    | Dec / Inc, repeating while held, without wrapping         |
+| a long list       | Font, Books folder, Time zone    | the value on the right, `›`                | the value picker, open on the current value               |
+| a number          | Brightness, Warmth               | the value and `−` / `+`                    | Dec / Inc, repeating while held, without wrapping         |
 
 Device settings apply at once. Only Appearance has Apply, because it may lay the book out again.
 
@@ -188,7 +189,7 @@ is low. Touch lock shows a 🔒 icon. Network screens show the network name and 
    work on every screen ([seven buttons](/interface/buttons/#input-mapping)).
 2. `‹ Home` at the root of the library; Back on the page goes to the library.
 3. A first-repeat delay of 0.6 s; the hint bar on boards without touch.
-4. Dec / Inc and the value picker; settings in groups.
+4. Dec / Inc and the value picker; settings in groups. **Done** (2026-12-22).
 5. The book panel, Appearance, Light, "back to where you were".
 6. Bookmark by Context; file details with Delete.
 7. Cancel for long work; questions and errors by the rules above.

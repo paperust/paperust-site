@@ -10,7 +10,7 @@ device.
 
 ## Saved networks
 
-**Settings → Wi-Fi networks** lists the saved networks, up to eight, in the order the device
+**Settings → Network → Wi-Fi networks** lists the saved networks, up to eight, in the order the device
 tries them. The number on the right of the settings row is how many are saved.
 
 - **Add** asks for the network name, then the password. With eight networks saved the title says
@@ -107,7 +107,7 @@ families, so a new one is refused when 64 exist. A font file is at most 4 MiB an
 with the `.epdfont` header (version 1 or 2). The bold face or a whole family can be deleted; a family folder
 that holds other files is kept.
 
-A new family shows up in **Settings > Font** the next time the settings screen opens, without a
+A new family shows up in **Settings → Reading → Font** the next time the settings screen opens, without a
 restart. New files of the family in use are read when the next book opens: while the web server
 runs no book is open, so the reader holds no font file then.
 

@@ -125,6 +125,7 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Sleep screen with a custom picture from the web file manager (not yet verified on a device)
 - [x] Clock instead of sleep while on external power (not yet verified on a device)
 - [x] Deep-sleep clock on battery that wakes once a minute (not yet verified on a device)
+- [x] IANA time zones with daylight saving time (not yet verified on a device)
 - [x] Auto-sleep after 5, 10, 15 or 30 minutes without input (not yet verified on a device)
 - [ ] Clock app with other clock faces
 

@@ -53,6 +53,13 @@ SHOTS = {
     "go-to": ("x4pro", "open", "power," + row(185) + ",idle", []),
     "statistics": ("x4pro", "open", "down,down,power," + row(220), []),
     "settings": ("x4pro", "home", HOME_SETTINGS, []),
+    # The clock group, "Time zone": the list of the fixed offsets, the regions, Europe.
+    "settings-time-zone": (
+        "x4pro",
+        "home",
+        HOME_SETTINGS + ",down,down,power,power,back,down,power",
+        [],
+    ),
     "apps": ("x4pro", "home", HOME_APPS, []),
     "2048": ("x4pro", "home", HOME_APPS + "," + row(105), []),
     "network-mode": ("x4pro", "home", HOME_APPS + "," + row(140), []),

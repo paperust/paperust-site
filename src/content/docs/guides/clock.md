@@ -24,19 +24,33 @@ shown and the device sleeps as usual.
 
 ## Clock settings
 
-In **Settings**:
+In **Settings → Clock & time**:
 
 | Setting          | Values                                                          | Default    |
 | ---------------- | --------------------------------------------------------------- | ---------- |
 | Clock            | 24-hour, 12-hour                                                | 24-hour    |
 | Date format      | YYYY/MM/DD, DD/MM/YYYY, MM/DD/YYYY, DD.MM.YYYY                  | YYYY/MM/DD |
-| Time zone        | UTC−12 to UTC+14 in whole hours; each press moves one hour east | UTC        |
+| Time zone        | IANA zones by region; fixed offsets UTC−12 to UTC+14            | UTC        |
 | Clock on battery | Off, Power saving                                               | Off        |
 | Sync time        | opens time sync                                                 | —          |
 
 The clock face is the "Big" face of PapyriX: hours and minutes in block digits, the weekday and
 date above them, the battery with a charging sign, and a hint at the bottom. Weekdays and the
 hint are translated into Russian when the interface is Russian; PapyriX has them in English only.
+
+### Time zone
+
+**Time zone** opens the list of the zones of the region in use, each city with its offset from UTC
+now (its offset of January 1970 while the time is not set). `‹ All regions`, or Back, leads to the regions: Europe, Asia, America, Africa, Australia and
+Pacific, Atlantic and Indian Ocean, and the fixed offsets. The clock follows the daylight saving
+time of the zone by itself, also asleep on battery.
+
+The 434 zones and their rules come from release 2026f of the
+[IANA time zone database](https://www.iana.org/time-zones) and are built into the firmware: a
+country that changes its rules later needs a firmware update, or a fixed offset meanwhile. The
+city names are in English in both interface languages. On the X3 and X4 Pro the
+files the reader writes to the card carry the local time; the X4 has no clock chip, and its files
+are dated 1980.
 
 ## Clock while charging
 
@@ -74,7 +88,7 @@ The X4 has no clock chip, so it has no clock asleep.
 
 ## Time sync
 
-**Settings → Sync time** sets the clock from the network over NTP.
+**Settings → Clock & time → Sync time** sets the clock from the network over NTP.
 
 1. Choose **Recent** or **Join Network** (no hotspot: it has no internet). A password typed for a
    new network is saved without asking.

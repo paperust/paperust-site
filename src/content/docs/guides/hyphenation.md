@@ -24,7 +24,7 @@ Pattern files work in the simulator and pass their tests, but are not yet checke
    once, every book whose pages were made before Paperust read pattern files, whatever its
    language: those pages do not say which files they were made with.
 
-Hyphenation must be on (**Settings → Hyphenation**). Nothing else needs to be set: the book's own
+Hyphenation must be on (**Settings → Reading → Hyphenation**). Nothing else needs to be set: the book's own
 language picks the file.
 
 | File      | Language   | Licence of the patterns |

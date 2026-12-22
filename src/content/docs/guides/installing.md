@@ -98,7 +98,7 @@ If `app0` no longer holds PapyriX, install a PapyriX release image again. Releas
 `papyrix-x4pro.bin` for the X4 Pro and `papyrix-xteink-c3.bin` for the X3 and X4, on the
 [PapyriX releases](https://github.com/bigbag/papyrix-reader/releases). Either:
 
-- copy it to the card as `/firmware.bin` and run **Settings → Firmware update** in Paperust (the
+- copy it to the card as `/firmware.bin` and run **Settings → Device → Firmware update** in Paperust (the
   settings screen is the one path that takes an unsigned PapyriX image; the web upload and
   `/force_update.bin` refuse it), or
 - write it to `app0` over USB and select `app0`:
@@ -115,7 +115,7 @@ Check the SHA-256 of a downloaded release against its `manifest.json` before you
 Paperust updates itself from a file in the root of the card, like PapyriX. There are two ways.
 
 **From the settings.** Put the image on the card as `/firmware.bin`, then open
-**Settings → Firmware update**. The screen warns not to power off or remove the card and says
+**Settings → Device → Firmware update**. The screen warns not to power off or remove the card and says
 whether `/firmware.bin` was found.
 
 1. Press **Power** to start. Up or Down goes back.
@@ -172,7 +172,7 @@ releases are signed with the release key, which never leaves its owner; a build 
   unknown key or changed after signing with `Firmware signature is not valid`, on every path:
   the settings, `/force_update.bin`, the web upload and the remote image.
 - Any other image is checked against its signature if it has one. A PapyriX release has none:
-  only **Settings → Firmware update**, which you start on the device, takes it, if it carries the
+  only **Settings → Device → Firmware update**, which you start on the device, takes it, if it carries the
   board tag, so that going back to PapyriX from the card stays possible. After the checks the
   screen says `Not signed and not Paperust`: hold Power for 3 seconds to install it anyway, or
   press any other button to go back. The remote image never takes it.
@@ -186,7 +186,7 @@ Start the web server ([Wi-Fi and file transfer](/guides/wifi-file-transfer/)), o
 file. The reader checks the image as an update would, signature included, as soon as the upload
 ends: an image it would not install is deleted and the page shows why (`Firmware is not
 signed`, `Firmware signature is not valid`, `Firmware is for another board`...), and an earlier
-`/firmware.bin` stays. A good image is stored as `/firmware.bin`. Then run **Settings → Firmware
+`/firmware.bin` stays. A good image is stored as `/firmware.bin`. Then run **Settings → Device → Firmware
 update** on the device. An unsigned PapyriX image cannot be uploaded: copy it to the card.
 
 ## Rollback

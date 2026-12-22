@@ -79,16 +79,16 @@ Power on a setting row opens a picker, open on the current value:
 ┌──────────────────────────────┐
 │ Time zone                    │
 ├──────────────────────────────┤
-│  ‹ Cancel                    │
-│  UTC+2                       │
-│▶ UTC+3                    ✓  │
-│  UTC+4                       │
+│  ‹ All regions               │
+│  Athens               UTC+2  │
+│▶ Berlin               UTC+1 ✓│
+│  Brussels             UTC+1  │
 └──────────────────────────────┘
 ```
 
-Up / Down move to the neighbouring value, holding them repeats, Power accepts and returns to the
-row, `‹ Cancel` or the Back key cancels. On / Off switches do not open a picker: Power toggles
-them in place. Moving the time zone back an hour is Power, Up, Power.
+Up / Down move to the neighbouring value, holding them moves a page, Power accepts and
+returns to the row, the Back key cancels; without it, Power on the marked value keeps it. On / Off switches do not open a picker: Power toggles
+them in place. This is in the code.
 
 ## Hints
 
@@ -103,7 +103,6 @@ sleep`; the full list is More › Buttons guide.
 | Home            | Up: Settings, Down: Library, hold Down: Apps, Power: Read    | focus over four items, Power opens; nothing hidden behind a hold                |
 | Library         | without Back there is no way home from the root              | the root starts with `‹ Home`; a folder with `..`                               |
 | Files           | open only                                                    | `Folder actions ›` at the end of the list: Details, Delete for a file chosen in a second list |
-| Settings        | 26 rows, values wrap                                         | groups of at most 10 rows; the value picker                                     |
 | Question        | —                                                            | buttons as rows, the safe one (Cancel) first                                    |
 | Keyboard        | Up / Down step keys, holding moves a row, Power types        | the same; the control row first                                                 |
 | Network service | Power acts as Back and stops the service                     | rows `‹ Back` and Stop; asks while receiving                                    |
