@@ -132,6 +132,13 @@ given: `std::fs` on the device and in the simulator, a card in memory in the tes
   frame for the dark theme.
 - **Long work** (opening a book, applying settings, laying out a book to its end) runs in steps
   through `Step::Settle`, which returns a progress frame now and then, until it returns nothing.
+- **Layout in idle time.** An open book is laid out to its end while there is no input. On the
+  X4 Pro a thread on the second core does it: it gets the parser with a batch of two pages to
+  make and gives both back, and the reader on the main loop writes the pages to the card, so
+  nothing is shared and a press does not wait for the layout. A turn past the pages laid out
+  waits for the batch that is out, then goes on by itself. Sleep, new settings and closing the
+  book stop the batch first. The X3 and X4 have one core and lay out in the main loop, two
+  pages at a time; their image does not hold the thread.
 - **Network.** The shell asks for the radio through `NetRequest` (connect, scan, start a hotspot,
   stop) and hears back through `NetEvent`. The board owns the radio. The web server, Calibre,
   LocalSend, the printer and SNTP run in worker threads with a stop flag and a bounded event

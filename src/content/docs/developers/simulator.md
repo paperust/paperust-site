@@ -29,6 +29,7 @@ adds the `window` feature and `--window`.
 | `--web PORT`            | after the script, serve the card on `127.0.0.1:PORT` until stopped, the reader kept as it is |
 | `--web-code CODE`       | the access code of `--web` instead of a random one (for scripts)                             |
 | `--mdns PORT`           | with `--web`, the reader's mDNS responder on `127.0.0.1:PORT` (`paperust.local`, `_http._tcp`) |
+| `--layout-thread`       | lay out books on a thread in idle time, as the X4 Pro does; always so with `--window` and `--remote` on that board |
 | `--window`              | interactive window (needs the `window` feature)                                              |
 | `--remote PORT`         | instead of a script: the remote image on `127.0.0.1:PORT` (0: any free port), see below      |
 | `--remote-mode MODE`    | `remote` (the reader) or `display`, instead of the mode in `remote.txt`                      |
@@ -50,6 +51,9 @@ adds the `window` feature and `--window`.
 
 Every step other than `wait` takes one simulated second, so reading time adds up in a script.
 There is no step for the Back key under the screen.
+
+A script lays out books on the thread of the loop, so its frames are the same in every run; with
+`--layout-thread` the page counts can differ from run to run until an `idle` step.
 
 Headless frames are written as `out/sim/<board>-NN.pgm`, one line per frame on standard output
 with its status. Frames shown on the way, such as the progress of a long layout, are saved too.
