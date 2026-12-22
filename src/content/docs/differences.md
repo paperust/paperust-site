@@ -257,6 +257,7 @@ here; see [Related projects](/related/).
   `esp_app_desc_t` (`project_name` `paperust-<board>` and the version), and checks other
   images, such as PapyriX releases, as PapyriX does: the tag is optional, but must name this
   board when present.
+- **Update over Wi-Fi.** The reader finds and downloads a newer release itself, when asked to.
 - **Signed images.** A Paperust image must carry an Ed25519 signature by a key the running
   firmware trusts, on every update path; PapyriX checks integrity only. The signature sits in
   the reserved bytes of `esp_app_desc_t`, so the PapyriX updater still installs a signed image.

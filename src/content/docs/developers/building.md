@@ -41,6 +41,7 @@ nix develop -c just check       # or run one command in it
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
 | `just fw-remote [board]`         | the [remote image](/guides/remote/) of the board: `out/fw/paperust-<board>-remote.bin`                     |
 | `just sign IMAGE [KEY]`          | sign a firmware image in place (Ed25519); without KEY, `PAPERUST_SIGNING_KEY` or the development key        |
+| `just release-files VERSION`     | both images and the signed manifest of a release in `out/release`, with the release key                    |
 | `just keygen PATH`               | make a signing key outside the repository and print its public half for `RELEASE_KEYS`                    |
 | `just flash-app1 [board]`        | write the image to `app1` and select it (ESP32-S3)                                                         |
 | `just boot-app0`                 | select `app0` again                                                                                        |

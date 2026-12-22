@@ -26,6 +26,7 @@ adds the `window` feature and `--window`.
 | `--script STEPS`        | comma-separated steps, see below                                                             |
 | `--plugged UTC`         | external power connected, the time of day in UTC seconds at the start: sleep shows the clock |
 | `--ntp SERVER`          | an NTP server a time sync really asks; repeatable. Without one the sync fails                |
+| `--updates URL`         | a folder with a release (`http`, ends in `/`) for the update over Wi-Fi; repeatable. Without one no server answers |
 | `--web PORT`            | after the script, serve the card on `127.0.0.1:PORT` until stopped, the reader kept as it is |
 | `--web-code CODE`       | the access code of `--web` instead of a random one (for scripts)                             |
 | `--mdns PORT`           | with `--web`, the reader's mDNS responder on `127.0.0.1:PORT` (`paperust.local`, `_http._tcp`) |
@@ -89,6 +90,8 @@ arrow to jump a chapter. The mouse is the finger on the touch screen.
   Those exchanges are tested against fake peers on `127.0.0.1` in the `paperust-net` tests.
 - `--ntp SERVER` makes a real SNTP request with the device's own client; its time becomes the
   simulator's clock.
+- `--updates URL` really downloads the release, whose manifest may be signed with the development
+  key; a device takes only a release key.
 - A firmware update only checks the image as the firmware does (the board, and the signature
   against the keys of a local build, the development key included); nothing is written. A
   firmware upload over `--web` is checked the same way, strictly, as on the device.

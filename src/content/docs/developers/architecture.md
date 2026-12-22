@@ -91,6 +91,7 @@ crates/paperust-hal            hardware traits: Clock, Storage (the card), and R
 crates/paperust-platform       boards as data (pins, panel, power policy, memory profile), input, touch, battery, clock time, front light, firmware image check (fuzz/: fuzz target)
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
+crates/paperust-update         the firmware update over Wi-Fi: the signed list of a release and the download
 crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames (fuzz/: fuzz targets)
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator: a simulated board under the runtime
@@ -159,7 +160,8 @@ each pass of it:
 1. the board's own work: the confirmation of a new image, the memory log;
 2. the radio: every request of the shell, then at most eight pieces of news, whose screens are
    shown once with the strongest refresh any of them asked for, then the web server's news
-   (the books deleted through it; the server itself answers on its own thread);
+   (the books deleted through it; the server itself answers on its own thread), then the
+   installation of an image that came over Wi-Fi;
 3. the battery, the time of day and external power, and the clock tick while the clock shows;
 4. every input event that waits: its request to the radio first (so the radio goes off before
    the sleep screen), the radio's frame, the event's own frame, the long work it announced with

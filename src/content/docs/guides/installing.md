@@ -179,6 +179,25 @@ releases are signed with the release key, which never leaves its owner; a build 
 - A refused or interrupted update erases the start of the spare slot, so a half-written image
   can never be started from it.
 
+## Firmware updates over Wi-Fi
+
+**Settings → Device → Update over Wi-Fi** looks for a newer release and installs it. No release
+is published yet, so the check finds none.
+
+1. Choose **Join Network** and a network, as for [file transfer](/guides/wifi-file-transfer/).
+2. The screen shows the new version, its size and the installed version, or `No newer version
+   found`.
+3. Press **Power** to download it. Back leaves at any time before the installation.
+4. The image is then checked and written like one from the card, with the same screen, and the
+   device restarts. The downloaded file is deleted.
+
+The reader looks for a release only when you open this screen. It sends nothing about itself.
+
+The X4 Pro reads the releases on GitHub over HTTPS, and a mirror if GitHub does not answer. The
+X3 and X4 have no memory for HTTPS and read the mirror over plain HTTP. The list of a release
+is signed, with the size and the SHA-256 of each image in it, so nobody between you and the server can
+change an image or offer an older version; they could only keep a new one from you.
+
 ## Firmware updates from the web
 
 Start the web server ([Wi-Fi and file transfer](/guides/wifi-file-transfer/)), open

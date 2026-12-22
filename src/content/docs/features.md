@@ -212,6 +212,8 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
   written, Paperust images must carry an Ed25519 signature by a key the firmware trusts, and a
   new image must confirm itself or the device returns to the previous one. Going back to PapyriX
   from the card stays possible. See [Installing](/guides/installing/).
+- **Update over Wi-Fi** at the press of a button: a signed list of the latest release, then its
+  image, over HTTPS on the X4 Pro and from a mirror over HTTP on the X3 and X4.
 - **Settings** in five groups, with lists of values, a sample paragraph for the layout and a
   stepper for the front light. See the [settings reference](/guides/settings/).
 - **Settings and Wi-Fi import** from PapyriX, once, on the first start: font size, line
