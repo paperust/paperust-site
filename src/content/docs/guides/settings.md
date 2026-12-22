@@ -117,6 +117,7 @@ See [Clock and time sync](/guides/clock/).
 | --------------- | ---------------------------------------------------------------------------------- | -------- | ----------------------- |
 | Auto sleep      | 5 min, 10 min, 15 min, 30 min, Never (see [Auto-sleep](/guides/auto-sleep/))       | 10 min   | `auto_sleep`            |
 | Books folder    | `/` (the whole card), then the folders at its root in alphabetical order           | `/books` | `books_folder`: `/path` |
+| Update over Wi-Fi | looks for a [newer release](/guides/installing/#firmware-updates-over-wi-fi)       | —        | —                       |
 | Firmware update | opens the [firmware update](/guides/installing/#firmware-updates-from-the-sd-card) screen | —  | —                       |
 
 - **Books folder** is where the library starts and where Calibre puts books. If the folder is not

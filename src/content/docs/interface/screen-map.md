@@ -147,6 +147,7 @@ Settings ── Sync time ──► Network (time) ──Back──► Settings
 Settings ── Wi-Fi networks ──► networks ─┬─ Add ──► keyboard: name ──► password
                                          └─ network ──► Edit / Move up / Move down / Forget
 Settings ── Calibre password ──► keyboard
+Settings ── Update over Wi-Fi ──► Network (update) ──► new version: Power downloads ──► progress ──► result / restart
 Settings ── Firmware update ──► /firmware.bin: Power starts ──► progress ──► result / restart
 ```
 
@@ -159,7 +160,7 @@ Reading ›       Font size* · Font* · Line spacing* · Page margins* · First
                 Hyphenation · Text smoothing · Reading orientation*
 Display ›       Theme · Language* · Sleep screen* · [Brightness± · Warmth± · Light timer* · Smooth light]
 Clock & time ›  Time zone* · Sync time › · Clock · Date format* · Clock on battery
-Device ›        Auto sleep* · Books folder* · Firmware update ›
+Device ›        Auto sleep* · Books folder* · Update over Wi-Fi › · Firmware update ›
 Network ›       Wi-Fi networks › · Calibre password ›
 
 From the book menu: Reading, with Back / Apply and return to the book first and All settings › last

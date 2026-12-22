@@ -153,7 +153,9 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Own data folder `/.config/paperust/`, so one SD card serves Paperust and PapyriX (not yet
       verified on a device)
 - [x] One-time import of the PapyriX settings on the first start (not yet verified on a device)
-- [ ] Release packaging with a manifest, and a beta on the device
+- [x] Update over Wi-Fi at the press of a button: a signed manifest, HTTPS to GitHub on the X4 Pro,
+      a mirror over HTTP for the X3 and X4 (not yet verified on a device)
+- [ ] The first release and its mirror, and a beta on the device
 
 ## Development
 
