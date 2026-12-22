@@ -217,6 +217,17 @@ or closes, so with its first page drawn), `before the radio`, `with the radio` (
 listens on its thread, whose 16 KiB stack comes from the heap; as the thread ends,
 `web: thread ends, N B of its 16384 B stack never used` tells how much of it was used) and `without the radio` (the driver dropped).
 
+Each screen has marks of its own, logged as it is left: the least free heap while it was open, and
+while it was opened, when the screen it replaced may still be in memory; then the same of all its
+visits since the start. The screen on top says it every 30 s with `so far`. Before the sleep and
+the restart of an update every screen shown since the start has a line, `sleep` (the sleep screen)
+among them:
+
+```text
+I (23456) paperust_fw_c3::host: heap screen reader: lowest 61000 B, opening it 40000 B; since start 58000 B, 38000 B
+I (34567) paperust_fw_c3::host: heap mark reader: lowest 58000 B, opening it 38000 B
+```
+
 1. Build the C3 image with these lines (`nix develop -c just fw xteink-c3`, signed with the
    development key: a device running a release refuses it, so install it by USB there) and install
    `out/fw/paperust-xteink-c3.bin` as `/firmware.bin` through **Settings → Device → Firmware update**
@@ -231,7 +242,8 @@ listens on its thread, whose 16 KiB stack comes from the heap; as the thread end
 
    Run 1, reading: wait on the home screen for one `alive` line, open the novel and turn ten
    pages, wait for an `alive` line, open the EPUB with pictures and turn to a picture, wait for
-   an `alive` line, go back to the home screen. Stop the monitor.
+   an `alive` line, go back to the home screen. Hold Power to sleep, which logs the marks of the
+   screens. Stop the monitor.
 3. Run 2, the network (a new log, `c3-heap-2.log`): from the home screen open **Apps → File
    transfer → Recent** (or **Join Network**) and wait for the web server screen; open its address
    in a browser, enter the code, upload a book of a few MB, wait for an `alive` line, then
