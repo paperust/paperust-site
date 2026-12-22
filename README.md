@@ -121,7 +121,7 @@ nix develop -c just build && nix develop -c just check-sync   # or: python3 tool
 ```
 
 It prints one line per problem and exits with status 1 if there is any. It is not part of CI: the
-deploy workflow checks out only this repository, and the other repositories are private.
+deploy workflow checks out only this repository.
 
 ## License
 
