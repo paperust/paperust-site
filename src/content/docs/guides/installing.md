@@ -15,7 +15,13 @@ PapyriX in the other slot, and read [Going back to PapyriX](#going-back-to-papyr
 firmware update.
 :::
 
-There are no release images yet: you build the image yourself.
+## Release images
+
+The [releases](https://github.com/paperust/paperust/releases) hold an image for each chip:
+`paperust-x4pro.bin` for the X4 Pro and `paperust-xteink-c3.bin` for the X3 and X4. To use one in
+place of a build of your own, put it in `out/fw/` of the clone and skip `just fw` below. The third
+file, `paperust-release.txt`, is the signed list that the
+[update over Wi-Fi](#firmware-updates-over-wi-fi) reads.
 
 ## What you need
 
@@ -181,8 +187,12 @@ releases are signed with the release key, which never leaves its owner; a build 
 
 ## Firmware updates over Wi-Fi
 
-**Settings → Device → Update over Wi-Fi** looks for a newer release and installs it. No release
-is published yet, so the check finds none.
+**Settings → Device → Update over Wi-Fi** looks for a newer release and installs it.
+
+:::note
+An update started from the release 0.1.0 can restart the X4 Pro in the middle of the writing. The
+firmware you had starts again: try the update once more.
+:::
 
 1. Choose **Join Network** and a network, as for [file transfer](/guides/wifi-file-transfer/).
 2. The screen shows the new version, its size and the installed version, or `No newer version

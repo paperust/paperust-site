@@ -149,16 +149,16 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 
 - [x] Update from the settings (`/firmware.bin`, also uploaded over the web UI) and from
       `/force_update.bin` at start: image check (size, chip, segments, checksum, SHA-256, board
-      by Paperust's descriptor or the PapyriX tag), boot confirmation and rollback (not yet
-      verified on a device)
+      by Paperust's descriptor or the PapyriX tag), boot confirmation and rollback (the
+      update from the settings and the confirmation verified on the X4 Pro only)
 - [x] Ed25519-signed images on every update path, a web upload checked before it is kept, the
       way back to PapyriX from the card kept (not yet verified on a device)
 - [x] Own data folder `/.config/paperust/`, so one SD card serves Paperust and PapyriX (not yet
       verified on a device)
 - [x] One-time import of the PapyriX settings on the first start (not yet verified on a device)
-- [x] Update over Wi-Fi at the press of a button: a signed manifest, HTTPS to GitHub on the X4 Pro,
-      a mirror over HTTP for the X3 and X4 (not yet verified on a device)
-- [ ] The first release and its mirror, and a beta on the device
+- [x] Update over Wi-Fi at the press of a button: a signed manifest, HTTPS to GitHub on the X4 Pro
+      (verified on the X4 Pro only), a mirror over HTTP for the X3 and X4 (not yet verified on a device)
+- [x] The first release, 0.1.0, and its mirror
 
 ## Development
 
