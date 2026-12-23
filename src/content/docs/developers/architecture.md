@@ -92,7 +92,7 @@ crates/paperust-platform       boards as data (pins, panel, power policy, memory
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
 crates/paperust-update         the firmware update over Wi-Fi: the signed list of a release and the download
-crates/paperust-remote         the remote image: the board wrapped for a browser or a test, the mirror of the frames (fuzz/: fuzz targets)
+crates/paperust-remote         the remote image and the test image: the board wrapped for a browser or a test, the mirror of the frames (fuzz/: fuzz targets)
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
 bins/paperust-sim              PC simulator: a simulated board under the runtime
 tools/golden                   the golden trace: every screen of 1065 simulator scripts against a commit of main
@@ -101,6 +101,7 @@ tools/otadata.py               builds and decodes the OTA boot-slot selector
 tools/tz                       generates the time zone table from a pinned tzdata release
 tools/web                      HTTP limit and load checks of the web server on a reader
 tools/remote                   a Python client of the remote API and an example test
+tools/cable                    a Python client of the test image over USB and the device check
 tools/siblings                 the shared Cargo [patch] and [env] configuration for side-by-side checkouts
 docs/                          plan, task list, navigation, firmware update notes, interface design
 ```
@@ -193,6 +194,10 @@ loop's own thread. Its display mode runs no shell at all: `Display<H: Host>`, a 
 shows the frames a client sends. The simulator runs both (`--remote`), and so do the firmware's
 remote images (the feature `remote`, `just fw-remote`; the X3 and X4 image display mode only),
 which add the board, the network held from the start and an mDNS name.
+
+The test image wraps the board the same way: `Cable<H: Host>` in the same crate takes its requests
+from the USB port and passes the radio and the sleep through to the board (the feature `cable`,
+`just fw-cable`; the simulator's `--cable`).
 
 ## The reading pipeline
 

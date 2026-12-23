@@ -40,6 +40,9 @@ nix develop -c just check       # or run one command in it
 | `just heap`                      | peak heap under valgrind in a container; the table goes to `out/heap/heap.txt`                             |
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
 | `just fw-remote [board]`         | the [remote image](/guides/remote/) of the board: `out/fw/paperust-<board>-remote.bin`                     |
+| `just fw-cable [board]`          | the [test image](/developers/verification/#device-check-over-usb): `out/fw/paperust-<board>-cable.bin`     |
+| `just cable-check [board] [port]` | one scenario on the simulator and, with a port, on a device; their frames compared                        |
+| `just backup-flash FILE`         | read the whole flash of the device into FILE (ESP32-S3)                                                    |
 | `just sign IMAGE [KEY]`          | sign a firmware image in place (Ed25519); without KEY, `PAPERUST_SIGNING_KEY` or the development key        |
 | `just release-files VERSION`     | both images and the signed manifest of a release in `out/release`, with the release key                    |
 | `just keygen PATH`               | make a signing key outside the repository and print its public half for `RELEASE_KEYS`                    |
@@ -68,14 +71,18 @@ nix develop -c just fw-remote xteink-c3   # -> out/fw/paperust-xteink-c3-remote.
 
 They keep the descriptor name and the board tag and add `+remote` to the version, so the images
 install each other. `just fw` fails if a normal image contains the name of the remote API
-(`paperust-remote-api`), and `just fw-remote` if a remote image does not; CI builds all four
-images. To check a built image as the updater of a board does:
+(`paperust-remote-api`), and `just fw-remote` if a remote image does not; CI builds them all. To check a built image as the updater of a board does:
 `cargo run -p paperust-platform --features dev-key --example verify_image -- x4pro out/fw/paperust-x4pro-remote.bin`.
+
+The test image, Cargo feature `cable`, is built with `just fw-cable` and has the version suffix
+`+cable`. A computer drives it over the USB cable
+([Device check over USB](/developers/verification/#device-check-over-usb)). `just fw` fails if a
+normal image contains the name of its protocol (`paperust-cable-protocol`).
 
 ### Signing
 
 Every update path of Paperust requires an Ed25519 signature on a Paperust image (see
-[Installing](/guides/installing/#signatures)). `just fw` and `just fw-remote` build with the
+[Installing](/guides/installing/#signatures)). `just fw`, `just fw-remote` and `just fw-cable` build with the
 Cargo feature `dev-key`, which makes the image trust the development key whose private half is
 committed in `crates/paperust-platform/keys`, and sign the image with that key, so a build of
 your own installs on a device running another build of your own. A release image trusts only

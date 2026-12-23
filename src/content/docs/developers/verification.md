@@ -194,6 +194,28 @@ is not yet done on a device. The normal images are checked not to contain the re
 (`just fw`), and `paperust-platform` tests that the normal and the remote image install each
 other.
 
+## Device check over USB
+
+The test image (`just fw-cable`, `docs/CABLE.md` in the firmware repository) lets a script on a
+computer drive a device over its USB cable: press buttons, wait until the reader is idle, read the
+frame, put files on the card, let the device sleep and wake by a timer, and read the log. Unlike the
+remote image it leaves Wi-Fi and sleep to the application. It works in the folder `/paperust-test` of
+the card and does not reach the rest of it.
+
+```sh
+nix develop -c just cable-check x4pro                        # on the simulator
+nix develop -c just cable-check x4pro /dev/cu.usbmodem1101   # and on a device, compared
+```
+
+`tools/cable/check.py` runs the same scenario on both: settings, the library, an EPUB and two text
+books, page turns, the book menu, a restart and a sleep. It fails when a step ends on another screen,
+a frame differs in one pixel, or the log of the device shows a panic or a watchdog. The simulator's
+half runs in CI. The check has not yet been run on a device.
+
+The input goes in after the drivers of the buttons and the touch screen, and the frame is the one given
+to the panel driver, so the buttons, the wake by Power and the picture on the panel still need a
+person.
+
 ## On the device
 
 What is verified on a device and what is not yet is on the [Roadmap](/roadmap/). Device checks
