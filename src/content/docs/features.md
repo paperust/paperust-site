@@ -150,7 +150,7 @@ Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paper
 - **Recent** books: up to 20, newest first, with the page where each was left. Books that are
   gone from the card drop out of the list.
 - **Resume**: after sleep or a power loss the device opens the same book on the same page.
-- **Apps**: the 2048 game, File transfer, Calibre Sync, LocalSend and Printer.
+- **Apps**: the 2048 game, File transfer, Calibre Sync, LocalSend, Printer and Book catalogs.
 - **Languages**: English and Russian interface.
 - **On-screen keyboard** for network names and passwords.
 
@@ -172,6 +172,9 @@ All network features are not yet checked on a device.
   [LocalSend](/guides/localsend/).
 - **Printer**: a driverless IPP printer, found by computers and phones over mDNS. Each page is
   shown on the screen and kept in `/printouts`. See [Printing](/guides/printing/).
+- **Book catalogs** (OPDS): browse and search a catalog, for example the one of your Calibre
+  server or Project Gutenberg, and download books to the books folder. Catalogs over HTTPS open
+  on the X4 Pro only. See [Book catalogs](/guides/catalogs/).
 - **mDNS**: while the web server or the printer runs (on a network or the hotspot), one responder
   announces the reader as `paperust.local` and them as services (`_http._tcp`, `_ipp._tcp`), with
   the probing and conflict handling of RFC 6762: if another device holds the name, the reader

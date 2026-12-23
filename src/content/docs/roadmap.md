@@ -136,6 +136,9 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Calibre wireless device with a working password (not yet verified on a device)
 - [x] LocalSend receiver (not yet verified on a device)
 - [x] Driverless IPP printer with an mDNS announcement (not yet verified on a device)
+- [x] Book catalogs (OPDS) with search and downloads, over HTTPS on the X4 Pro only (not yet verified
+  on a device)
+- [ ] LocalSend over HTTPS on the X4 Pro
 - [x] Time sync over NTP (not yet verified on a device)
 - [x] Password for the hotspot and an access code for the web server shown on the screen (not yet
   verified on a device)
