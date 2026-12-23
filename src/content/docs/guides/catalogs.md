@@ -7,8 +7,9 @@ Paperust opens OPDS catalogs, the lists of books that book servers and some onli
 to reading apps. You browse folders, search, and download a book to the card without a computer.
 
 :::note
-The catalogs pass their tests against servers on a computer and feeds of Project Gutenberg, but are
-not yet checked on a device.
+The catalogs are tested on an X4 Pro with Project Gutenberg over HTTPS: the feeds, the formats and the
+downloads. They have not been tried on an X3 or X4. The search of Project Gutenberg answers with error 404,
+as its feeds name a search description that the site no longer has.
 :::
 
 ## Add a catalog
