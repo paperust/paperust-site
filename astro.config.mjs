@@ -43,6 +43,7 @@ export default defineConfig({
             { slug: "guides/calibre" },
             { slug: "guides/localsend" },
             { slug: "guides/printing" },
+            { slug: "guides/catalogs" },
             { slug: "guides/clock" },
             { slug: "guides/front-light" },
             { slug: "guides/auto-sleep" },

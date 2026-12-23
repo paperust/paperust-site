@@ -239,6 +239,10 @@ here; see [Related projects](/related/).
 - There is no `Files` button. Entering the app does not try saved networks silently; it shows
   the same list of modes as the other network apps.
 
+**Book catalogs**
+
+- PapyriX has no OPDS client.
+
 **Time sync**
 
 - Its own SNTP client instead of the ESP-IDF one, with checks against forged replies: the origin

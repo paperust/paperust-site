@@ -50,7 +50,8 @@ goes to sleep; on the standby clock only holding Power does anything.
 | Settings pages | saved Wi-Fi networks, Calibre password, firmware update                                                                                        |
 | Go to          | 0 % to 100 % in steps of 5 %                                                                                                                   |
 | Statistics     | progress, time read, sessions, pages turned                                                                                                    |
-| Apps           | Back, 2048, File transfer, Calibre Sync, LocalSend, Printer                                                                                    |
+| Apps           | Back, 2048, File transfer, Calibre Sync, LocalSend, Printer, Book catalogs                                                                     |
+| Book catalogs  | Back, the catalogs, Add; for a catalog Open, Edit, Forget; keyboards for the address, user and password                                          |
 | Network        | modes, scan, password keyboard, connecting, save password?, hotspot, then the service screen                                                   |
 | Working        | "Opening book", "Applying settings", "Go to" with a progress bar; "Opening the note" on the X3 and X4; "Searching the book" with the matches found |
 | Error          | "Cannot read" with the reason                                                                                                                  |
@@ -76,7 +77,7 @@ Home, Library and Book.
 Book menu, Go to and Statistics.
 
 ![The groups of the settings with their main values](/screens/settings.png)
-![Apps: 2048, File transfer, Calibre Sync, LocalSend, Printer](/screens/apps.png)
+![Apps: 2048, File transfer, Calibre Sync, LocalSend, Printer, Book catalogs](/screens/apps.png)
 ![The 2048 game with touch arrows](/screens/2048.png)
 
 Settings, Apps and 2048.
@@ -110,8 +111,11 @@ Home
 ├─ Power, Back, tap Read/card ──► Book          (Power without a book: Library)
 ├─ Down, tap Library ───────────► Library ──Back at its top──► Home
 ├─ hold Down, tap Apps ─────────► Apps ─┬─ 2048 ──Back──► Apps
-│                                       └─ File transfer, Calibre Sync, LocalSend, Printer
-│                                            ──► Network ──Back──► Apps
+│                                       ├─ File transfer, Calibre Sync, LocalSend, Printer
+│                                       │    ──► Network ──Back──► Apps
+│                                       └─ Book catalogs ─┬─ Add ──► address, user, password
+│                                                         └─ catalog ──► Open ──► Network,
+│                                                                        Edit, Forget (Yes/No)
 └─ Up, tap Settings ────────────► Settings ──Back / Apply──► Home
 
 Library ──Power/tap folder, archive, .., Recent──► Library
@@ -181,6 +185,11 @@ Connecting ─┬─ joined, web server, new network ──► Save password? �
             ├─ joined ───────────────────────────► service screen
             └─ failed ───────────────────────────► Scan list
 Service screen: web server address, Calibre, LocalSend, Printer, time sync ──Back──► leave
+
+Book catalog ─┬─ folder, More, Next page ──► page ──Back──► the page before
+              ├─ book ──► its formats ──► download ──► "The book is on the card"
+              ├─ Search ──► keyboard ──► page of what was found
+              └─ Back on the first page ──► leave
 ```
 
 ## Screen and input

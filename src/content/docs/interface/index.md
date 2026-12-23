@@ -109,7 +109,7 @@ Settings: groups of at most 10 rows, each with a title              (changed)
 │                 Buttons guide ›                                   (new)
 └─ System         Firmware update ›, About                          (new)
 
-Apps: 2048, File transfer, Calibre, LocalSend, Printer
+Apps: 2048, File transfer, Calibre, LocalSend, Printer, Book catalogs
 ```
 
 ### Setting values
