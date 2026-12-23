@@ -132,14 +132,14 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 ## Network
 
 - [x] Wi-Fi: saved networks, scan and join, WPA2 hotspot (not yet verified on a device)
-- [x] Web server for file transfer with a QR code on the screen (not yet verified on a device)
+- [x] Web server for file transfer with a QR code on the screen (verified on the X4 Pro only)
 - [x] Calibre wireless device with a working password (not yet verified on a device)
-- [x] LocalSend receiver (not yet verified on a device)
-- [x] Driverless IPP printer with an mDNS announcement (not yet verified on a device)
-- [x] Book catalogs (OPDS) with search and downloads, over HTTPS on the X4 Pro only (not yet verified
-  on a device)
+- [x] LocalSend receiver (verified on the X4 Pro only)
+- [x] Driverless IPP printer with an mDNS announcement (verified on the X4 Pro only)
+- [x] Book catalogs (OPDS) with search and downloads, over HTTPS on the X4 Pro only (verified on
+  the X4 Pro only)
 - [ ] LocalSend over HTTPS on the X4 Pro
-- [x] Time sync over NTP (not yet verified on a device)
+- [x] Time sync over NTP (verified on the X4 Pro only)
 - [x] Password for the hotspot and an access code for the web server shown on the screen (not yet
   verified on a device)
 - [x] One mDNS responder: `paperust.local`, the web server and the printer, with probing and
