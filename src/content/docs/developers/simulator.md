@@ -35,6 +35,7 @@ adds the `window` feature and `--window`.
 | `--remote PORT`         | instead of a script: the remote image on `127.0.0.1:PORT` (0: any free port), see below      |
 | `--remote-mode MODE`    | `remote` (the reader) or `display`, instead of the mode in `remote.txt`                      |
 | `--remote-code CODE`    | the access code of `--remote` instead of the one in `remote.txt`                             |
+| `--cable`               | instead of a script: the test image, its USB port the standard streams, see below            |
 
 ## Script steps
 
@@ -121,3 +122,14 @@ The link is the network `Home` of the simulated radio on `127.0.0.1` (a hotspot 
 host names. `tools/remote/paperust_remote.py` is a Python client of the API; its
 `example_test.py` runs against the simulator or a device by address. On a device the same API
 comes with the [remote image](/guides/remote/) (`just fw-remote`).
+
+## The test image
+
+```sh
+nix develop -c just cable-check x4pro   # the scenario of the device check on the simulator
+```
+
+`--cable` runs the test image of the firmware on real time: requests on the standard input, answers
+on the standard output, as a device gives them over USB. A restart builds the image anew; a sleep
+ends by its timer. `tools/cable/paperust_cable.py` is the client. See
+[Device check over USB](/developers/verification/#device-check-over-usb).
