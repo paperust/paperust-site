@@ -138,7 +138,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Driverless IPP printer with an mDNS announcement (verified on the X4 Pro only)
 - [x] Book catalogs (OPDS) with search and downloads, over HTTPS on the X4 Pro only (verified on
   the X4 Pro only)
-- [ ] LocalSend over HTTPS on the X4 Pro
+- [x] LocalSend over HTTPS on the X4 Pro (verified with `curl`, not yet with the LocalSend app;
+  after 0.1.1)
 - [x] Time sync over NTP (verified on the X4 Pro only)
 - [x] Password for the hotspot and an access code for the web server shown on the screen (not yet
   verified on a device)

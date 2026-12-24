@@ -91,6 +91,7 @@ crates/paperust-hal            hardware traits: Clock, Storage (the card), and R
 crates/paperust-platform       boards as data (pins, panel, power policy, memory profile), input, touch, battery, clock time, front light, firmware image check (fuzz/: fuzz target)
 crates/paperust-builtin-fonts  the fonts built into the firmware
 crates/paperust-web            the web file manager: the routes of the web server and its page (fuzz/: fuzz target)
+crates/paperust-identity       the certificate a device shows to LocalSend senders
 crates/paperust-update         the firmware update over Wi-Fi: the signed list of a release and the download
 crates/paperust-remote         the remote image and the test image: the board wrapped for a browser or a test, the mirror of the frames (fuzz/: fuzz targets)
 firmware/paperust-fw           ESP-IDF firmware: the boards under the runtime (separate Cargo workspace, built in Docker)
@@ -343,6 +344,7 @@ firmware itself.
 | Last book, recent books, statistics            | `last-book.txt`, `recent.txt`, `reading-stats.txt`                                                                 |
 | Book cache, place, bookmarks, covers           | `cache/<hash>/`: `pages.bin`, `notes.bin` (where the note bodies of an FB2 book are), `cache.txt`, `sections.txt`, `position.txt`, `bookmarks.txt`, `cover.bmp`, `thumb.bmp`, `images/` |
 | Wi-Fi networks, Calibre password and device id | `wifi.txt`, `calibre.txt`, `calibre-device.txt`                                                                    |
+| Hotspot password, key of the LocalSend certificate | `hotspot.txt`, `localsend.txt`                                                                 |
 | Fonts                                          | `fonts/<family>/regular.epdfont`, `bold.epdfont`                                                                   |
 | Hyphenation patterns of other languages        | `hyphen/<language>.hyph` (put there by the user; `cache.txt` of a book records the files it used)                  |
 | Custom sleep image, its frame and its record   | `sleep/image`, `sleep/frame.bmp`, `sleep/frame.src`                                                                |

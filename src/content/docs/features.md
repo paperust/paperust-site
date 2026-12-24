@@ -168,7 +168,8 @@ All network features are not yet checked on a device.
   for.
 - **Calibre wireless device**: receives and deletes books, with an optional password. See
   [Calibre](/guides/calibre/).
-- **LocalSend** receiver over plain HTTP; files go to `/received`. See
+- **LocalSend** receiver, over HTTPS on the X4 Pro (after 0.1.1) and over plain HTTP on the X3 and
+  X4; files go to `/received`. See
   [LocalSend](/guides/localsend/).
 - **Printer**: a driverless IPP printer, found by computers and phones over mDNS. Each page is
   shown on the screen and kept in `/printouts`. See [Printing](/guides/printing/).
