@@ -1,14 +1,15 @@
 ---
 title: LocalSend
-description: Receive files from the LocalSend app over plain HTTP into /received.
+description: Receive files from the LocalSend app into /received, over HTTPS on the X4 Pro.
 ---
 
 [LocalSend](https://localsend.org) is an open-source app that sends files to nearby devices over
 Wi-Fi. Paperust receives files from it.
 
 :::note
-The receiver passes its tests against a simulated sender, but is not yet checked with the real
-LocalSend app or on a device.
+The receiver was run on an X4 Pro with requests sent by `curl`, and on a computer with the
+command-line sender of LocalSend. It is not yet checked with the LocalSend app itself or on an X3
+or X4.
 :::
 
 ## Start the receiver
@@ -17,13 +18,15 @@ LocalSend app or on a device.
 2. Choose **Recent**, **Join Network** or **Create Hotspot** (see
    [Wi-Fi and file transfer](/guides/wifi-file-transfer/)). On the hotspot, join the `Paperust`
    network from the sending device. A password typed for a new network is saved without asking.
-3. The screen shows `Waiting for files...`, the network and the address, `Device: Paperust` and
-   the reminder `Turn encryption off in LocalSend settings.`
+3. The screen shows `Waiting for files...`, the network and the address and `Device: Paperust`. The
+   X3 and the X4 add the reminder `Turn encryption off in LocalSend settings.`
 
 ## Send files
 
-1. In the LocalSend settings on the sender, turn **Encryption** off. Paperust speaks plain HTTP;
-   the HTTPS that LocalSend uses by default is not supported.
+1. On the X4 Pro leave the settings of LocalSend as they are: files come over HTTPS, which
+   LocalSend uses by default, or over HTTP if **Encryption** is off. The X3 and the X4 have no
+   memory for HTTPS, and versions up to 0.1.1 take HTTP only: there, turn **Encryption** off in the
+   LocalSend settings on the sender.
 2. Pick the files and choose **Paperust** from the device list.
 
 The receiver accepts every request without asking. While a file arrives the screen shows its
@@ -60,3 +63,7 @@ receiver could not start; press Power to try again.
 The receiver has no password and does not ask before accepting. Any device that can reach the
 reader can send it files. On the hotspot, that is whoever has its password. Use a trusted network and stop the receiver after
 the transfer.
+
+Over HTTPS a listener on the network cannot read the files. The X4 Pro makes its key once and keeps
+it in `/.config/paperust/localsend.txt`; senders know the reader by it. Delete the file for a new
+key.
