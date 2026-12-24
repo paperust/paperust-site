@@ -5,8 +5,7 @@ The documentation site, built with Astro and Starlight.
 Documentation, features, roadmap and setup guides of [Paperust](https://github.com/paperust/paperust),
 an independent, open-source e-reader firmware in Rust for [Xteink](https://www.xteink.com) e-paper
 readers. The site is static: Astro with the Starlight theme builds it into `dist/`, and Cloudflare
-Workers static assets serve it at https://paperust-site.paperust.workers.dev until a domain is
-chosen.
+Workers static assets serve it at https://paperust.com.
 
 ## Running and building
 
@@ -30,8 +29,8 @@ A push to `main` builds and publishes the site from GitHub Actions
 `astro check`, `astro build`, then `wrangler deploy`. Pull requests only check and build. The
 workflow reads the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and
 `CLOUDFLARE_ACCOUNT_ID`. [wrangler.jsonc](wrangler.jsonc) serves `dist/` without a Worker script,
-with the Starlight 404 page for unknown paths. Set `SITE_URL` at build time to get a sitemap and
-canonical URLs.
+with the Starlight 404 page for unknown paths. The sitemap and the canonical URLs use
+https://paperust.com; `SITE_URL` at build time overrides it.
 
 ## Structure
 

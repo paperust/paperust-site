@@ -1,11 +1,12 @@
 // Cloudflare Workers static assets: no Worker script, only the files of `astro build`.
-// Deploy with `just deploy` (`wrangler deploy`). Until a custom domain is chosen the site is
-// served on the account's workers.dev subdomain (https://paperust-site.<subdomain>.workers.dev);
-// add `routes` and turn `workers_dev` off once a domain is decided.
+// Deploy with `just deploy` (`wrangler deploy`), which also keeps the DNS record and the
+// certificate of the domain. The workers.dev address stays for the links given out before; the
+// canonical URL of every page is on the domain.
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "paperust-site",
 	"compatibility_date": "2026-12-01",
+	"routes": [{ "pattern": "paperust.com", "custom_domain": true }],
 	"workers_dev": true,
 	"preview_urls": false,
 	"assets": {

@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-SITE_URL = "https://paperust-site.paperust.workers.dev"
+SITE_URL = "https://paperust.com"
 SITE = Path(__file__).resolve().parent.parent
 DOCS = SITE / "src" / "content" / "docs"
 DIST = SITE / "dist"
