@@ -28,8 +28,10 @@ A push to `main` builds and publishes the site from GitHub Actions
 ([.github/workflows/deploy.yaml](.github/workflows/deploy.yaml)): `bun install --frozen-lockfile`,
 `astro check`, `astro build`, then `wrangler deploy`. Pull requests only check and build. The
 workflow reads the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and
-`CLOUDFLARE_ACCOUNT_ID`. [wrangler.jsonc](wrangler.jsonc) serves `dist/` without a Worker script,
-with the Starlight 404 page for unknown paths. The sitemap and the canonical URLs use
+`CLOUDFLARE_ACCOUNT_ID`. [wrangler.jsonc](wrangler.jsonc) serves `dist/`, with the Starlight 404
+page for unknown paths. [worker/index.ts](worker/index.ts) runs first: it redirects plain HTTP and
+`www.paperust.com` to https://paperust.com. Keep the zone setting "Always Use HTTPS" off: the X3 and
+X4 download updates from `dl.paperust.com` over plain HTTP. The sitemap and the canonical URLs use
 https://paperust.com; `SITE_URL` at build time overrides it.
 
 ## Structure
@@ -43,6 +45,7 @@ src/content/docs/         the pages, Markdown and MDX; the path is the URL
   interface/              screen map and interface design notes
   developers/             building, simulator, architecture, verification
 src/assets/ src/styles/   logo and custom CSS
+worker/index.ts           redirects to https://paperust.com
 public/screens/           simulator screenshots (tools/screens.py)
 tools/screens.py          remakes the screenshots
 tools/check-sync.py       checks that the READMEs and the site agree
