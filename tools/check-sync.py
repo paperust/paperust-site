@@ -63,6 +63,8 @@ def first_line(readme: Path) -> str | None:
 def resolve(path: str, fragment: str) -> str | None:
     """None if a site path and fragment resolve in dist/, else what is missing."""
     rel = path.strip("/")
+    if rel and not fragment and (DIST / rel).is_file():  # a screenshot, for example
+        return None
     page = DIST / rel / "index.html" if rel else DIST / "index.html"
     if not page.is_file():
         alt = DIST / f"{rel}.html"

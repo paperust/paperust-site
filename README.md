@@ -108,7 +108,7 @@ listed here in the same change set (see `AGENTS.md` in every repository).
 | `paperust` `docs/RELEASE.md`, `partitions.csv`, `tools/otadata.py`                     | [Install from the browser](src/content/docs/install.mdx), [Installing](src/content/docs/guides/installing.md), `src/installer/`, `public/install/` |
 | `paperust-net`                                                                        | [Features](src/content/docs/features.md) (Network), [Wi-Fi and file transfer](src/content/docs/guides/wifi-file-transfer.md), [Calibre](src/content/docs/guides/calibre.md), [LocalSend](src/content/docs/guides/localsend.md), [Printing](src/content/docs/guides/printing.md), [Clock](src/content/docs/guides/clock.md) (time sync), [Simulator](src/content/docs/developers/simulator.md) (network), [Verification](src/content/docs/developers/verification.md) (fuzzing) |
 | `paperust-site`                                                                       | this README                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
-| any repository added, renamed or removed                                              | [Architecture](src/content/docs/developers/architecture.md) (Repositories), [Building](src/content/docs/developers/building.md) (Library repositories), the README of `paperust`, `tools/siblings/config.toml` of `paperust` and the CI of every repository                                                                                                                                                                                                                    |
+| any repository added, renamed or removed                                              | [Architecture](src/content/docs/developers/architecture.md) (Repositories), [Building](src/content/docs/developers/building.md) (Library repositories), the README of `paperust`, `tools/siblings/config.toml` of `paperust` the CI of every repository and the page of the organization (`profile/README.md` of [paperust/.github](https://github.com/paperust/.github))                                                                                                                                                                                                                    |
 
 The one-line description of each repository is written once and used three times: as the first
 line of its README, in the Repositories table of
@@ -128,7 +128,7 @@ next to this one and after a build:
 - the repository map of the `paperust` README has the same repositories and descriptions;
 - the sync table above names every repository and links only pages that exist;
 - every repository the Features page links to is in the Repositories table and checked out;
-- every absolute link to a page of the site in a README resolves to a page in `dist/`, and to a
+- every absolute link to the site in a README resolves to a page or a file in `dist/`, and to a
   heading id when it has a `#fragment`;
 - every repository has `AGENTS.md` and a `CLAUDE.md` that contains only `@AGENTS.md`.
 
