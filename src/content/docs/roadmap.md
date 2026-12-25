@@ -138,8 +138,7 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Driverless IPP printer with an mDNS announcement (verified on the X4 Pro only)
 - [x] Book catalogs (OPDS) with search and downloads, over HTTPS on the X4 Pro only (verified on
   the X4 Pro only)
-- [x] LocalSend over HTTPS on the X4 Pro (verified with `curl`, not yet with the LocalSend app;
-  after 0.1.1)
+- [x] LocalSend over HTTPS on the X4 Pro (verified with `curl`, not yet with the LocalSend app)
 - [x] Time sync over NTP (verified on the X4 Pro only)
 - [x] Password for the hotspot and an access code for the web server shown on the screen (not yet
   verified on a device)
@@ -159,7 +158,11 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] One-time import of the PapyriX settings on the first start (not yet verified on a device)
 - [x] Update over Wi-Fi at the press of a button: a signed manifest, HTTPS to GitHub on the X4 Pro
       (verified on the X4 Pro only), a mirror over HTTP for the X3 and X4 (not yet verified on a device)
-- [x] The first release, 0.1.0, and its mirror
+- [x] Releases on GitHub, and their mirror
+- [x] [Web installer](/install/): installation, backup and choice of the slot from the browser
+      (verified on the X4 Pro only)
+- [x] Return to the previous slot when a new image does not confirm itself (verified on the X4 Pro
+      only)
 
 ## Development
 
@@ -167,8 +170,8 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Output compared with PapyriX code: pages, panel bus traces, images, UI scenes, hyphenation,
       text helpers, PapyriX settings files
 - [x] Fuzzing of every parser; heap measurements under valgrind
-- [ ] Split the libraries into one repository each (see
-      [Architecture](/developers/architecture/#repositories)) and publish them
+- [x] The general-purpose libraries in repositories of their own, all public (see
+      [Architecture](/developers/architecture/#repositories))
 
 ## Not planned
 

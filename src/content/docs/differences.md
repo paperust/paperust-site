@@ -220,7 +220,7 @@ here; see [Related projects](/related/).
 
 **LocalSend**
 
-- The X4 Pro receives over HTTPS too (after 0.1.1), so the sender may keep its encryption on.
+- The X4 Pro receives over HTTPS too, so the sender may keep its encryption on.
 - Received files are written to a temporary file and renamed into `/received` only when
   complete.
 - Free space is checked: a file that would leave less than 16 MiB free is refused.

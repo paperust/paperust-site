@@ -1,38 +1,119 @@
 ---
 title: Installing
-description: Flash Paperust into the spare app1 slot, go back to PapyriX, rollback, and firmware updates from the SD card and the web UI.
+description: Install Paperust from the browser, with esptool or from the SD card, go back to PapyriX, and update from the card, over Wi-Fi or from the web UI.
 ---
 
-Paperust keeps the partition table of PapyriX, and its images carry the PapyriX board tag so that
-the PapyriX updater installs them. The flash has two application
-slots: `app0` at `0x10000` and `app1` at `0x650000`, each `0x640000` bytes. During development
-Paperust goes into the spare slot `app1` while PapyriX stays in `app0`, and a small boot-slot
-selector (`otadata` at `0xe000`) decides which one starts.
+There are four ways to install Paperust. The first three need neither Nix nor Docker:
+
+| Way | You need | Checked on |
+| --- | --- | --- |
+| [From the browser](/install/) | Chrome or Edge on a computer, a USB cable | X4 Pro |
+| [From the command line](#from-the-command-line) | `esptool`, a USB cable | X4 Pro |
+| [From the SD card](#from-the-sd-card) | PapyriX on the reader, a card reader | nothing yet |
+| [A build of your own](#a-build-of-your-own) | Nix, Docker, a USB cable | X4 Pro |
 
 :::caution
-Paperust is in early development and most features are not yet checked on a device. Keep
-PapyriX in the other slot, and read [Going back to PapyriX](#going-back-to-papyrix) before any
-firmware update.
+Paperust is in early development and has run on the X4 Pro only. Keep your current firmware in the
+other slot, and read [Going back to PapyriX](#going-back-to-papyrix) before any firmware update.
 :::
+
+## The two slots
+
+Paperust keeps the partition table of PapyriX. The flash has two application slots: `app0` at
+`0x10000` and `app1` at `0x650000`, each `0x640000` bytes. A small boot-slot selector (`otadata` at
+`0xe000`) decides which one starts. So Paperust can go into one slot while your current firmware
+stays in the other. The [web installer](/install/) shows what is in both and which one starts, and
+lets you choose. The commands on this page write `app1` and leave `app0` alone.
+
+If your current firmware runs from `app1`, for example because it once updated itself, turn the
+commands round: write the image to `0x10000` with `otadata-app0.bin`, and go back with
+`otadata-app1.bin`.
+
+The X4 v2 Classic is not supported: it has the chip of the X4 Pro, and the image may damage it.
 
 ## Release images
 
 The [releases](https://github.com/paperust/paperust/releases) hold an image for each chip:
-`paperust-x4pro.bin` for the X4 Pro and `paperust-xteink-c3.bin` for the X3 and X4. To use one in
-place of a build of your own, put it in `out/fw/` of the clone and skip `just fw` below. The third
-file, `paperust-release.txt`, is the signed list that the
+`paperust-x4pro.bin` for the X4 Pro and `paperust-xteink-c3.bin` for the X3 and X4. The third file,
+`paperust-release.txt`, is the signed list with the SHA-256 of each image that the
 [update over Wi-Fi](#firmware-updates-over-wi-fi) reads.
 
-## What you need
+:::danger
+The `xteink-c3` image has never run on an X3 or X4. Use it only if you can recover the board
+over USB.
+:::
 
-- [Nix](https://nixos.org) with flakes and Docker. Nothing is installed system-wide; see
-  [Building](/developers/building/).
-- A clone of `github.com/paperust/paperust`.
-- A USB cable that carries data, and a device whose USB flashing is not locked. Some Xteink units
-  lock USB flashing; on those, only the SD card route works.
-- Close any serial monitor that holds the port.
+## From the command line
 
-## Flash to the spare slot (X4 Pro)
+`esptool` is Espressif's own flashing tool, a Python program. With
+[uv](https://docs.astral.sh/uv/) there is nothing to install: `uvx esptool` fetches and runs it.
+Without uv, `pipx run esptool` or `pip install esptool` do as well.
+
+The cable must carry data, and nothing else may hold the port. Some Xteink readers have USB flashing
+locked; on those only the [SD card](#from-the-sd-card) works.
+
+1. Save the whole flash first (16 MB; the file holds your Wi-Fi passwords, keep it to yourself):
+
+   ```sh
+   uvx esptool read-flash 0 0x1000000 xteink-backup.bin
+   ```
+
+2. Download the image for your reader and the boot-slot selectors:
+
+   ```sh
+   curl -LO https://github.com/paperust/paperust/releases/latest/download/paperust-x4pro.bin
+   curl -LO https://paperust.com/install/otadata-app1.bin
+   curl -LO https://paperust.com/install/otadata-app0.bin
+   ```
+
+   For the X3 and X4 take `paperust-xteink-c3.bin` instead, here and below. In PowerShell on Windows
+   write `curl.exe` instead of `curl`.
+
+3. Write the image to `app1` and select it:
+
+   ```sh
+   uvx esptool write-flash 0x650000 paperust-x4pro.bin 0xe000 otadata-app1.bin
+   ```
+
+The reader restarts into Paperust. To start the firmware in `app0` again:
+
+```sh
+uvx esptool write-flash 0xe000 otadata-app0.bin
+```
+
+`esptool` finds the port by itself. If you have more than one serial device, name it:
+`uvx esptool --port /dev/cu.usbmodem101 …` (`/dev/ttyACM0` on Linux, `COM3` on Windows).
+
+### Restoring a backup
+
+A backup from `esptool` or from the [web installer](/install/) goes back whole, with both firmwares,
+the settings in the flash and the slot that started:
+
+```sh
+uvx esptool write-flash 0 xteink-backup.bin
+```
+
+Write a backup only to the reader it came from.
+
+## From the SD card
+
+For readers with USB flashing locked, or without a computer that can run the other ways. A Paperust
+image carries the PapyriX board tag (`PAPYRIX-BOARD-V1:x4pro;` on the X4 Pro) for this one purpose:
+the updater of [PapyriX](https://github.com/bigbag/papyrix-reader) checks it, and then accepts the
+image.
+
+1. Download the image for your reader from the [releases](https://github.com/paperust/paperust/releases/latest).
+2. Copy it to the root of the card as `/firmware.bin`.
+3. Start the firmware update in the settings of PapyriX.
+
+The updater writes the slot that is not running, so PapyriX stays in its own. This way has not been
+checked on a device yet, and other firmwares have not been tried.
+
+## A build of your own
+
+This needs [Nix](https://nixos.org) with flakes, Docker and a clone of
+`github.com/paperust/paperust`; see [Building](/developers/building/). Nothing is installed
+system-wide.
 
 ```sh
 nix develop -c just fw x4pro          # build: out/fw/paperust-x4pro.bin
@@ -41,63 +122,32 @@ nix develop -c just monitor           # USB log
 ```
 
 `just fw` builds in Docker (`espressif/idf-rust`, pinned by digest). The first build takes
-several minutes; later builds reuse caches kept in named Docker volumes.
-
-`just flash-app1` runs `esptool` from the Nix shell. It writes the image to `0x650000`, then
-writes an `otadata` that selects `app1` to `0xe000`. PapyriX in `app0` is not touched.
-
-If the port is not found, set it explicitly:
-
-```sh
-PAPERUST_PORT=/dev/cu.usbmodem101 nix develop -c just flash-app1 x4pro
-```
-
-To see which slot boots next:
+several minutes; later builds reuse caches kept in named Docker volumes. `just flash-app1` runs
+`esptool` from the Nix shell as above, and `just boot-app0` selects `app0` again. If the port is not
+found, set it: `PAPERUST_PORT=/dev/cu.usbmodem101`. To see which slot boots next:
 
 ```sh
 nix develop -c just slot
 ```
 
-### X3 and X4 (ESP32-C3)
-
-The `flash-app1` recipe is written for the ESP32-S3. The image for the X3 and X4 is built with
-`just fw xteink-c3` and written with `esptool` for the C3 chip:
-
-```sh
-nix develop -c just fw xteink-c3      # out/fw/paperust-xteink-c3.bin
-nix develop -c esptool --chip esp32c3 write-flash -z 0x650000 out/fw/paperust-xteink-c3.bin
-nix develop -c sh -c 'tools/otadata.py app1 > out/fw/otadata-app1.bin'
-nix develop -c esptool --chip esp32c3 write-flash 0xe000 out/fw/otadata-app1.bin
-```
-
-:::danger
-The `xteink-c3` image has never run on an X3 or X4. Use it only if you can recover the board
-over USB.
-:::
-
-### Through the PapyriX updater
-
-A Paperust image carries the PapyriX board tag (`PAPYRIX-BOARD-V1:x4pro;` on the X4 Pro) for
-this one purpose: the PapyriX updater checks it, and then accepts the Paperust image from the SD
-card or its web UI. Paperust's own updater accepts PapyriX images (see
-[Image checks](#image-checks)). Paperust's updater writes the slot that is not
-running. This route is not yet checked on a device.
+`flash-app1` is written for the ESP32-S3. An image for the X3 and X4 (`just fw xteink-c3`) goes to the
+reader with the commands of [From the command line](#from-the-command-line).
 
 ## Going back to PapyriX
 
-While PapyriX is still in `app0`, going back is one command:
+While PapyriX is still in one of the slots, going back is a matter of selecting it: **Start app0**
+in the [web installer](/install/), or with `esptool`:
 
 ```sh
-nix develop -c just boot-app0
+curl -LO https://paperust.com/install/otadata-app0.bin
+uvx esptool write-flash 0xe000 otadata-app0.bin
 ```
-
-It writes an `otadata` that selects `app0`. Run `just flash-app1` again to return to Paperust.
 
 :::caution[A firmware update always writes the other slot]
 An update started from Paperust running in `app1` (from the settings or `/force_update.bin`)
 overwrites PapyriX in `app0`. A failed write that got past the first sector also leaves `app0`
-erased. After that, `just boot-app0` is no longer a way back. Check `just slot` before and after
-an update.
+erased. After that, selecting `app0` is no longer a way back. The [web installer](/install/) shows
+what each slot holds.
 :::
 
 If `app0` no longer holds PapyriX, install a PapyriX release image again. Release files are
@@ -110,8 +160,7 @@ If `app0` no longer holds PapyriX, install a PapyriX release image again. Releas
 - write it to `app0` over USB and select `app0`:
 
   ```sh
-  nix develop -c esptool --chip esp32s3 --baud 460800 write-flash -z 0x10000 papyrix-x4pro.bin
-  nix develop -c just boot-app0
+  uvx esptool write-flash 0x10000 papyrix-x4pro.bin 0xe000 otadata-app0.bin
   ```
 
 Check the SHA-256 of a downloaded release against its `manifest.json` before you write it.
@@ -221,8 +270,9 @@ update** on the device. An unsigned PapyriX image cannot be uploaded: copy it to
 ## Rollback
 
 Rollback is enabled in the bootloader of PapyriX on these devices and in the Paperust
-application config. A Paperust image installed by either updater starts in a "pending" state
-and must confirm itself:
+application config. A Paperust image installed by either updater or by the
+[web installer](/install/) starts in a "pending" state and must confirm itself (one written with
+`esptool` as above does not, and starts whatever happens):
 
 - Paperust confirms the running image 30 seconds after its first screen is shown. If it goes
   to sleep or starts another update before that, it confirms just before, once its first screen
@@ -233,4 +283,5 @@ and must confirm itself:
 - While an image is unconfirmed, ESP-IDF refuses to start another update, so a
   `/force_update.bin` waits for the next start.
 
-Rollback, the update screens and both update paths are not yet checked on a device.
+On an X4 Pro the confirmation, the return to the previous slot after an early restart, and the
+updates from the card and over Wi-Fi have been checked. `/force_update.bin` has not.

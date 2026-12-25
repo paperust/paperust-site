@@ -16,8 +16,9 @@ dev: _deps
 build: _deps
     bun --bun astro build
 
-# Type and content check, then the build.
+# The tests of the web installer, the type and content check, then the build.
 check: _deps
+    bun test src
     bun --bun astro check
     bun --bun astro build
 

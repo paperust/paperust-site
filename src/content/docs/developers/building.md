@@ -36,7 +36,7 @@ nix develop -c just check       # or run one command in it
 | `just sim [board] [args]`        | the [simulator](/developers/simulator/), headless                                                          |
 | `just sim-window [board] [args]` | the simulator in a window                                                                                  |
 | `just fuzz [seconds] [targets]`  | [fuzzing](/developers/verification/#fuzzing)                                                               |
-| `just fuzz-all [seconds]`        | every fuzz target for the given time (120 s by default), as the CI is to run them                          |
+| `just fuzz-all [seconds]`        | every fuzz target for the given time (120 s by default)                          |
 | `just heap`                      | peak heap under valgrind in a container; the table goes to `out/heap/heap.txt`                             |
 | `just fw [board]`                | firmware image in Docker: `x4pro` or `xteink-c3`                                                           |
 | `just fw-remote [board]`         | the [remote image](/guides/remote/) of the board: `out/fw/paperust-<board>-remote.bin`                     |
@@ -145,8 +145,7 @@ other repositories (`PAPERUST_FORMATS_DIR`, `PAPERUST_IMAGE_DIR`):
 cd paperust && nix develop -c just siblings
 ```
 
-Cargo loads every patch in every workspace, so all the patched checkouts must be present. Until
-the repositories are published, `Cargo.lock` must already hold the patched packages. Every
+Cargo loads every patch in every workspace, so all the patched checkouts must be present. Every
 library builds and tests on its own with `nix develop -c just check` in its checkout. The CI of
 each repository that depends on other libraries checks out the other library repositories and
 the firmware repository next to it and copies `tools/siblings/config.toml` the same way.

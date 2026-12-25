@@ -1,0 +1,74 @@
+---
+title: Install from the browser
+description: The web installer of Paperust for the Xteink X4 Pro, X3 and X4. It needs only Chrome or Edge on a computer and a USB cable.
+---
+
+import Installer from "../../components/Installer.astro";
+
+Connect the reader with a USB cable, and this page writes the latest release of Paperust into it.
+There is nothing to install on the computer. It needs a browser with Web Serial: Chrome, Edge or
+another Chromium browser on a computer.
+
+:::caution[Before you start]
+- Paperust is in early development, and it has run on the **X4 Pro only**. On the X3 and X4 it has
+  never been tried: install it there only if you can recover the reader over USB.
+- The **X4 v2 Classic is not supported**. It has the same chip as the X4 Pro, so the page cannot
+  tell them apart, and the image may damage it.
+- Keep your current firmware: the reader has two slots, `app0` and `app1`, and Paperust needs one.
+- Save a backup of the flash the first time. It takes about a minute, and it is the way back
+  whatever happens.
+:::
+
+<Installer />
+
+## How it goes
+
+1. Wake the reader and plug it in with a cable that carries data. Close any other program that
+   uses its port.
+2. Press **Connect the reader** and choose it in the window of the browser: `USB JTAG/serial debug
+   unit`. The reader stops where it is, and the screen keeps its last picture.
+3. The page shows what is in both slots and which one starts now. It offers the slot that keeps
+   your other firmware; choose another one if you wish.
+4. Press **Save a backup of the flash** and keep the file to yourself: it holds everything the
+   reader remembers, Wi-Fi passwords included.
+5. Confirm the model and press **Install**. The writing takes about half a minute, and then the
+   reader restarts into Paperust.
+
+Leave the reader on for a minute after that. Paperust confirms itself 30 seconds after its first
+screen; if it does not get that far, the next start goes back to the firmware in the other slot.
+
+Later releases install from the reader itself: **Settings → Device → Update over Wi-Fi**
+([more](/guides/installing/#firmware-updates-over-wi-fi)).
+
+## Going back
+
+Connect the reader here again and press **Start app0** (or **app1**): it restarts into the firmware
+of that slot. Nothing else changes, and you can switch as often as you like.
+
+To write a backup back, see [Restoring a backup](/guides/installing/#restoring-a-backup).
+
+## What the page does
+
+- It reads the chip, the partition table and the start of both slots, and refuses a device that is
+  not laid out like an Xteink reader. Until you press a button that says so, it writes nothing.
+- It takes the image from the latest [release](https://github.com/paperust/paperust/releases)
+  through this site, and compares its size and SHA-256 with the list of the release and its chip
+  with your reader. The model within a chip it takes from your confirmation.
+- After the writing it compares the flash with the image, and only then selects the slot. If the
+  cable comes out earlier, the slot being written counts as empty, and the reader starts the
+  other one.
+- Everything runs in your browser. The page sends nothing about you or the reader.
+
+## If it does not work
+
+- **The list of ports is empty.** The reader sleeps, or the cable only charges. Wake it, try
+  another cable, and leave out USB hubs.
+- **The port is in use.** Close serial monitors and other pages that use the reader.
+- **The reader keeps its old picture and does not react.** It still waits for the page, for example
+  because the page was closed. Connect it here again and press **Restart the reader**.
+- **The reader does not answer.** Plug it in again and retry. Some Xteink readers have USB flashing
+  locked: those take a firmware [from the SD card](/guides/installing/#from-the-sd-card) only.
+- **Linux: the port does not open.** Your user needs the right to use it: add it to the group
+  `dialout` (`uucp` on Arch) and log in again.
+- **Firefox and Safari** or a phone: use a computer with Chrome or Edge, or
+  [another way](/guides/installing/).

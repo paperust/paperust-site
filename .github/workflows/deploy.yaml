@@ -25,6 +25,7 @@ jobs:
         with:
           bun-version-file: package.json
       - run: bun install --frozen-lockfile
+      - run: bun test src
       - run: bun --bun astro check
       - run: bun --bun astro build
       - name: Publish
