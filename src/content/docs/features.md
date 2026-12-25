@@ -158,7 +158,8 @@ Code: [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paper
 
 Code: [paperust-net](https://github.com/paperust/paperust-net), [paperust-web](https://github.com/paperust/paperust/tree/main/crates/paperust-web), [paperust-app](https://github.com/paperust/paperust/tree/main/crates/paperust-app).
 
-All network features are not yet checked on a device.
+Most of it has run on an X4 Pro; Calibre has not, and nothing has run on an X3 or X4. The
+[Roadmap](/roadmap/#network) lists each part.
 
 - **Wi-Fi**: up to eight saved networks tried in order, a scan to join a new one, or a WPA2
   hotspot named `Paperust` with the password on the screen. See [Wi-Fi and file transfer](/guides/wifi-file-transfer/).
@@ -168,7 +169,7 @@ All network features are not yet checked on a device.
   for.
 - **Calibre wireless device**: receives and deletes books, with an optional password. See
   [Calibre](/guides/calibre/).
-- **LocalSend** receiver, over HTTPS on the X4 Pro (after 0.1.1) and over plain HTTP on the X3 and
+- **LocalSend** receiver, over HTTPS on the X4 Pro and over plain HTTP on the X3 and
   X4; files go to `/received`. See
   [LocalSend](/guides/localsend/).
 - **Printer**: a driverless IPP printer, found by computers and phones over mDNS. Each page is
@@ -216,6 +217,8 @@ Code: [paperust](https://github.com/paperust/paperust), [paperust-platform](http
   written, Paperust images must carry an Ed25519 signature by a key the firmware trusts, and a
   new image must confirm itself or the device returns to the previous one. Going back to PapyriX
   from the card stays possible. See [Installing](/guides/installing/).
+- **[Web installer](/install/)**: the first installation from Chrome or Edge over a USB cable, a
+  backup of the flash and the choice of the slot that starts.
 - **Update over Wi-Fi** at the press of a button: a signed list of the latest release, then its
   image, over HTTPS on the X4 Pro and from a mirror over HTTP on the X3 and X4.
 - **Settings** in five groups, with lists of values, a sample paragraph for the layout and a

@@ -36,7 +36,8 @@ export default defineConfig({
         {
           label: "Guides",
           items: [
-            { slug: "guides/installing" },
+            { slug: "install" },
+            { slug: "guides/installing", label: "Installing and updating" },
             { slug: "guides/migrating" },
             { slug: "guides/wifi-file-transfer" },
             { slug: "guides/calibre" },

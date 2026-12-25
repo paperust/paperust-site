@@ -16,7 +16,7 @@ Tools come from Nix only: Bun and `just` from `flake.nix`; Astro, Starlight and 
 nix develop -c just install      # bun install --frozen-lockfile
 nix develop -c just dev          # local dev server with live reload
 nix develop -c just build        # bun --bun astro build -> dist/
-nix develop -c just check        # bun --bun astro check, then the build
+nix develop -c just check        # tests, astro check, then the build
 nix develop -c just check-sync   # READMEs vs site, after a build (see below)
 nix develop -c just dry-run      # wrangler deploy --dry-run, publishes nothing
 nix develop -c just deploy       # wrangler deploy (needs a Cloudflare login)
@@ -26,8 +26,8 @@ nix develop -c just deploy       # wrangler deploy (needs a Cloudflare login)
 
 A push to `main` builds and publishes the site from GitHub Actions
 ([.github/workflows/deploy.yaml](.github/workflows/deploy.yaml)): `bun install --frozen-lockfile`,
-`astro check`, `astro build`, then `wrangler deploy`. Pull requests only check and build. The
-workflow reads the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and
+`bun test src`, `astro check`, `astro build`, then `wrangler deploy`. Pull requests only check and
+build. The workflow reads the repository secrets `CLOUDFLARE_API_TOKEN` (Workers Scripts: Edit) and
 `CLOUDFLARE_ACCOUNT_ID`. [wrangler.jsonc](wrangler.jsonc) serves `dist/`, with the Starlight 404
 page for unknown paths. [worker/index.ts](worker/index.ts) runs first: it redirects plain HTTP and
 `www.paperust.com` to https://paperust.com. Keep the zone setting "Always Use HTTPS" off: the X3 and
@@ -41,15 +41,28 @@ astro.config.mjs          Starlight setup and the sidebar order
 src/content/docs/         the pages, Markdown and MDX; the path is the URL
   index.mdx               home: what it is, key features, supported devices
   features.md roadmap.md differences.md related.md license.md
+  install.mdx             the web installer
   guides/                 installing, migrating, Wi-Fi, Calibre, LocalSend, printing, clock, ...
   interface/              screen map and interface design notes
   developers/             building, simulator, architecture, verification
 src/assets/ src/styles/   logo and custom CSS
-worker/index.ts           redirects to https://paperust.com
+src/installer/            the web installer: flash layout, esptool-js, the page
+public/install/           boot-slot selectors (tools/otadata.py of the firmware repository)
+worker/index.ts           redirects to https://paperust.com; the release for the installer
 public/screens/           simulator screenshots (tools/screens.py)
 tools/screens.py          remakes the screenshots
 tools/check-sync.py       checks that the READMEs and the site agree
 ```
+
+## The web installer
+
+`/install/` writes a release into a reader from the browser, over Web Serial with
+[esptool-js](https://github.com/espressif/esptool-js). `src/installer/flash.ts` holds the layout of
+the flash and the checks of an image and has the tests (`bun test src`); `device.ts` talks to the
+reader and `ui.ts` runs the page. The files of the release come from `/firmware/…`, which
+`worker/index.ts` passes on from `dl.paperust.com`, because neither GitHub nor the mirror lets a
+page read them. `astro dev` has no `/firmware/`. A change of the partition table or of the manifest
+in the firmware needs the same change here.
 
 ## Screenshots
 
@@ -92,6 +105,7 @@ listed here in the same change set (see `AGENTS.md` in every repository).
 | `paperust-epd`                                                                        | [Home](src/content/docs/index.mdx) (supported devices), [Architecture](src/content/docs/developers/architecture.md) (principles, reading pipeline), [Verification](src/content/docs/developers/verification.md) (panel oracle)                                                                                                                                                                                                                                                 |
 | `paperust-drivers`                                                                    | [Features](src/content/docs/features.md) (Power and clock), [Clock](src/content/docs/guides/clock.md) (clock chips), [Architecture](src/content/docs/developers/architecture.md) (repositories), [Verification](src/content/docs/developers/verification.md) (BQ27220 capacity writes)                                                                                                                                                                                         |
 | `paperust-image`                                                                      | [Features](src/content/docs/features.md) (Images), [Compared with other firmwares](src/content/docs/differences.md) (Images), [Architecture](src/content/docs/developers/architecture.md) (memory), [Verification](src/content/docs/developers/verification.md), [License](src/content/docs/license.md) (third-party code)                                                                                                                                                     |
+| `paperust` `docs/RELEASE.md`, `partitions.csv`, `tools/otadata.py`                     | [Install from the browser](src/content/docs/install.mdx), [Installing](src/content/docs/guides/installing.md), `src/installer/`, `public/install/` |
 | `paperust-net`                                                                        | [Features](src/content/docs/features.md) (Network), [Wi-Fi and file transfer](src/content/docs/guides/wifi-file-transfer.md), [Calibre](src/content/docs/guides/calibre.md), [LocalSend](src/content/docs/guides/localsend.md), [Printing](src/content/docs/guides/printing.md), [Clock](src/content/docs/guides/clock.md) (time sync), [Simulator](src/content/docs/developers/simulator.md) (network), [Verification](src/content/docs/developers/verification.md) (fuzzing) |
 | `paperust-site`                                                                       | this README                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | any repository added, renamed or removed                                              | [Architecture](src/content/docs/developers/architecture.md) (Repositories), [Building](src/content/docs/developers/building.md) (Library repositories), the README of `paperust`, `tools/siblings/config.toml` of `paperust` and the CI of every repository                                                                                                                                                                                                                    |

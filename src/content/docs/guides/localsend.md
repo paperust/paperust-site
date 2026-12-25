@@ -25,7 +25,7 @@ or X4.
 
 1. On the X4 Pro leave the settings of LocalSend as they are: files come over HTTPS, which
    LocalSend uses by default, or over HTTP if **Encryption** is off. The X3 and the X4 have no
-   memory for HTTPS, and versions up to 0.1.1 take HTTP only: there, turn **Encryption** off in the
+   memory for HTTPS, and Paperust 0.1.1 and older take HTTP only: there, turn **Encryption** off in the
    LocalSend settings on the sender.
 2. Pick the files and choose **Paperust** from the device list.
 

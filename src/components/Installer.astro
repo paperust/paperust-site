@@ -1,0 +1,117 @@
+---
+// The web installer: src/installer/. Everything runs in the browser; the images come from
+// /firmware/ (worker/index.ts), so the page has them only on the published site.
+---
+
+<div class="installer not-content" data-installer>
+  <p data-part="unsupported" hidden>
+    This browser cannot reach a USB port. Open this page in Chrome or Edge on a computer, or use one
+    of the <a href="/guides/installing/">other ways to install</a>.
+  </p>
+  <div data-part="connect" hidden>
+    <button type="button" class="primary" data-do="connect">Connect the reader</button>
+  </div>
+  <div data-part="device" tabindex="-1" role="group" aria-label="The connected reader" hidden>
+    <p><strong data-text="reader"></strong></p>
+    <fieldset>
+      <legend>Install Paperust <span data-text="version">(latest release)</span> into</legend>
+      <label><input type="radio" name="slot" value="0" /> <span data-text="slot0"></span></label>
+      <label><input type="radio" name="slot" value="1" /> <span data-text="slot1"></span></label>
+    </fieldset>
+    <p data-text="consequence"></p>
+    <label class="confirm"><input type="checkbox" data-confirm /> <span data-text="confirm"></span></label>
+    <div class="buttons">
+      <button type="button" class="primary" data-do="install">Install</button>
+      <button type="button" data-do="backup">Save a backup of the flash</button>
+      <button type="button" data-do="start"></button>
+      <button type="button" data-do="close">Restart the reader</button>
+    </div>
+  </div>
+  <div data-part="progress" hidden>
+    <progress max="1" aria-label="Progress"></progress>
+  </div>
+  <p role="status" aria-live="polite" data-text="status"></p>
+  <details data-part="log" hidden>
+    <summary>Log</summary>
+    <pre data-text="log"></pre>
+  </details>
+</div>
+
+<script>
+  import { start } from "../installer/ui";
+  for (const root of document.querySelectorAll<HTMLElement>("[data-installer]")) start(root);
+</script>
+
+<style>
+  .installer {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.5rem;
+    padding: 1.25rem;
+    margin-block: 1.5rem;
+  }
+  .installer > * + *,
+  .installer [data-part="device"] > * + * {
+    margin-top: 1rem;
+  }
+  .installer [hidden] {
+    display: none;
+  }
+  fieldset {
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+  legend {
+    padding: 0;
+    margin-bottom: 0.5rem;
+  }
+  label {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    padding-block: 0.25rem;
+  }
+  .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  button {
+    font: inherit;
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    border: 1px solid var(--sl-color-gray-4);
+    background: transparent;
+    color: var(--sl-color-white);
+    cursor: pointer;
+  }
+  button.primary {
+    background: var(--sl-color-text-accent);
+    border-color: var(--sl-color-text-accent);
+    color: var(--sl-color-black);
+  }
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+  progress {
+    width: 100%;
+    accent-color: var(--sl-color-accent);
+  }
+  [data-part="device"]:focus {
+    outline: none;
+  }
+  [data-text="status"]:empty {
+    margin: 0;
+  }
+  .installer[data-failed] [data-text="status"] {
+    border-inline-start: 3px solid var(--sl-color-red);
+    padding-inline-start: 0.75rem;
+  }
+  pre {
+    max-height: 16rem;
+    overflow: auto;
+    font-size: var(--sl-text-xs);
+    white-space: pre-wrap;
+  }
+</style>
