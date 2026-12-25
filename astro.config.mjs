@@ -18,7 +18,10 @@ export default defineConfig({
         "Paperust: open-source e-reader firmware in Rust for the Xteink X4 Pro (ESP32-S3) and X3/X4 (ESP32-C3).",
       logo: { src: "./src/assets/logo.svg", alt: "" },
       favicon: "/favicon.svg",
-      social: [{ icon: "github", label: "GitHub", href: REPO }],
+      social: [
+        { icon: "github", label: "GitHub", href: REPO },
+        { icon: "email", label: "Email", href: "mailto:contact@paperust.com" },
+      ],
       lastUpdated: false,
       pagination: true,
       customCss: ["./src/styles/custom.css"],
