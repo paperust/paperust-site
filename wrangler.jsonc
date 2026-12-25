@@ -1,16 +1,24 @@
-// Cloudflare Workers static assets: no Worker script, only the files of `astro build`.
+// Cloudflare Workers static assets: the files of `astro build`, behind a small Worker that sends
+// plain HTTP and www.paperust.com to https://paperust.com (worker/index.ts).
 // Deploy with `just deploy` (`wrangler deploy`), which also keeps the DNS record and the
 // certificate of the domain. The workers.dev address stays for the links given out before; the
 // canonical URL of every page is on the domain.
 {
 	"$schema": "./node_modules/wrangler/config-schema.json",
 	"name": "paperust-site",
+	"main": "worker/index.ts",
 	"compatibility_date": "2026-12-01",
-	"routes": [{ "pattern": "paperust.com", "custom_domain": true }],
+	"routes": [
+		{ "pattern": "paperust.com", "custom_domain": true },
+		{ "pattern": "www.paperust.com", "custom_domain": true }
+	],
 	"workers_dev": true,
 	"preview_urls": false,
 	"assets": {
 		"directory": "./dist",
+		"binding": "ASSETS",
+		// The redirects apply to every address, those of existing files included.
+		"run_worker_first": true,
 		// Starlight writes dist/404.html; unknown paths get it with status 404.
 		"not_found_handling": "404-page",
 		"html_handling": "auto-trailing-slash"
