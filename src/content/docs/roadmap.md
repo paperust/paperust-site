@@ -40,17 +40,17 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 ## Book formats
 
 - [x] FB2, also zipped (`.fb2.zip`, `.fbz`), with continuous page numbers
-- [x] Plain text and Markdown, also zipped (`.txt.zip`, `.md.zip`) (not yet verified on a device)
-- [x] EPUB 2 and 3: container, OPF, reading order, NCX and NAV tables of contents (not yet
-      verified on a device)
+- [x] Plain text and Markdown, also zipped (`.txt.zip`, `.md.zip`) (verified on the X4 Pro only)
+- [x] EPUB 2 and 3: container, OPF, reading order, NCX and NAV tables of contents (verified on the
+      X4 Pro only)
 - [x] CSS in EPUB and HTML: `tag`, `.class`, `tag.class` selectors and the main text properties
-      (not yet verified on a device)
-- [x] HTML, XHTML and zipped HTML (not yet verified on a device)
-- [x] Tables in EPUB, HTML and FB2 as rows of framed cells with spans and the header row on
-      every page, or as a list when too wide; Markdown pipe tables stay text (not yet verified
-      on a device)
-- [x] Zip archives with one book open as the book, other archives open as folders (not yet
-      verified on a device)
+      (verified on the X4 Pro only)
+- [x] HTML, XHTML and zipped HTML (HTML verified on the X4 Pro only)
+- [x] Tables in EPUB, HTML and FB2 as rows of framed cells with spans and the header row on every
+      page, or as a list when too wide; Markdown pipe tables stay text (verified on the X4 Pro
+      only)
+- [x] Zip archives with one book open as the book, other archives open as folders (verified on the
+      X4 Pro only)
 - [x] Encodings: UTF-8, Windows-1251, KOI8-R, Windows-1252
 - [x] Zip CRC-32 check and fixed limits for every parser; a corpus of hostile books and fuzzing
 - [ ] XTC and XTCH
@@ -63,24 +63,23 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] Hyphenation by Liang patterns for English, French, German, Russian, Spanish, Italian and
       Ukrainian; TXT and Markdown detect the language
 - [x] Reading settings: font size, alignment, line spacing, first-line indent, hyphenation, page
-      margins (not yet verified on a device)
-- [x] Fonts from the SD card, a family per font size (not yet verified on a device)
+      margins (verified on the X4 Pro only)
+- [x] Fonts from the SD card, a family per font size (verified on the X4 Pro only)
 - [x] Thai clusters and Arabic shaping; right-to-left and mixed text by bidi; CJK line breaking
-      with kinsoku (not yet verified on a device)
-- [x] Fractional advances and kerning of the built-in reader faces (not yet verified on a
-      device)
+      with kinsoku (verified on the X4 Pro only)
+- [x] Fractional advances and kerning of the built-in reader faces (verified on the X4 Pro only)
 - [x] Headings up to two sizes up, CSS font sizes, line heights, small capitals and raised
       superscripts at the sizes of the built-in reader face, words cut by markup kept whole
-      (not yet verified on a device)
-- [x] Text smoothing with gray panel passes (not yet verified on a device)
-- [x] Four reading orientations (not yet verified on a device)
+      (verified on the X4 Pro only)
+- [x] Text smoothing with gray panel passes (verified on the X4 Pro only)
+- [x] Four reading orientations (verified on the X4 Pro only)
 
 ## Images
 
-- [x] BMP, baseline and progressive JPEG, streaming PNG, dithered to the panel (not yet verified
-      on a device)
-- [x] Images on EPUB and FB2 pages (not yet verified on a device)
-- [x] Book covers for the home screen and the sleep screen (not yet verified on a device)
+- [x] BMP, baseline and progressive JPEG, streaming PNG, dithered to the panel (verified on the X4
+      Pro only)
+- [x] Images on EPUB and FB2 pages (verified on the X4 Pro only)
+- [x] Book covers for the home screen and the sleep screen (verified on the X4 Pro only)
 
 ## Reading
 
@@ -88,30 +87,30 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 - [x] The same book and page after sleep or power loss
 - [x] Chapter jumps by holding Up or Down
 - [x] Book menu with the table of contents
-- [x] Bookmarks, up to 50 per book (not yet verified on a device)
+- [x] Bookmarks, up to 50 per book (verified on the X4 Pro only)
 - [x] The place and the bookmarks are positions in the text, kept across changes of the font,
       the margins and the orientation
-- [x] "Go to" by percent (not yet verified on a device)
-- [x] Notes (EPUB, FB2, Markdown) in a sheet over the page, opened by a tap on the reference on
-      the X4 Pro or from the book menu; not at the bottom of the page (not yet verified on a
-      device)
-- [x] Links inside the book followed by a tap on the X4 Pro or from the book menu, with a way
-      back; links out of the book show their address (not yet verified on a device)
-- [x] Search in the book without regard to case or diacritics, the matches listed and
-      underlined on their page, next and previous (not yet verified on a device)
-- [x] Reading statistics: progress, time read, sessions, pages turned (not yet verified on a
-      device)
+- [x] "Go to" by percent (verified on the X4 Pro only)
+- [x] Notes (EPUB, FB2, Markdown) in a sheet over the page, opened by a tap on the reference on the
+      X4 Pro or from the book menu; not at the bottom of the page (from the menu verified on the X4
+      Pro only, the tap not yet)
+- [x] Links inside the book followed by a tap on the X4 Pro or from the book menu, with a way back;
+      links out of the book show their address (from the menu verified on the X4 Pro only, the tap
+      not yet)
+- [x] Search in the book without regard to case or diacritics, the matches listed and underlined on
+      their page, next and previous (the list and a match verified on the X4 Pro only)
+- [x] Reading statistics: progress, time read, sessions, pages turned (verified on the X4 Pro only)
 - [x] Progress bar while a book opens or is laid out (not yet verified on a device)
 
 ## Library and interface
 
 - [x] File browser rooted at a books folder, with folders and archives
-- [x] Home screen with the cover, title and author of the last book (not yet verified on a
-      device)
+- [x] Home screen with the cover, title and author of the last book (verified on the
+      X4 Pro only)
 - [x] Recent books, up to 20 (not yet verified on a device)
-- [x] English and Russian interface (not yet verified on a device)
-- [x] On-screen keyboard (not yet verified on a device)
-- [x] Mini-app framework and the 2048 game (not yet verified on a device)
+- [x] English and Russian interface (verified on the X4 Pro only)
+- [x] On-screen keyboard (verified on the X4 Pro only)
+- [x] Mini-app framework and the 2048 game (verified on the X4 Pro only)
 - [ ] Lights Out, Sokoban and Go
 - [ ] Interface version 2: one screen structure for every board, `Back` always one level up,
       every hold listed in a buttons guide (see [Interface design](/interface/); a proposal, nothing
@@ -123,10 +122,11 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
 
 - [x] Sleep screen with the book cover, or a text screen (not yet verified on a device)
 - [x] Sleep screen with a custom picture from the web file manager (not yet verified on a device)
-- [x] Clock instead of sleep while on external power (not yet verified on a device)
+- [x] Clock instead of sleep while on external power (verified on the X4 Pro only)
 - [x] Deep-sleep clock on battery that wakes once a minute (not yet verified on a device)
 - [x] IANA time zones with daylight saving time (not yet verified on a device)
-- [x] Auto-sleep after 5, 10, 15 or 30 minutes without input (not yet verified on a device)
+- [x] Auto-sleep after 5, 10, 15 or 30 minutes without input (5 minutes verified on the X4 Pro
+      only)
 - [ ] Clock app with other clock faces
 
 ## Network
@@ -155,7 +155,7 @@ X4 yet. The source of this page is the project plan and task list (`docs/PLAN.md
       way back to PapyriX from the card kept (not yet verified on a device)
 - [x] Own data folder `/.config/paperust/`, so one SD card serves Paperust and PapyriX (not yet
       verified on a device)
-- [x] One-time import of the PapyriX settings on the first start (not yet verified on a device)
+- [x] One-time import of the PapyriX settings on the first start (verified on the X4 Pro only)
 - [x] Update over Wi-Fi at the press of a button: a signed manifest, HTTPS to GitHub on the X4 Pro
       (verified on the X4 Pro only), a mirror over HTTP for the X3 and X4 (not yet verified on a device)
 - [x] Releases on GitHub, and their mirror
