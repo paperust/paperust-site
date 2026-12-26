@@ -208,10 +208,14 @@ nix develop -c just cable-check x4pro /dev/cu.usbmodem1101   # and on a device, 
 ```
 
 `tools/cable/check.py` runs the same scenario on both: settings, the library, an EPUB with JPEG and
-PNG pictures, two text books, page turns, the book menu, a restart, a sleep and a book in a folder. It
+PNG pictures, two text books, page turns, the book menu, a restart, a sleep and a book in a folder.
+`--scenario all` adds nine more: a book of every format, damaged and hostile books, an archive opened as
+a folder, the reading settings, the functions of the book menu, the search with the keyboard, the
+pictures of the sleep screen, the import of the PapyriX settings, and 2048. It
 fails when a step ends on another screen, a frame differs in one pixel, the log of the device shows a
-panic or a watchdog, or the stack of the main task was nearly used up. The simulator's half runs in
-CI. The check passes on an X4 Pro; it has not yet been run on an X3 or X4.
+panic or a watchdog, or the stack of the main task or of a thread was nearly used up. The
+first scenario runs on the simulator in CI. The check passes on an X4 Pro; it has not yet been run on
+an X3 or X4.
 
 The input goes in after the drivers of the buttons and the touch screen, and the frame is the one given
 to the panel driver, so the buttons, the wake by Power and the picture on the panel still need a

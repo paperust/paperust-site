@@ -3,8 +3,8 @@ title: Features
 description: What Paperust does, grouped as reading, library, network, power and clock, and system.
 ---
 
-Most of the features below work in the simulator and pass their tests, but are not yet verified
-on a device; the [Roadmap](/roadmap/) says which ones are. Where Paperust deliberately behaves
+The features below work in the simulator and pass their tests. Most are verified on an X4 Pro, none
+on an X3 or X4; the [Roadmap](/roadmap/) says which. Where Paperust deliberately behaves
 differently from PapyriX, whose SD card it shares, see
 [Compared with other firmwares](/differences/).
 

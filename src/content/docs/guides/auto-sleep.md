@@ -6,7 +6,7 @@ description: Sleep after a set time without input, and what keeps the device awa
 The device goes to sleep after a set time without input, as PapyriX does.
 
 :::note
-Auto-sleep works in the simulator and passes its tests, but is not yet checked on a device.
+Auto-sleep after 5 minutes is checked on an X4 Pro; on the X3 and X4 it is not yet checked.
 :::
 
 ## Setting

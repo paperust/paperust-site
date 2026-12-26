@@ -7,8 +7,8 @@ Paperust has no separate Clock app. The clock is a sleep screen: when the device
 sleep and the time is known, it can show a large clock instead.
 
 :::note
-The clock, its deep-sleep mode and time sync work in the simulator and pass their tests, but are
-not yet checked on a device.
+The clock while charging and the time sync are checked on an X4 Pro. The clock on battery works in the
+simulator and passes its tests, but is not yet checked on a device.
 :::
 
 ## Where the time comes from
